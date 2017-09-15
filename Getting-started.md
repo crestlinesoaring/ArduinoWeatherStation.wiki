@@ -7,6 +7,12 @@ Although there are many tools available for developing on Arduino platforms, our
 
 After installing the Arduino IDE, open it and click File -> Preferences then note the "Sketchbook location" path as it will be needed later.  Then, close the Arduino IDE.
 
+### If you already have the Arduino IDE installed
+If you already have the Arduino IDE installed, please make sure to adjust your formatting settings to match this repository.  We use spaces only (no tabs) with 2 spaces per indent.  To ensure you are using these settings, click File -> Preferences in the Arduino editor and note the link near the bottom (labeled "More preferences can be edited directly in the file").  Open that preferences.txt and look for editors.tabs.expand and editors.tabs.size.  We want:
+
+    editor.tabs.expand=true
+    editor.tabs.size=2
+
 ### GitHub
 You will need a personal GitHub account to contribute; sign up for a free one [here](https://github.com/join).
 
