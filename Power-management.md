@@ -16,14 +16,16 @@ This is a list of the approximate power consumption of various devices:
 | Optical displays | ? | <2 Watts? | Speed Display, strobes, etc |
 
 ## Strategy
-* All network-associated devices should be turned off for the night (and in between updates during the day?)
+* All network-associated devices should be turned off for the night (and in between updates during the day)
 * All non-essential devices should be turned off when the battery goes below XXX
+* Several on board peripherals (USB, A/D converter etc) can be easily turned off
+* 30 seconds prior to each transmission, the Ubiquiti radio must be turned on, the Ethernet card 5 seconds before each transmission. Both can be turned of right after transmission.
 
 P0) Hibernation. When battery goes below 11.5V
-M goes into the lowest possible power mode (that was a "Halt" in the past AVRs). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (wake up) timers. The output of that timer can either reset or trigger an interrupt and wake up the M.
-Obviously no data is collected, but the M turns on after each power reboot (each hour right now).
+No data is collected, M goes into the lowest possible power mode (that was a "Halt" in the past AVRs). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (wake up) timers. The output of that timer can either reset or trigger an interrupt to wake up the M ("M"= Mega).
+M turns on after each power reboot (each hour right now) to reevaluate conditions.
 
-P1) lowest power, intended to give minimal data reading during a bad panel or snow on the panel and such.
+P1) lowest power, intended to give minimal data reading during a bad panel or dirt on the panel and such.
 Like P0, but it wakes up to interrupts from the (reed relay of the) Anemometer and does it's work and goes back to P0. Before the next power reboot, it sends all accumulted data.
 
 P2) low power mode, like P1, but sends data more often, maybe each 10 minutes or so.
