@@ -10,7 +10,7 @@ This is a list of the approximate power consumption of various devices:
 | Ubiquiti radio | 30 seconds before transmission | 5-8 Watts | Network connection to base station |
 | IP Camera | When energy is available | 4-5 Watts per camera, IR LEDs on | Security and webcams |
 | Ethernet switch | When cameras in use | 3.1 Watts (2.1 Watts + 1 Watt extra from Ubiquiti) | Provide cameras access to the network |
-| Ethernet shield | Daytime, hourly @ nights or duringpower saving modes | 1 Watt (150mA@5V + 30% DC-DC converter) | Arduino-network bridge |
+| Ethernet shield | 5 seconds before transmission | 1 Watt (150mA@5V + 30% DC-DC converter) | Arduino-network bridge |
 | Arduino | All the time (sometimes sleeping) | 0.1 Watts (<14mA@5V + 30% DC-DC converter) | Central processor |
 | Balance of system | All the time | <0.5 Watts? | Sensors, Charge Controller, DC/DC converter etc |
 | Optical displays | ? | <2 Watts? | Speed Display, strobes, etc |
