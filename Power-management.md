@@ -10,12 +10,29 @@ This is a list of the approximate power consumption of various devices:
 | Ubiquiti radio | Daytime | 5-8 Watts | Network connection to base station |
 | IP Camera | When energy is available | 4-5 Watts per camera, IR LEDs on | Security and webcams |
 | Ethernet switch | When cameras in use | 3.1 Watts (2.1 Watts + 1 Watt extra from Ubiquiti) | Provide cameras access to the network |
-| Ethernet shield | Daytime | 1 Watt (150mA@5V + 30% DC-DC converter) | Arduino-network bridge |
+| Ethernet shield | Daytime, hourly @ nights or duringpower saving modes | 1 Watt (150mA@5V + 30% DC-DC converter) | Arduino-network bridge |
 | Arduino | All the time (sometimes sleeping) | 0.1 Watts (<14mA@5V + 30% DC-DC converter) | Central processor |
 | Balance of system | ? | <0.5 Watts? | Sensors, etc |
 
 ## Strategy
 * All network-associated devices should be turned off for the night (and in between updates during the day?)
 * All non-essential devices should be turned off when the battery goes below XXX
+
+P0) Hibernation. When battery goes below 11.5V
+M goes into the lowest possible power mode (that was a "Halt" in the past AVRs). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (wake up) timers. The output of that timer can either reset or trigger an interrupt and wake up the M.
+Obviously no data is collected, but the M turns on after each power reboot (each hour right now).
+
+P1) lowest power, intended to give minimal data reading during a bad panel or snow on the panel and such.
+Like P0, but it wakes up to interrupts from the (reed relay of the) Anemometer and does it's work and goes back to P0. Before the next power reboot, it sends all accumulted data.
+
+P2) low power mode, like P1, but sends data more often, maybe each 10 minutes or so.
+RTC timer set to wake up each 10 minutes.
+
+P3) Power Saver, Like P2, with addition of camera 3&4 snapshots and maybe even shorter data transmissions (5 minutes?)
+
+P4) Like P3, with life data streaming but cameras (1-4) still snapshot only.
+
+P5) daytime general full power operation. All cameras are on and can stream.
+
 
 TODO: elaborate
