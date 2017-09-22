@@ -23,19 +23,25 @@ This is a list of the approximate power consumption of various devices:
 
 P0) Hibernation. When battery goes below 11.5V
 No data is collected, M ("M"= Mega) goes into the lowest possible power mode (that was a "Halt" in the past AVRs). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (wake up) timers. The output of that timer can either reset or trigger an interrupt to wake up the M.
-M turns on after each power reboot (each hour right now) to reevaluate conditions.
+M turns on after each power reboot (each hour right now) to reevaluate conditions. 
+Sends once a "P0" warning.
 
 P1) lowest power, intended to give minimal data reading during a bad panel or dirt on the panel and such.
 Like P0, but it wakes up to interrupts from the (reed relay of the) Anemometer and does it's work and goes back to P0. Before the next power reboot, it sends all accumulted data.
+Sends once a "P1" warning.
 
 P2) low power mode, like P1, but sends data more often, maybe each 10 minutes or so.
 RTC timer set to wake up each 10 minutes.
+Sends once a "P2" warning.
 
-P3) Power Saver, Like P2, with addition of camera 3&4 snapshots and maybe even shorter data transmissions (5 minutes?)
+P3) Power Saver, Like P2, with addition of camera 3&4 snapshots each 5 minutes and maybe even shorter data transmissions (also 5 minutes?)
+Sends once a "P3" warning.
 
 P4) Like P3, with life data streaming but cameras (1-4) still snapshot only.
 
-P5) daytime general full power operation. All cameras are on and can stream.
+P5) daytime general full power operation. All cameras are on and can stream. Data is sent each minute.
+
+P6) night time general, data is collected each minute and stored, each hour all stored data is sent.
 
 
 TODO: elaborate
