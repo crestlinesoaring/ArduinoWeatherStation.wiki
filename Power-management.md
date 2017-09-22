@@ -16,13 +16,13 @@ This is a list of the approximate power consumption of various devices:
 | Optical displays | ? | <2 Watts? | Speed Display, strobes, etc |
 
 ## Strategy
-* All network-associated devices should be turned off for the night (and in between updates during the day)
-* All non-essential devices should be turned off when the battery goes below XXX
-* Several on board peripherals (USB, A/D converter etc) can be easily turned off
+* All Cameras should be turned off for the night (and during low power during the day)
+* All non-essential devices should be turned off when the battery goes below 11.5V
+* Never used on board peripherals (USB) should be turned off.
 * 30 seconds prior to each transmission, the Ubiquiti radio must be turned on, the Ethernet card 5 seconds before each transmission. Both can be turned of right after transmission.
 
 P0) Hibernation. When battery goes below 11.5V
-No data is collected, M goes into the lowest possible power mode (that was a "Halt" in the past AVRs). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (wake up) timers. The output of that timer can either reset or trigger an interrupt to wake up the M ("M"= Mega).
+No data is collected, M ("M"= Mega) goes into the lowest possible power mode (that was a "Halt" in the past AVRs). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (wake up) timers. The output of that timer can either reset or trigger an interrupt to wake up the M.
 M turns on after each power reboot (each hour right now) to reevaluate conditions.
 
 P1) lowest power, intended to give minimal data reading during a bad panel or dirt on the panel and such.
