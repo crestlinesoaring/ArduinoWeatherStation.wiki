@@ -13,6 +13,7 @@ This is a list of the approximate power consumption of various devices:
 | Ethernet shield | Daytime, hourly @ nights or duringpower saving modes | 1 Watt (150mA@5V + 30% DC-DC converter) | Arduino-network bridge |
 | Arduino | All the time (sometimes sleeping) | 0.1 Watts (<14mA@5V + 30% DC-DC converter) | Central processor |
 | Balance of system | ? | <0.5 Watts? | Sensors, etc |
+| Optical displays | ? | <2 Watts? | Speed Display, strobes, etc |
 
 ## Strategy
 * All network-associated devices should be turned off for the night (and in between updates during the day?)
