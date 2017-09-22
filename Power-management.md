@@ -7,7 +7,7 @@ This is a list of the approximate power consumption of various devices:
 | Component | Usage | Power | Purpose |
 | - | - | - | - |
 | Flood light | Only on demand at night | 12 Watts | Security |
-| Ubiquiti radio | Daytime | 5-8 Watts | Network connection to base station |
+| Ubiquiti radio | 30 seconds before transmission | 5-8 Watts | Network connection to base station |
 | IP Camera | When energy is available | 4-5 Watts per camera, IR LEDs on | Security and webcams |
 | Ethernet switch | When cameras in use | 3.1 Watts (2.1 Watts + 1 Watt extra from Ubiquiti) | Provide cameras access to the network |
 | Ethernet shield | Daytime, hourly @ nights or duringpower saving modes | 1 Watt (150mA@5V + 30% DC-DC converter) | Arduino-network bridge |
