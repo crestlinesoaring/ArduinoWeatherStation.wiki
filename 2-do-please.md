@@ -49,6 +49,12 @@ https://github.com/codebndr/Ariadne-Bootloader
 D) software debouncing
 capable to handle weird Reed relays' behaviour. 
 I will add some RC constant for now, but from what I understood, does the current software not account for the "release" bounces, so RC wouldn't help there.
+I hooked it all up to my scope and was quite suprised, it is very different than I anticipated.
+The "on" time, where the Reed is shorted by a magnet, is 120 Degrees, and "off" only ca 60!
+Being connected to ground, that means that it is "LOW" for 120 degrees, and "HIGH" for 60.
+I rechecked with the two spares I have, same thing.
+So the "HIGH" pulse is what we need to focus on, and debounce softwarewise accordingly ("release" bounces first).
+
 
 If interrupt can change polarity of flank that's the best approach. 
 Enable low going flank interrupt, when interrupt happened, disable interrupt right away, wait for 10msec
