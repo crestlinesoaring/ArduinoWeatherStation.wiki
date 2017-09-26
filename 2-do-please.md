@@ -1,8 +1,12 @@
+please move this from wiki to where you see fit.
+
 Hi all,
 here is the list I ask you to please implement if possible, with priority top down.
 You can move them around if you want.
 
 The few changes in B) I made already in Lance's lates code (I called it L14aB1), but it is not on github, please add there if possible.
+
+0) smoothing of both INA219 current PWM signals, voltage maybe also. Lance is kindly helping with that already. smoothing is needed for the (already implememnted but not tested) 350mA  emergency shutoff to work. The 350mA emergency shutoff is crutial please.
 
 A) Power management
 
