@@ -43,5 +43,30 @@ P5) daytime general full power operation. All cameras are on and can stream. Dat
 
 P6) night time general, data is collected each minute and stored, each hour all stored data is sent.
 
+  
+  
+  
+There are four conditions with the powering of U and Eth and their recoveries/power ups.
+
+1) under our control (power management/ power savings)
+The "turn on U, wait 25 seconds, then turn on Eth, wait 5 seconds" is only for when we are in direct control of the U and Eth. It is used to turn the network on to submit the hourly reports at nights, or during power shortage, and later for the minute by minute uploads during days also  (it saves over 65% power / heat!)
+This is not for after resets or power cycles.
+
+
+2) Pboot (hourly or 12h or so) , or resets after U and Eth were powered down (night) .
+Because a boot is involved, which waits 10 seconds, when the hourly 16 second power down happens, we can wait a shorter period as you said, 20 seconds wait for the U, and the Eth would be up by then anyhow.
+Same applies when we had manually powered down the U and Eth, same 20 seconds wait for the U, and the Eth would be up by then anyhow
+
+3) reset while all was on already (day).
+Since the U and Eth are on already, no wait time is needed.
+
+4) Power down mode
+If at nights or other "off" times (while we powered off the U and Eth) a reset happens, both will be turned on (by default) for 10 seconds, then the program recognizes they should be off and turns them off again.
+
+When Adriane boots it waits 10 seconds, and needs connectivity in those 10 seconds already & right away.
+So the U is left on for now (it takes 30 seconds for the U to be ready).
+The Eth becomes ready fast enough to catch the TFTP after a power on, but the TFTP must be really timed right, within a few seconds. I hope that Pi's TFTP can be configured as such. 
+
+
 
 TODO: elaborate
