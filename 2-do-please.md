@@ -6,24 +6,24 @@ You can move their priorities around if you want.
 
 A) Power management
 
-B) Batch Data saving.
-Data will still be collected each minute and can be saved from (5) minutes to hours (? if xmission fails?).
-At nights or during power saving modes etc., only weather data needs to be saved.
-If there is space for one byte, voltage of the battery would be really great.
-For voltage we would need only one byte (hex, 1-254 each digit = two millivolts). 
+B) Batch Data saving.  
+Data will still be collected each minute and can be saved from (5) minutes to hours (? if xmission fails?).  
+At nights or during power saving modes etc., only weather data needs to be saved.  
+If there is space for one byte, voltage of the battery would be really great.  
+For voltage we would need only one byte (hex, 1-254 each digit = two millivolts).   
 The voltage from battery should be subtracted by 10V, and the rest is represented with 1-254 (10.02V...15.08V)  
-"0" means the battery is below 10V. 
+"0" means the battery is below 10V.   
 Anything above 12.55V is 255.  
 
-Lance came up with a nice compression which saves much space.
+Lance came up with a nice compression which saves much space.  
 
-We could also use the RAM of the RTC
-http://www.ebay.com/itm/RTC-Real-Time-Clock-Memory-Module-For-Arduino-DS3231-AT24C32-IIC-Precision-/141135165489
-https://edwardmallon.wordpress.com/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/
+We could also use the RAM of the RTC  
+http://www.ebay.com/itm/RTC-Real-Time-Clock-Memory-Module-For-Arduino-DS3231-AT24C32-IIC-Precision-/141135165489  
+https://edwardmallon.wordpress.com/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/  
 
-I also offer to put in an SD Card or an FRAM if needed (prefer not to, but just in case...)
-https://www.adafruit.com/product/1895
-https://www.adafruit.com/product/1897  
+I also offer to put in an SD Card or an FRAM if needed (prefer not to, but just in case...)  
+https://www.adafruit.com/product/1895  
+https://www.adafruit.com/product/1897    
 
 C) batch data transmissions  
 This routine gets called for sending saved data. It sends all accumulated data until empty.  
