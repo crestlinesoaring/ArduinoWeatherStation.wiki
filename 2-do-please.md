@@ -4,46 +4,7 @@ Hi all,
 here is the list I ask you to please implement if possible, with priority top down.
 You can move them around if you want.
 
-The few changes in B) I made already in Lance's lates code (I called it L14aB1), but it is not on github, please add there if possible.
-
-0) smoothing of both INA219 current PWM signals, voltage maybe also. Lance is kindly helping with that already. smoothing is needed for the (already implememnted but not tested) 350mA  emergency shutoff to work. The 350mA emergency shutoff is crutial please.
-
 A) Power management
-
-B) change the "PIN_SOLAR_DISABLE" polarity
-const byte PIN_SOLAR_DISABLE = 16;    // Solar panel control; disconnected=LOW
-const byte SOLAR_DISABLED = LOW;  // jjj
-
-change to "input" instead of setting pin "high"
-// const byte SOLAR_ENABLED = HIGH;  // jjj Pin must be set to input
-
-void enableSolar() {
-  Serial.println("Solar panel ENABLED via enableSolar();");
-  pinMode(PIN_SOLAR_DISABLE, INPUT);           // leaves Solar Panel connected (on) by default
-}
-
-
-change Ubiquiti time delay to 25 seconds (variable please if space etc.)
-void enableEthernet() {
-  pinMode(PIN_UBIQUITI_DISABLE, OUTPUT);                 // turns Ubiquiti on by default pullup
-  digitalWrite(PIN_UBIQUITI_DISABLE, UBIQUITI_ENABLED);  // turns Ubiquiti on
-
-  // Ubiquiti takes 30 seconds to turn on and Ethernet takes 5; try to make them ready at the same time
-  // This a poor way to accomplish this task; better would be to ping
-  for (int i=0; i<25; i++) {
-    wdt_reset();
-    delay(1000);
-  }
-
-
-C) prepare/setup remote updates at AJX
-https://github.com/codebndr/Ariadne-Bootloader
-setup TFTP so it won't serve/upload the program anymore after it did that once successfully.
-
-E) add remote resetting through a simple web server
-After TFTP is prepared for updates, we need to initiate a remote reset to give the bootloader the chance to download the new program via TFTP.
-details 
-https://github.com/codebndr/Ariadne-Bootloader
 
 
 D) software debouncing
@@ -122,10 +83,48 @@ Use a separate (soft) i2c bus for the RTC (only).
 Use a separate (soft) i2c bus for the external sensors/stuff.
 Use internal i2c bus for internal stuff, but use non-blocking library.
 
-P) Cosmetics serial string formatting
-
-Q) multiply current by two, I won't have time to calibrate and do all that stuff. *2 is good enough.
 
 
+
+0) DONE - smoothing of both INA219 current PWM signals, voltage maybe also. Lance is kindly helping with that already. smoothing is needed for the (already implememnted but not tested) 350mA  emergency shutoff to work. The 350mA emergency shutoff is crutial please.
+
+B) DONE - change the "PIN_SOLAR_DISABLE" polarity
+const byte PIN_SOLAR_DISABLE = 16;    // Solar panel control; disconnected=LOW
+const byte SOLAR_DISABLED = LOW;  // jjj
+
+change to "input" instead of setting pin "high"
+// const byte SOLAR_ENABLED = HIGH;  // jjj Pin must be set to input
+
+void enableSolar() {
+  Serial.println("Solar panel ENABLED via enableSolar();");
+  pinMode(PIN_SOLAR_DISABLE, INPUT);           // leaves Solar Panel connected (on) by default
+}
+
+
+change Ubiquiti time delay to 25 seconds (variable please if space etc.)
+void enableEthernet() {
+  pinMode(PIN_UBIQUITI_DISABLE, OUTPUT);                 // turns Ubiquiti on by default pullup
+  digitalWrite(PIN_UBIQUITI_DISABLE, UBIQUITI_ENABLED);  // turns Ubiquiti on
+
+  // Ubiquiti takes 30 seconds to turn on and Ethernet takes 5; try to make them ready at the same time
+  // This a poor way to accomplish this task; better would be to ping
+  for (int i=0; i<25; i++) {
+    wdt_reset();
+    delay(1000);
+  }
+
+
+C) DONE but untested - prepare/setup remote updates at AJX
+https://github.com/codebndr/Ariadne-Bootloader
+setup TFTP so it won't serve/upload the program anymore after it did that once successfully.
+
+E) DONE but untested and suboptimal - add remote resetting through a simple web server
+After TFTP is prepared for updates, we need to initiate a remote reset to give the bootloader the chance to download the new program via TFTP.
+details 
+https://github.com/codebndr/Ariadne-Bootloader
+
+P) DONE - Cosmetics serial string formatting
+
+Q) DONE - multiply current by two, I won't have time to calibrate and do all that stuff. *2 is good enough.
 
 
