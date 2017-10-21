@@ -9,10 +9,10 @@ D) Keeping the USB bridge reset.   (must make it easy to allow USB upload)
 E) Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty  
 F) Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)  
 Note: PRR only applies in active (non-sleep) and idle modes. In other modes, those modules are already turned off.   
-E) Killing the many useless LEDs (hopefully intelligently) of the M and Eth.   
-F) Even kill the CC LEDs?  
-G) Disconnect M's on board regulator, seems to save a few mA  
-H) Reduce clock speed to 8MHz (all timing will change!!)  
+G) Killing the many useless LEDs (hopefully intelligently) of the M and Eth.   
+H) Even kill the CC LEDs?  
+I) Disconnect M's on board regulator, seems to save a few mA  
+J) Reduce clock speed to 8MHz (all timing will change!!)  
 
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 ) 
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
