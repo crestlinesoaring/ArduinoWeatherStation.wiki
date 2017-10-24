@@ -13,7 +13,7 @@ If there is space for one byte, voltage of the battery would be really great.
 For voltage we would need only one byte (hex, 1-254 each digit = two millivolts).   
 The voltage from battery should be subtracted by 10V, and the rest is represented with 1-254 (10.02V...15.08V)  
 "0" means the battery is below 10V.   
-Anything above 12.55V is 255.  
+"255" mean above 15.08V.  
 
 Lance came up with a nice compression which saves much space.  
 
@@ -39,8 +39,6 @@ E) add temperature emergency shutoff
 Hibernation (P0, see wiki) mode if temperature goes above 50C  
 low power mode P1 if temperature is above 40C  
 reduce CC if temperature goes above 35C (like 350mA?)  
-
-F) Extend morning "on" time to 1h before sunrise again.  
 
 G) Move BME's C (thank you Lance for the BME's C!) into RTC temp slot, use current BME C for your F?  
 This is just for internal temperature until the CameraBox is hooked up.  
@@ -117,6 +115,8 @@ Not sure how this should be, still open.
 
 
 DONE DONE DONE DONE DONE DONE DONE DONE DONE   
+F) Extend morning "on" time to 1h before sunrise again.  
+
 0) DONE - smoothing of both INA219 current PWM signals, voltage maybe also. Lance is kindly helping with that already.   smoothing is needed for the (already implememnted but not tested) 350mA  emergency shutoff to work. The 350mA emergency shutoff is crutial please.  
 
 B) DONE - change the "PIN_SOLAR_DISABLE" polarity
