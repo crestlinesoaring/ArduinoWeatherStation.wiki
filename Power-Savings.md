@@ -1,9 +1,11 @@
 20. Oct 2017   
-A few software and hardware solutions can be implemented to save power.  
+After the already implemented power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions can be implemented to save even more power.  
+These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
 Note: Percentages are in regards to their item's initial (100%) power.  
+M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot.  
 _italic means already implemented_  
 
-A) Low-Power library. Just the "Idle Sleep mode" saves 50%.  
+_A) Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80%._  
 B) Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%.  
 C) Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH).  
 _D) Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
@@ -12,9 +14,9 @@ _However, the USB bridge plus it's two LEDs can be easily isolated by cutting ju
 _In order to reconnect them when needed, those three disconnected tracks are hooked up to a header._  
 _Now a simple jumper can be placed to power that whole section again._  
 _Savings: ca 15mA (100%)_  
-E) Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty  
-F) Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)  
-Note: PRR only applies in active (non-sleep) and idle modes. In other modes, those modules are already turned off.   
+_E) Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
+_F) Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
+_Note: PRR only applies in active (non-sleep) and idle modes. In other modes, those modules are already turned off._   
 _G) Killing M and Eth's many LEDs (practically)._  
 _Knock off Eth Shield: cutting two traces (at via and RJ45 Jack)._  
 _In order to repower LEDs when needed, a header pin can be inserted into the via._  
@@ -24,8 +26,14 @@ _Savings: ca 10mA_
 H) Even kill the CC LEDs?  
 _I) Disconnect M's on-board regulator, seems to save a few mA_  
 J) Reduce clock speed to 8MHz (will timing change??)  
-
-[https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 ) 
+K) Reduce general supply voltage to 3.3V. Use an efficient, isolated 3,3V DC/DC converter to supply everything.  
+L) extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel).  
+    
+[https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
 
+  
+As of 27. Oct A),C)-G) and I) were implemented in an experimental environment resulting in just 2mA in sleep mode.  
+Isolating the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for production.  
+Biggest savings are accomplished by Sleep modi, and the more expensive fan which are both not yet implemented.   
 
