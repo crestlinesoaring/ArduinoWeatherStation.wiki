@@ -31,9 +31,12 @@ L) extend hourly Pboots, or change circuit to prevent default "on" state of U an
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
-
   
 As of 27. Oct A),C)-G) and I) were implemented in an experimental environment resulting in just 2mA in sleep mode.  
+  
 Isolating the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for production.  
-Biggest savings are accomplished by Sleep modi, and the more expensive fan which are both not yet implemented.   
+Eth LEDs will be only on for 5 seconds anyhow.  
+The USB bridge can eventually be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
+https://github.com/NicoHood/HoodLoader2  
 
+With all timers off, a power of a few uA can be achieved. The RTC's alarm output can wake the M.
