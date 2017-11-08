@@ -21,7 +21,7 @@ This is a list of the approximate power consumption of various devices:
 * Never used on board peripherals (USB) should be turned off.
 * 80 seconds prior to each transmission, the Ubiquiti [U] radio must be turned on, the Ethernet Shield [Eth] 5 seconds before each transmission. Both can be turned off right after transmission.
 
-"PowerCon" stages  
+## "PowerCon" stages  
 These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX, and can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
 
 P0) Hibernation. When battery goes below 11.5V  
