@@ -27,36 +27,37 @@ These are the stages which control the functionality (cameras off/snapshot/strea
 P0) Hibernation. When battery goes below 11.5V  
 No data is collected, M ("M"= Mega) goes into the lowest possible power mode (Power Down w. all timers disabled). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (Alarm) timers. The output of that timer can either reset the M or trigger an interrupt to wake up the M.  
 M turns on after each power reboot (each hour right now) to reevaluate conditions.  
-Changes "PX" to "P0" in the minute string.  
+Changes "PX" to "P0" in the minute string, sends that string once.  
 
 P1) lowest power, intended to give minimal data reading during a bad panel or dirt on the panel and such.  
-Like P0, but it wakes up to interrupts from the reed relay of the Anemometer and does it's work and goes back to P0. Depending on power it sends all accumulted data sfter the next Pboot.  
+Like P0, but it wakes up to interrupts from the reed relay of the Anemometer and does it's work and goes back to P0. Depending on power sends all accumulated data after the next Pboot.  
 Changes "PX" to "P1" in the minute string.  
 
-P2) low power mode, like P1, but sends data more often, maybe each 10 minutes or so.  
-RTC timer set to wake up each 10 minutes.  
+P2) low power mode, like P1, but sends data more often, maybe each 30 minutes or so.  
+RTC timer set to wake up each 30 minutes.  
 Changes "PX" to "P2" in the minute string.  
 
-P3) Power Saver, Like P2, with addition of camera 3&4 snapshots each 5 minutes and maybe even shorter data transmissions (also 5 minutes?)  
+P3) Power Saver, Like P2, with addition of camera 3&4 snapshots each 20 minutes and data transmissions ea 20 minutes  
 Changes "PX" to "P3" in the minute string.  
 
-P4) Like P3, with life data streaming but cameras (1-4) still snapshot only.  
+P4) Like P3, with life data streaming of cameras 4&5 and cameras 1&2 snapshot only.  
 Changes "PX" to "P4" in the minute string.  
 
-P5) daytime general full power operation. All cameras are on and can stream. Data is sent each minute.  
+P5) daytime general full power operation. All cameras are on and can stream. Data is sent each minute (5?).  
 Changes "PX" to "P5" in the minute string.  
 
-P6) night time general, data is collected each minute and stored, With the first transmission at sunrise, all data is sent.  
+P6) night time general, data is collected each minute and stored.  
+With the first transmission at sunrise, all accumulated data is sent.  
 Changes "PX" to "P6" in the minute string.  
 
 P7) service mode, before the MWX is updated or lowered for maintenance.  
-Changes "PX" to "P7" in the minute string.  
+Changes "PX" to "P7" in the minute string. String can be sent from laptop.  
 
 P8) experimental mode, to collect special data or for tuning and adjustment procedures.  
-Changes "PX" to "P8" in the minute string.  
+Changes "PX" to "P8" in the minute string. String can be sent from laptop.  
 
-The "PX" in the minute string is used by the CSS webserver to superimpose a message onto the chart if needed.  
-this message serves to notify users about the MWX data update frequency or if it is in some service mode and down.
+The "PX" in the minute string is used by the CSS webserver to superimpose a message onto the MWX chart if needed.  
+That message notifies users about the MWX data update frequency or if it is in some service mode and/or down.
 (extra sheet for superimposed strings: ask Ken?)  
 
     
