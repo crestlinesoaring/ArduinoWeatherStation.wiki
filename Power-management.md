@@ -22,7 +22,7 @@ This is a list of the approximate power consumption of various devices:
 * 80 seconds prior to each transmission, the Ubiquiti [U] radio must be turned on, the Ethernet Shield [Eth] 5 seconds before each transmission. Both can be turned off right after transmission.
 
 "PowerCon" stages  
-These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX, and can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates". 
+These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX, and can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
 
 P0) Hibernation. When battery goes below 11.5V  
 No data is collected, M ("M"= Mega) goes into the lowest possible power mode (Power Down w. all timers disabled). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (Alarm) timers. The output of that timer can either reset the M or trigger an interrupt to wake up the M.  
