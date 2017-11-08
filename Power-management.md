@@ -13,7 +13,7 @@ This is a list of the approximate power consumption of various devices:
 | Ethernet shield | 5 seconds before transmission | 1 W (150mA@5V+losses) | Arduino-network bridge |
 | Arduino | All the time (sometimes sleeping) | 0.3 W (<44mA@5V+losses) | Central processor |
 | Balance of system | All the time | <0.5 W | Sensors, Charge Controller, DC/DC converter, Fan etc |
-| Optical displays | ? | 12 W | Speed Display, strobes, etc |
+| Optical displays | When energy is available | 12 W | Speed Display, strobes, etc |
 
 ## Notes
 * All Cameras should be turned off for the night (and during low power during the day)
@@ -30,24 +30,24 @@ M turns on after each power reboot (each hour right now) to reevaluate condition
 Changes "PX" to "P0" in the minute string.  
 
 P1) lowest power, intended to give minimal data reading during a bad panel or dirt on the panel and such.  
-Like P0, but it wakes up to interrupts from the (reed relay of the) Anemometer and does it's work and goes back to P0. Before the next power reboot, it sends all accumulted data.  
-Changes "PX" to "P0" in the minute string.  
+Like P0, but it wakes up to interrupts from the reed relay of the Anemometer and does it's work and goes back to P0. Depending on power it sends all accumulted data sfter the next Pboot.  
+Changes "PX" to "P1" in the minute string.  
 
 P2) low power mode, like P1, but sends data more often, maybe each 10 minutes or so.  
 RTC timer set to wake up each 10 minutes.  
-Changes "PX" to "P0" in the minute string.  
+Changes "PX" to "P2" in the minute string.  
 
 P3) Power Saver, Like P2, with addition of camera 3&4 snapshots each 5 minutes and maybe even shorter data transmissions (also 5 minutes?)  
-Changes "PX" to "P0" in the minute string.  
+Changes "PX" to "P3" in the minute string.  
 
 P4) Like P3, with life data streaming but cameras (1-4) still snapshot only.  
-Changes "PX" to "P0" in the minute string.  
+Changes "PX" to "P4" in the minute string.  
 
 P5) daytime general full power operation. All cameras are on and can stream. Data is sent each minute.  
-Changes "PX" to "P0" in the minute string.  
+Changes "PX" to "P5" in the minute string.  
 
 P6) night time general, data is collected each minute and stored, With the first transmission at sunrise, all data is sent.  
-Changes "PX" to "P0" in the minute string.  
+Changes "PX" to "P6" in the minute string.  
 
 P7) service mode, before the MWX is updated or lowered for maintenance.  
 Changes "PX" to "P7" in the minute string.  
