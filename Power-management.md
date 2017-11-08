@@ -4,16 +4,16 @@ The weather station's only power source is a solar panel and battery storage.  C
 ## Power consumption
 This is a list of the approximate power consumption of various devices:
 
-| Component | Usage | Power | Purpose |
+| Component | Usage | Power (Watts) | Purpose |
 | - | - | - | - |
-| Flood light | Only on demand at night | 12 Watts | Security |
-| Ubiquiti radio | 80 seconds before transmission | 5-8 Watts | Network connection to base station |
-| IP Camera | When energy is available | 4-5 Watts per camera, IR LEDs on | Security and webcams |
-| Ethernet switch | When cameras in use | 3.1 Watts (2.1 Watts + 1 Watt extra for Ubiquiti's second Eth port) | Provide cameras access to the network |
-| Ethernet shield | 5 seconds before transmission | 1 Watt (150mA@5V+losses) | Arduino-network bridge |
-| Arduino | All the time (sometimes sleeping) | 0.3 Watts (<44mA@5V+losses) | Central processor |
-| Balance of system | All the time | <0.5 Watts? | Sensors, Charge Controller, DC/DC converter, Fan etc |
-| Optical displays | ? | 12 Watts | Speed Display, strobes, etc |
+| Flood light | Only on demand at night | 12 W | Security |
+| Ubiquiti radio | 80 seconds before transmission | 5-8 W | Network connection to base station |
+| IP Camera | When energy is available | 4-5 W per camera, IR LEDs on | Security and webcams |
+| Ethernet switch | When cameras in use | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide cameras access to the network |
+| Ethernet shield | 5 seconds before transmission | 1 W (150mA@5V+losses) | Arduino-network bridge |
+| Arduino | All the time (sometimes sleeping) | 0.3 W (<44mA@5V+losses) | Central processor |
+| Balance of system | All the time | <0.5 W | Sensors, Charge Controller, DC/DC converter, Fan etc |
+| Optical displays | ? | 12 W | Speed Display, strobes, etc |
 
 ## Notes
 * All Cameras should be turned off for the night (and during low power during the day)
@@ -22,7 +22,7 @@ This is a list of the approximate power consumption of various devices:
 * 80 seconds prior to each transmission, the Ubiquiti [U] radio must be turned on, the Ethernet Shield [Eth] 5 seconds before each transmission. Both can be turned off right after transmission.
 
 "PowerCon" stages  
-These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX, and an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates". 
+These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX, and can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates". 
 
 P0) Hibernation. When battery goes below 11.5V  
 No data is collected, M ("M"= Mega) goes into the lowest possible power mode (Power Down w. all timers disabled). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (Alarm) timers. The output of that timer can either reset the M or trigger an interrupt to wake up the M.  
