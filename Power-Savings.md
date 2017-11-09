@@ -5,28 +5,28 @@ Note: Percentages are in regards to their item's initial (100%) power.
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot.  
 _italic means already implemented_  
 
-**_A)** Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80%._  
+**A)** _Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80%._  
    
 **B)** Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%.  
   
 **C)** Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH).  
   
-**_D)** Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
+**D)** _Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
   
-**_Da)** However, the USB bridge plus it's two LEDs can be easily unpowered by cutting just three tracks._  
+**Da)** _However, the USB bridge plus it's two LEDs can be easily unpowered by cutting just three tracks._  
 _In order to reconnect them when needed, those three disconnected tracks are hooked up to a header._  
 _Now a simple jumper can be inserted to power the USB bridge when needed (power via USB??)._  
 _The two serial pins from M to the USB bridge (RX0:PE0,TX0:PE1) must always be made LOW._
 not checked what happens if serial data is sent with unpowered USB bridge?  
 _Savings: ca 15mA (100%)_  
   
-**_E)** Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
+**E)** _Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
   
-**_F)** Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
+**F)** _Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
 _Note: PRR only applies in active (non-sleep) and idle modes. In other modes, those modules are already turned off._   
   
-**_G)** Killing M and Eth's many LEDs (practically)._  
+**G)** _Killing M and Eth's many LEDs (practically)._  
 _Knock off Eth Shield: cutting two traces (at via and RJ45 Jack)._  
 _In order to repower LEDs when needed, a header pin can be inserted into the via._  
 _A DuPont jumper wire connects them to 3.3V._   
@@ -35,7 +35,7 @@ _Savings: ca 10mA, might not be worth it_
   
 **H)** Even kill the CC LEDs?  
 
-**_I)** Disconnect M's on-board regulator, seems to save a few mA_  
+**I)** _Disconnect M's on-board regulator, seems to save a few mA_  
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
