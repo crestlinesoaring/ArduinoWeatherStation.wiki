@@ -14,10 +14,10 @@ _italic means already implemented_
 **D)** _Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
   
-**Da)** _However, the USB bridge plus it's two LEDs can be easily unpowered by cutting just three tracks._  
-_In order to reconnect them when needed, those three disconnected tracks are hooked up to a header._  
-_Now a simple jumper can be inserted to power the USB bridge when needed (power via USB??)._  
-_The two serial pins from M to the USB bridge (RX0:PE0,TX0:PE1) must always be made LOW._
+**Da)** _Unpower the USB bridge + 2 LEDs by cutting just three tracks._  
+_Those 3 disconnected tracks are hooked up to a header pin._  
+_Inserting a simple jumper powers the USB bridge when needed (power via USB??)._  
+_The two serial pins from M to the USB bridge (RX0:PE0,TX0:PE1) **must always be made LOW**._  
 not checked what happens if serial data is sent with unpowered USB bridge?  
 _Savings: ca 15mA (100%)_  
   
