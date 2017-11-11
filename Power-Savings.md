@@ -9,8 +9,8 @@ _italic means already implemented_
    
 **B)** _Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** _not practical, the losses of regular DC DC converters eat the savings. A simple 150Ohm resistor reduces current from 25mA to 20mA (@8.5V). Faster speed not possible per se.  
-Old:Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH)._  
+**C)** Not practical, the losses of regular DC DC converters eat the savings. _A simple 180Ohm resistor reduces current from 25mA (@12V) to 20mA (@8.5V). Faster speed not possible per se._  
+_Old:Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH)._  
   
 **D)** _Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
