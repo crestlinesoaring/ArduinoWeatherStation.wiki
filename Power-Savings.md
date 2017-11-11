@@ -49,14 +49,14 @@ _Savings: ca 10mA, might not be worth it_
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
-**As of 11. Nov A)-G) and I) were implemented in an experimental environment resulting in just 2mA (+20mA fan) in sleep mode.**  
+**As of 11. Nov A)-G) and I)&M) were implemented in an experimental environment resulting in just 2mA (+20mA fan) in sleep mode.**  
   
 Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for production.  
 Those Eth LEDs will be only powered for 5 seconds anyhow.  
 The USB bridge can eventually be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
 https://github.com/NicoHood/HoodLoader2  
 
-With all timers off, a power of a few uA can be achieved. The RTC's alarm output can wake the M.
+With all timers off, a power of a few uA (+20mA fan if left on) can be achieved. The RTC's alarm output can wake the M.
 
 ## Some measures can also help boosting power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
