@@ -43,6 +43,8 @@ _Savings: ca 10mA, might not be worth it_
 **K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything.  
   
 **L)** extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel).  
+
+**M)** _Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range._    
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
@@ -60,7 +62,6 @@ With all timers off, a power of a few uA can be achieved. The RTC's alarm output
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
-_Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range._    
 Remove Schottky Bypass Diode from Panel. Really low impact in general, especially with PWM, but still some impact when low light.  
 
 
