@@ -60,7 +60,7 @@ With all timers off, a power of a few uA can be achieved. The RTC's alarm output
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
-Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range.    
+_Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range._    
 Remove Schottky Bypass Diode from Panel. Really low impact in general, especially with PWM, but still some impact when low light.  
 
 
