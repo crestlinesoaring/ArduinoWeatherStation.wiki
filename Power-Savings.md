@@ -47,10 +47,10 @@ _Savings: ca 10mA, might not be worth it_
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
-**As of 27. Oct A)-G) and I) were implemented in an experimental environment resulting in just 2mA in sleep mode.**  
+**As of 11. Nov A)-G) and I) were implemented in an experimental environment resulting in just 2mA (+20mA fan) in sleep mode.**  
   
 Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for production.  
-Eth LEDs will be only powered for 5 seconds anyhow.  
+Those Eth LEDs will be only powered for 5 seconds anyhow.  
 The USB bridge can eventually be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
 https://github.com/NicoHood/HoodLoader2  
 
