@@ -7,9 +7,10 @@ _italic means already implemented_
 
 **A)** _Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80%._  
    
-**B)** Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%.  
+**B)** _Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH).  
+**C)** _not practical, the losses of regular DC DC converters eat the savings. A simple 150Ohm resistor reduces current from 25mA to 20mA (@8.5V). Faster speed not possible per se.  
+Old:Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH)._  
   
 **D)** _Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
@@ -39,14 +40,14 @@ _Savings: ca 10mA, might not be worth it_
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
-**K)** Reduce general supply voltage to 3.3V. Use an efficient, isolated 3,3V DC/DC converter to supply everything.  
+**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything.  
   
 **L)** extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel).  
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
-**As of 27. Oct A),C)-G) and I) were implemented in an experimental environment resulting in just 2mA in sleep mode.**  
+**As of 27. Oct A)-G) and I) were implemented in an experimental environment resulting in just 2mA in sleep mode.**  
   
 Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for production.  
 Eth LEDs will be only powered for 5 seconds anyhow.  
@@ -59,6 +60,7 @@ With all timers off, a power of a few uA can be achieved. The RTC's alarm output
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
-Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range.     
+Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range.    
+Remove Schottky Bypass Diode from Panel. Really low impact in general, especially with PWM, but still some impact when low light.  
 
 
