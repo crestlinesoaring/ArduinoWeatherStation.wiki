@@ -63,6 +63,6 @@ With all timers off, a power of a few uA (+20mA fan if left on) can be achieved.
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
-Remove Schottky Bypass Diode from Panel. Really low impact in general, especially with PWM, but still some impact when low light.  
+Remove Schottky Blocking Diode from Panel. Really low impact in general, especially with PWM, but still some impact when low light.  
 
 
