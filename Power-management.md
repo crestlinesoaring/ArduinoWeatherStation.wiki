@@ -4,27 +4,18 @@ The weather station's power source is a solar panel and a battery.  Carefully ma
 ## Power consumption
 This is a list of the approximate power consumption of various devices:
 
-| Component         | Usage                             | Power (Watts)                                        | Purpose                                              |
-|-------------------|-----------------------------------|------------------------------------------------------|------------------------------------------------------|
-| Flood light       | Only on demand at night           | 12 W                                                 | Security                                             |
-| Ubiquiti radio    | 80 seconds prior to transmission  | 5-8 W                                                | Network connection to base station                   |
-| IP Camera         | When energy is available          | 4-5 W per camera, IR LEDs on                         | Security and webcams                                 |
-| Ethernet switch   | When cameras in use               | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide cameras access to the network                |
-| Ethernet shield   | 5 seconds before transmission     | 1 W (150mA@5V+losses)                                | Arduino<->network                                    |
-| Arduino           | All the time (sometimes sleeping) | 0.3 W (<44mA@5V+losses)                              | Central processor                                    |
-| Balance of system | All the time                      | <0.5 W                                               | Fan, Charge Controller, DC/DC converter, Sensors etc |
-| Speed displays    | When energy is available          | 12 W                                                 | Speed Display, strobes, etc                          |
-
-| Component | Usage | Power (Watts) | Purpose |
-| - | - | - | - |
-| Flood light | Only on demand at night | 12 W | Security |
-| Ubiquiti radio | 80 seconds prior to transmission | 5-8 W | Network connection to base station |
-| IP Camera | When energy is available | 4-5 W per camera, IR LEDs on | Security and webcams |
-| Ethernet switch | When cameras in use | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide cameras access to the network |
-| Ethernet shield | 5 seconds before transmission | 1 W (150mA@5V+losses) | Arduino<->network |
-| Arduino | All the time (sometimes sleeping) | 0.3 W (<44mA@5V+losses) | Central processor |
-| Balance of system | All the time | <0.5 W | Fan, Charge Controller, DC/DC converter, Sensors etc |
-| Speed displays | When energy is available | 12 W | Speed Display, strobes, etc |
+| Consumer                   | Turned "on"                                    | Power usage (Watts)                                  | Notes                                                                |
+|----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|
+| Weather Station Controller | Always                                         | 1.3W(full),0.7W(power saver), 0.2W (hibernation)     | Arduino Mega2560, Sensors, Relays                                    |
+| Static System Usage        | Always                                         | 0.5W                                                 | Always on: Fan, Charge Controller, DC/DC converter, Sensors etc      |
+| Ubiquiti Access Point, LZ  | 80sec for transmissions                        | 5-8 W                                                | Wireless connection to AJX                                           |
+| Ethernet shield            | 5sec for transmissions                         | 1 W                                                  | Wired connection to Ubiquiti Access Point                            |
+| Cameras HG/LZ              | When energy is available/intrusion alarm       | 4W, 5W IR LEDs on                                    | looks down towards HG launch and LZ                                  |
+| Cameras PG,rest area       | When energy is available/intrusion alarm       | 4W, 5W IR LEDs on                                    | looks up towards PG launch, rest area, Crestline                     |
+| Cameras security 2x        | When energy is available/intrusion alarm       | 4W per camera, 5W IR LEDs on                         | Security, both cameras looking down onto Brain Box (make that one??) |
+| Flood light                | Only when intrusion alarm at night             | 12 W                                                 | Security                                                             |
+| Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide 4 cameras with access to the network, hooked to camera 1&2   |
+| Speed Display              | during flyable times, when energy is available | 12 W                                                 | 7 Segment Speed Display (during flyable times)                       |
 
 ## "PowerCon" stages  
 Based on available power and power generation history, a series of power stages regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m, hourly) of the MWX.   
