@@ -16,10 +16,10 @@ This is a list of the approximate power consumption of various devices:
 | Speed displays | When energy is available | 12 W | Speed Display, strobes, etc |
 
 ## "PowerCon" stages  
-A series of power stages regulates the allowance of power spending by controling the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX based on available power.   
-The stages can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
+Based on available power and power generation history, a series of power stages regulate the allowance of power spending by controling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m, hourly) of the MWX.   
+The stage is part of the string received by CSS and can be used to superimpose an informational text onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
 
-| "P" mode | Power Level       | CSS update       | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
+| "P" stage | Power Level       | CSS update       | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
 |----------|-------------------|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
 |          |                   |                  |                   |                                                                                                                                                                             |                                                          |
 | 0        | no power          | once             | no power          | Hibernation if battery goes below 11.5V. No data is collected. RTC or Pboot restart M to reevaluate conditions.                                                             | Critical situation, Damages if not repaired within a day |
