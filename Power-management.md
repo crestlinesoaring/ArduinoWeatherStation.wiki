@@ -19,44 +19,18 @@ This is a list of the approximate power consumption of various devices:
 A series of power stages will dictate the allowance of power spending.
 These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX based on available power. The stages can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
 
-| P mode | power level | overlay text | description| Notes |
-| - | - | - | - | - |
-| 0 | no power | string sent once | Hibernation. When battery goes below 11.5V no data is collected, M ("M"= Mega) goes into the lowest possible power mode (Power Down w. all timers disabled). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (Alarm) timers. The output of that timer can either reset the M or trigger an interrupt to wake up the M. |    - |  
-
-M turns on after each power reboot (each hour right now) to reevaluate conditions.  
-Changes "PX" to "P0" in the minute string, sends that string once.  
-
-P1) lowest power, intended to give minimal data reading during a bad panel or dirt on the panel and such.  
-Like P0, but it wakes up to interrupts from the reed relay of the Anemometer and does it's work and goes back to P0. Depending on power sends all accumulated data after the next Pboot.  
-Changes "PX" to "P1" in the minute string.  
-
-P2) low power mode, like P1, but sends data more often, maybe each 30 minutes or so.  
-RTC timer set to wake up each 30 minutes.  
-Changes "PX" to "P2" in the minute string.  
-
-P3) Power Saver, Like P2, with addition of camera 3&4 snapshots each 20 minutes and data transmissions ea 20 minutes  
-Changes "PX" to "P3" in the minute string.  
-
-P4) Like P3, with life data streaming of cameras 4&5 and cameras 1&2 snapshot only.  
-Changes "PX" to "P4" in the minute string.  
-
-P5) daytime general full power operation. All cameras are on and can stream. Data is sent each minute (5?).  
-Changes "PX" to "P5" in the minute string.  
-
-P6) night time general, data is collected each minute and stored.  
-With the first transmission at sunrise, all accumulated data is sent.  
-Changes "PX" to "P6" in the minute string.  
-
-P7) service mode, before the MWX is updated or lowered for maintenance.  
-Changes "PX" to "P7" in the minute string. String can be sent from laptop.  
-
-P8) experimental mode, to collect special data or for tuning and adjustment procedures.  
-Changes "PX" to "P8" in the minute string. String can be sent from laptop.  
-
-The "PX" in the minute string is used by the CSS webserver to superimpose a message onto the MWX chart if needed.  
-That message notifies users about the MWX data update frequency or if it is in some service mode and/or down.
-(extra sheet for superimposed strings: ask Ken?)  
-
+| "P" mode | Power Level       | CSS update       | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
+|----------|-------------------|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
+|          |                   |                  |                   |                                                                                                                                                                             |                                                          |
+| 0        | no power          | once             | no power          | Hibernation if battery goes below 11.5V. No data is collected. RTC or Pboot restart M to reevaluate conditions.                                                             | Critical situation, Damages if not repaired within a day |
+| 1        | lowest power      | each Pboot       | hourly updates    | Minimal data reading during a bad panel or dirt on the panel and such. Hibernation but wakes up to Anemometer reed interrupts, does it's work and goes back to hibernation. | Critical situation, must be immediately cared for.       |
+| 2        | low power         | 30 minutes       | 30 minutes        | Like P1 + sends data more often maybe each 30 minutes or so                                                                                                                 | RTC timer set to wake up each 30 minutes.                |
+| 3        | Power Saver       | 10 minutes       | 10 minutes        | Like P2 + camera 3&4 snapshots each 30 minutes and data transmissions ea 10 minutes                                                                                         |                                                          |
+| 4        | medium power      | 5 minutes        | 5 minutes         | Like P3 + Data is sent each 5 minutes with life video streaming of cameras 4&5 and cameras 1&2 snapshot only.                                                               |                                                          |
+| 5        | full power        | 5 minutes        | 5 minutes         | Daytime full power operation. All cameras stream. Speed display on                                                                                                          |                                                          |
+| 6        | night time        | update @ sunrise | update @ sunrise  | Over night data is collected each minute and stored. With the first transmission at sunrise all accumulated data is sent.                                                   |                                                          |
+| 7        | service mode      | service          | service until ??? | message sent out before the MWX is updated or lowered for maintenance                                                                                                       | String can be sent from laptop.                          |
+| 8        | experimental mode | experimental     | experimental      | to collect special data or for tuning and adjustment procedures                                                                                                             | String can be sent from laptop.                          |
     
 There are several conditions with the powering of U [Ubiquiti] and Eth [Ethernet Shield] and their recoveries/power ups.  
 
@@ -82,17 +56,3 @@ This happens every hour after a Pboot.
 
 
 TODO: elaborate  
-
-
-| "P" mode | Power Level       | CSS update       | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
-|----------|-------------------|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
-|          |                   |                  |                   |                                                                                                                                                                             |                                                          |
-| 0        | no power          | once             | no power          | Hibernation if battery goes below 11.5V. No data is collected. RTC or Pboot restart M to reevaluate conditions.                                                             | Critical situation, Damages if not repaired within a day |
-| 1        | lowest power      | each Pboot       | hourly updates    | Minimal data reading during a bad panel or dirt on the panel and such. Hibernation but wakes up to Anemometer reed interrupts, does it's work and goes back to hibernation. | Critical situation, must be immediately cared for.       |
-| 2        | low power         | 30 minutes       | 30 minutes        | Like P1 + sends data more often maybe each 30 minutes or so                                                                                                                 | RTC timer set to wake up each 30 minutes.                |
-| 3        | Power Saver       | 10 minutes       | 10 minutes        | Like P2 + camera 3&4 snapshots each 30 minutes and data transmissions ea 10 minutes                                                                                         |                                                          |
-| 4        | medium power      | 5 minutes        | 5 minutes         | Like P3 + Data is sent each 5 minutes with life video streaming of cameras 4&5 and cameras 1&2 snapshot only.                                                               |                                                          |
-| 5        | full power        | 5 minutes        | 5 minutes         | Daytime full power operation. All cameras stream. Speed display on                                                                                                          |                                                          |
-| 6        | night time        | update @ sunrise | update @ sunrise  | Over night data is collected each minute and stored. With the first transmission at sunrise all accumulated data is sent.                                                   |                                                          |
-| 7        | service mode      | service          | service until ??? | message sent out before the MWX is updated or lowered for maintenance                                                                                                       | String can be sent from laptop.                          |
-| 8        | experimental mode | experimental     | experimental      | to collect special data or for tuning and adjustment procedures                                                                                                             | String can be sent from laptop.                          |
