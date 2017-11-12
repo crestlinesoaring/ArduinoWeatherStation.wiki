@@ -16,8 +16,8 @@ This is a list of the approximate power consumption of various devices:
 | Speed displays | When energy is available | 12 W | Speed Display, strobes, etc |
 
 ## "PowerCon" stages  
-A series of power stages will dictate the allowance of power spending.
-These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX based on available power. The stages can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
+A series of power stages regulates the allowance of power spending by controling the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX based on available power.   
+The stages can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
 
 | "P" mode | Power Level       | CSS update       | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
 |----------|-------------------|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
