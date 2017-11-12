@@ -1,5 +1,5 @@
 ## Introduction
-The weather station's only power source is a solar panel and battery storage.  Carefully managing this limited power supply is important, especially with relatively high power-consumption components such as the long-range radio.
+The weather station's power source is a solar panel and a battery.  Carefully managing this limited power is important, especially with relatively high power-consumption components such as the long-range radio.
 
 ## Power consumption
 This is a list of the approximate power consumption of various devices:
@@ -7,25 +7,22 @@ This is a list of the approximate power consumption of various devices:
 | Component | Usage | Power (Watts) | Purpose |
 | - | - | - | - |
 | Flood light | Only on demand at night | 12 W | Security |
-| Ubiquiti radio | 80 seconds before transmission | 5-8 W | Network connection to base station |
+| Ubiquiti radio | 80 seconds prior to transmission | 5-8 W | Network connection to base station |
 | IP Camera | When energy is available | 4-5 W per camera, IR LEDs on | Security and webcams |
 | Ethernet switch | When cameras in use | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide cameras access to the network |
-| Ethernet shield | 5 seconds before transmission | 1 W (150mA@5V+losses) | Arduino-network bridge |
+| Ethernet shield | 5 seconds before transmission | 1 W (150mA@5V+losses) | Arduino<->network |
 | Arduino | All the time (sometimes sleeping) | 0.3 W (<44mA@5V+losses) | Central processor |
-| Balance of system | All the time | <0.5 W | Sensors, Charge Controller, DC/DC converter, Fan etc |
-| Optical displays | When energy is available | 12 W | Speed Display, strobes, etc |
-
-## Notes
-* All Cameras should be turned off for the night (and during low power during the day)
-* All non-essential devices must be turned off when the battery goes below 11.5V
-* Never used on board peripherals (USB) should be turned off.
-* 80 seconds prior to each transmission, the Ubiquiti [U] radio must be turned on, the Ethernet Shield [Eth] 5 seconds before each transmission. Both can be turned off right after transmission.
+| Balance of system | All the time | <0.5 W | Fan, Charge Controller, DC/DC converter, Sensors etc |
+| Speed displays | When energy is available | 12 W | Speed Display, strobes, etc |
 
 ## "PowerCon" stages  
-These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX, and can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
+A series of power stages will dictate the allowance of power spending.
+These are the stages which control the functionality (cameras off/snapshot/streaming) and transmission frequency of the MWX based on available power. The stages can be used to control an informational text superimposed onto the MWX CSS weather chart ("10m updates", "hourly updates") if needed. 
 
-P0) Hibernation. When battery goes below 11.5V  
-No data is collected, M ("M"= Mega) goes into the lowest possible power mode (Power Down w. all timers disabled). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (Alarm) timers. The output of that timer can either reset the M or trigger an interrupt to wake up the M.  
+| P mode | power level | overlay text | description| Notes |
+| - | - | - | - | - |
+| 0 | no power | string sent once | Hibernation. When battery goes below 11.5V no data is collected, M ("M"= Mega) goes into the lowest possible power mode (Power Down w. all timers disabled). We don't need any of it's internal timers running, as we do have an RTC which has power efficient (Alarm) timers. The output of that timer can either reset the M or trigger an interrupt to wake up the M. |    - |  
+
 M turns on after each power reboot (each hour right now) to reevaluate conditions.  
 Changes "PX" to "P0" in the minute string, sends that string once.  
 
