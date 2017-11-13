@@ -28,7 +28,7 @@ The stage number is part of the string sent to CSS and can be used by CSS to sup
 |---------|-------------------|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
 |         |                   |                  |                   |                                                                                                                                                                             |                                                          |
 | 0       | no power          | once             | no power          | Hibernation if battery goes below 11.5V. No data is collected. RTC or Pboot restart M to reevaluate conditions.                                                             | Critical situation, Damages if not repaired within a day |
-| 1       | lowest power      | each Pboot       | hourly updates    | Minimal data reading during a bad panel or dirt on the panel and such. Hibernation but wakes up to Anemometer reed interrupts, does it's work and goes back to hibernation. | Critical situation, must be immediately cared for.       |
+| 1       | lowest power      | each Pboot       | hourly updates    | Minimal data reading during a bad panel or dirt on the panel and such. Hibernation but wakes up to Anemometer reed interrupts, does it's work and goes back to hibernation. | Critical situation, must be cared for within 3 days.       |
 | 2       | low power         | 30 minutes       | 30 minutes        | Like P1 + sends data more often maybe each 30 minutes or so                                                                                                                 | RTC timer set to wake up each 30 minutes.                |
 | 3       | Power Saver       | 10 minutes       | 10 minutes        | Like P2 + camera 3&4 snapshots each 30 minutes and data transmissions ea 10 minutes                                                                                         |                                                          |
 | 4       | medium power      | 5 minutes        | 5 minutes         | Like P3 + Data is sent each 5 minutes with life video streaming of cameras 4&5 and cameras 1&2 snapshot only.                                                               |                                                          |
@@ -42,8 +42,14 @@ The stage number is part of the string sent to CSS and can be used by CSS to sup
 | C       | too cold          | @start+1minute   | too cold          |                                                                                                                                                                             | add heat element to Rel3 n.o.?                           |
 | D       | too humid         | @start+1minute   | too humid         |                                                                                                                                                                             | go into hibernation?                                     |
 | E       | no contact        | @start+5minutes  | no contact        | updates missing or pings failing to MWX                                                                                                                                     | CSS generates Status code itself                         |
-| F       |                   |                  |                   |                                                                                                                                                                             | TBD                                                      |                       |
+| F       |                   |                  |                   |                                                                                                                                                                             | TBD                                                      |                       |  
     
+Some of these status levels can be submitted to CSS manually, for instance before a service takedown and when service is finished. Or if an error is detected (like a broken cup from the Anemometer).  
+Some errors the CSS might detect and generate apropriate overly text as needed.
+  
+  
+##Power matrix  
+(must be updated)  
 There are several conditions with the powering of U [Ubiquiti] and Eth [Ethernet Shield] and their recoveries/power ups.  
 
 1) under our control (power management/ power savings/ remote reset)  
