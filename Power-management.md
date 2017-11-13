@@ -48,8 +48,8 @@ Some of these status levels can be submitted to CSS manually, for instance befor
 Some errors the CSS might detect and generate apropriate overly text as needed.
   
   
-##Power matrix  
-(must be updated)  
+## Power matrix  
+(outdated, must be updated)  
 There are several conditions with the powering of U [Ubiquiti] and Eth [Ethernet Shield] and their recoveries/power ups.  
 
 1) under our control (power management/ power savings/ remote reset)  
