@@ -10,8 +10,8 @@ This is a list of the approximate power consumption of various devices:
 | Static System Usage        | Always                                         | 0.5W                                                 | Always on: Fan, Charge Controller, DC/DC converter, Sensors etc      |
 | Ubiquiti Access Point, LZ  | 80sec for transmissions                        | 5-8 W                                                | Wireless connection to AJX                                           |
 | Ethernet shield            | 5sec for transmissions                         | 1 W                                                  | Wired connection to Ubiquiti Access Point                            |
-| Cameras HG/LZ              | When energy is available       | 4W, 5W IR LEDs on                                    | looks down towards HG launch and LZ                                  |
-| Cameras PG,rest area       | When energy is available       | 4W, 5W IR LEDs on                                    | looks up towards PG launch, rest area, Crestline                     |
+| Cameras HG/LZ              | When energy is available       | 4W                                    | looks down towards HG launch and LZ                                  |
+| Cameras PG,rest area       | When energy is available       | 4W                                    | looks up towards PG launch, rest area, Crestline                     |
 | Cameras security 2x        | When energy is available or intrusion alarm       | ea camera: 4W, 5W IR LEDs on                         | Security, both cameras looking down onto Brain Box (make that one??) |
 | Flood light                | Only when intrusion alarm at night             | 12 W                                                 | Security                                                             |
 | Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide 4 cameras with access to the network, hooked to camera 1&2   |
