@@ -20,7 +20,7 @@ This is a list of the approximate power consumption of various devices:
 ## "Staus mode" stages  
 Based on available power and power generation history, a series of power stages regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m, hourly) of the MWX.   
 MWX might need to communicate errors like broken vane or cups.
-The stage number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text: 10m updates, hourly updates etc) onto the MWX CSS weather chart if needed. 
+The status mode number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text: 10m updates, hourly updates etc) onto the MWX CSS weather chart if needed. 
 
 
 
