@@ -63,6 +63,9 @@ With all timers off, a power of a few uA (+20mA fan if left on) can be achieved.
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
-
-
+Use 12V 9AH Battery. Same footprint but much more (must be good brand) expensive.  
+Turn fan on only when high Humidity or Temperature (may not rely on BME280).  
+Use mirrors to deflect sunrise/set onto panel.
+Use lower power AP.
+Use AP power down mode if feasible and available.
 
