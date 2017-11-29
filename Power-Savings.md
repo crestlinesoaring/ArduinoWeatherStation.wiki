@@ -1,7 +1,7 @@
 20. Oct 2017   
 After the already implemented power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions can be implemented to save even more power.  
 These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
-Note: Percentages are in regards to their item's initial (100%) power.  
+Note: Percentages are in regards to the item's initial (100%) power.  
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot.  
 _italic means already implemented_  
 
@@ -64,8 +64,8 @@ Consider solar panel adjustment twice or 4 times a year, especially in winter, t
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
 Use 12V 9AH Battery. Same footprint but much more (must be good brand) expensive.  
-Turn fan on only when high Humidity or Temperature (may not rely on BME280).  
-Use mirrors to deflect sunrise/set onto panel.
-Use lower power AP.
-Use AP power down mode if feasible and available.
+Turn fan on only when high Humidity or high Temperature (must not rely on BME280).  
+Use mirrors to deflect sunrise/set onto panel.  
+Use lower power APs.  
+Use AP power down mode if feasible and available.  
 
