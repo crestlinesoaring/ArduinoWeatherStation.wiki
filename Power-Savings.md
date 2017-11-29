@@ -66,6 +66,7 @@ Raise panel so sun can hit it earlier and later. Panel might be seen and not hid
 Use 12V 9AH Battery. Same footprint but much more (must be good brand) expensive.  
 Turn fan on only when high Humidity or high Temperature (must not rely on BME280).  
 Use mirrors to deflect sunrise/set onto panel.  
-Use lower power APs.  
 Use AP power down mode if feasible and available.  
+Use lower power APs (LoRa?).  
+
 
