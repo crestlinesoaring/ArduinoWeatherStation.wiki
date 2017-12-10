@@ -46,6 +46,8 @@ _Savings: ca 10mA, might not be worth it_
 **L)** extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel).  
 
 **M)** _Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range._    
+
+**N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups. Remove "power" LEDs from all boards (relay, RTC, BME(?) etc).   
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
