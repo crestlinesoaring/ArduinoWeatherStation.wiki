@@ -1,5 +1,5 @@
-20. Oct 2017   
-After the already implemented power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions can be implemented to save even more power.  
+27. Dec 2017   
+After the already implemented power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions were implemented to save even more power.  
 These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
 Note: Percentages are in regards to the item's initial (100%) power.  
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot.  
@@ -9,18 +9,17 @@ _italic means already implemented_
    
 **B)** _Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** DC/DC reducer/controller were not practical, the losses of regular DC/DC converters eat the savings. PWM is still option._A simple 180Ohm resistor reduces current from 25mA (@12V) to 20mA (@8.5V). Faster speed not possible per se._  
+**C)** DC/DC reducer/controller is not practical, the losses of regular DC/DC converters eat the savings. PWM is still an option._A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed not possible per se._  
 _60% saved_  
-_Old:Even more savings (ca.66%) by letting it run slower (needs external circuitry, but could be controlled by M (faster when high temp or high rH)._  
+_Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry, M could also make it faster when needed (high temp or high rH)._  
   
 **D)** _Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
   
 **Da)** _Unpower the USB bridge + 2 LEDs by cutting just three tracks._  
 _Those 3 disconnected tracks are hooked up to a header pin._  
-_Inserting a simple jumper powers the USB bridge when needed (power via USB??)._  
-_The two serial pins from M to the USB bridge (RX0:PE0,TX0:PE1) **must always be made LOW**._  
-not checked what happens if serial data is sent with unpowered USB bridge?  
+_Inserting a simple jumper powers the USB bridge when needed (power via USB was not feasible)._  
+_The TX0 serial pin from M to the USB bridge (TX0:PE1) **must always be made LOW** or set to input._   
 _Savings: ca 15mA (100%)_  
   
 **E)** _Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
@@ -33,9 +32,9 @@ _Knock off Eth Shield: cutting two traces (at via and RJ45 Jack)._
 _In order to repower LEDs when needed, a header pin can be inserted into the via._  
 _A DuPont jumper wire connects them to 3.3V._   
 _Mega: cut trace to Power LED._   
-_Savings: ca 10mA, might not be worth it_  
+_Savings: ca 10mA, might not be worth it, see below_  
   
-**H)** Even kill the CC LEDs?  
+**H)** Even kill the CC LEDs? Not worth it, low power LEDs consume just 1mA.   
 
 **I)** _Disconnect M's on-board regulator, seems to save a few mA_  
   
@@ -43,23 +42,23 @@ _Savings: ca 10mA, might not be worth it_
   
 **K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything.  
   
-**L)** extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel).  
+**L)** extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel). Possible with capacitors as one shots, tested, ok.    
 
-**M)** _Reduce the shunt resistors of the INAs from 50 to 10 (or 5) milliohm. Lowers range._    
+**M)** _Reduce the shunt resistors of the INAs from 50 to 8.333 milliohm. Range is now 4.8A._ Worked really well!    
 
-**N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups. Remove "power" LEDs from all boards (relay, RTC, BME(?) etc).   
+**N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups. _Removed "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
-**As of 11. Nov A)-G) and I)&M) were implemented in an experimental environment resulting in just 2mA (+20mA fan) in sleep mode.**  
+**As of 27. Dec 2017 A)-G) and I)&M) were implemented with Brain2 resulting in just 30mA (+20mA fan) in sleep mode.**  
   
-Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for production.  
-Those Eth LEDs will be only powered for 5 seconds anyhow.  
+Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
+Those Eth LEDs will be only powered for 5 seconds anyhow, but would consume much if due to some error Eth would stay on.  
 The USB bridge can eventually be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
 https://github.com/NicoHood/HoodLoader2  
 
-With all timers off, a power of a few uA (+20mA fan if left on) can be achieved. The RTC's alarm output can wake the M.
+With all timers off, a power of a few uA (+20mA fan if left on) was achieved for the M. The RTC's alarm output can wake the M (connected already).
 
 ## Some measures can also help boosting power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
@@ -68,7 +67,7 @@ Raise panel so sun can hit it earlier and later. Panel might be seen and not hid
 Use 12V 9AH Battery. Same footprint but much more (must be good brand) expensive.  
 Turn fan on only when high Humidity or high Temperature (must not rely on BME280).  
 Use mirrors to deflect sunrise/set onto panel.  
-Use AP power down mode if feasible and available.  
+Use AP power down mode if feasible and available [not available unfortunately].  
 Use lower power APs (LoRa?).  
 
 
