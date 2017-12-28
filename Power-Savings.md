@@ -5,7 +5,7 @@ Note: Percentages are in regards to the item's initial (100%) power.
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot.  
 _italic means already implemented_  
 
-**A)** _Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80%._  
+**A)** _Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80% of M's general usage._  
    
 **B)** _Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%._  
   
