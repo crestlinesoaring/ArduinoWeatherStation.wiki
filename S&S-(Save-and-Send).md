@@ -1,6 +1,6 @@
 S&S is the method/routine to save weather and other data onto memory each minute, and send it after a while.   
 
-It should be possible to save the minute wise data up to a whole day.      
+It should be possible to save the minute wise data up to a whole day.       
 The available storage is not enough to save as much.      
 After consideration of FRAM, Flash, NV Sram and EEPROM, an EEPROM was chosen to save the data.      
 The voltage (5V), case (SO-8), and availability for EEPROMs we use is limited to 2Mbits.      
