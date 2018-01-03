@@ -1,5 +1,5 @@
 27. Dec 2017   
-After the already implemented power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions were implemented to save even more power.  
+After the already installed power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions were implemented to save even more power.  
 These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
 Note: Percentages are in regards to the item's initial (100%) power.  
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot, CC= Charge Controller.  
