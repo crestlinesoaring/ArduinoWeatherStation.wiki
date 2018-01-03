@@ -2,7 +2,7 @@
 After the already implemented power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions were implemented to save even more power.  
 These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
 Note: Percentages are in regards to the item's initial (100%) power.  
-M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot.  
+M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot, CC= Charge Controller.  
 _italic means already implemented_  
 
 **A)** _Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80% of M's general usage._  
@@ -28,11 +28,11 @@ _Savings: ca 15mA (100%)_
 _Note: PRR only applies in active (non-sleep) and idle modes. In other modes, those modules are already turned off._   
   
 **G)** _Killing M and Eth's many LEDs (practically)._  
-_Knock off Eth Shield: cutting two traces (at via and RJ45 Jack)._  
+_Knock off Eth Shields: cutting two traces (at via and RJ45 Jack)._  
 _In order to repower LEDs when needed, a header pin can be inserted into the via._  
 _A DuPont jumper wire connects them to 3.3V._   
 _Mega: cut trace to Power LED._   
-_Savings: ca 10mA, might not be worth it, see below_  
+_Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see below_  
   
 **H)** Even kill the CC LEDs? Not worth it, low power LEDs consume just 1mA.   
 
@@ -42,7 +42,7 @@ _Savings: ca 10mA, might not be worth it, see below_
   
 **K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything.  
   
-**L)** extend hourly Pboots, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel). Possible with capacitors as one shots, tested, ok.    
+**L)** extend hourly Pboots to longer cycles, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel?). Made possible with capacitors as monoflops, tested, ok, not implemented yet.    
 
 **M)** _Reduce the shunt resistors of the INAs from 50 to 8.333 milliohm. Range is now 4.8A._ Worked really well!    
 
@@ -54,7 +54,7 @@ _Savings: ca 10mA, might not be worth it, see below_
 **As of 27. Dec 2017 A)-G) and I)&M) were implemented with Brain2 resulting in just 30mA (+20mA fan) in sleep mode.**  
   
 Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
-Those Eth LEDs will be only powered for 5 seconds anyhow, but would consume much if due to some error Eth would stay on.  
+Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
 The USB bridge can eventually be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
 https://github.com/NicoHood/HoodLoader2  
 
@@ -62,11 +62,11 @@ With all timers off, a power of a few uA (+20mA fan if left on) was achieved for
 
 ## Some measures can also help boosting power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
-Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc.  
+Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc. No significant scratches or damages were observed in Dec 2017.   
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
 Use 12V 9AH Battery. Same footprint but much more (must be good brand) expensive.  
 Turn fan on only when high Humidity or high Temperature (must not rely on BME280).  
-Use mirrors to deflect sunrise/set onto panel.  
+Use mirrors to deflect sunrise/set onto panel.  Might be seen and not hidden anymore.   
 Use AP power down mode if feasible and available [not available unfortunately].  
 Use lower power APs (LoRa?).  
 
