@@ -55,7 +55,8 @@ _Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see belo
   
 Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
-The USB bridge can eventually be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
+Since Jan 2018 the USB bridge can be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
+_Partially implemented, no HW scratching needed thanks to Nico's amazing hoodloader!_
 https://github.com/NicoHood/HoodLoader2  
 
 With all timers off, a power of a few uA (+20mA fan if left on) was achieved for the M. The RTC's alarm output can wake the M (connected already).
