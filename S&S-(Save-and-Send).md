@@ -3,8 +3,8 @@ The variable time of saving vs sending can range from 5 minutes to a whole day.
 
 Data/Memory:   
 As of Jan 2018 our raw data is 50 Bytes per minute (check!)  
-A regular day has 24*60 =1440 minutes.
-Since resets and reboots may happen during the data saving, a 73KByte (1440*50Bytes=72000 Bytes) non-volatile storage is needed. 
+A regular day has 24 x 60 =1440 minutes.
+Since resets and reboots may happen during the data saving, a 73KByte (1440 x 50Bytes=72000 Bytes) non-volatile storage is needed. 
 
 Memory:  
 M's available storage is not enough to save as much.      
