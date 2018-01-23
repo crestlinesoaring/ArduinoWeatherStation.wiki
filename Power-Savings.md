@@ -7,9 +7,10 @@ _italic means already implemented_
 
 **A)** _Low-Power library. The "power down sleep mode (i.e. 8 second cycles)" saves over 80% of M's general usage._  
    
-**B)** _Using a $23 fan (now$8). The quality Papst fan runs much more efficient and saves 50%._  
+**B)** _Using a $23 fan. The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** DC/DC reducer/controller is not practical, the losses of regular DC/DC converters eat the savings. PWM is still an option._A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed not possible per se._  
+**C)** DC/DC reducer/controller is not practical, the losses of regular DC/DC converters eat the savings. PWM is still an option.   
+_A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed not possible per se._  
 _60% saved_  
 _Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry, M could also make it faster when needed (high temp or high rH)._  
   
@@ -17,19 +18,18 @@ _Even more savings (ca.66%) possible by turning fan off, but that needs external
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
   
 **Da)** _Unpower the USB bridge + 2 LEDs by cutting just three tracks._  
-_Those 3 disconnected tracks are hooked up to a header pin._  
+_Those 3 disconnected tracks can be hooked up to a header pin._  
 _Inserting a simple jumper powers the USB bridge when needed (power via USB was not feasible)._  
 _The TX0 serial pin from M to the USB bridge (TX0:PE1) **must always be made LOW** or set to input._   
 _Savings: ca 15mA (100%)_  
 
-**Db)** _A software Power_down of the USB bridge is implemented so that if no USB cable is attached or no data was transferred for 30 seconds, the 16U2 goes into deep sleep mode.   
-The 2 LEDs which the 16U2 USB bridge drives are passivated._  
+**Db)** _A software Power_down of the 16U2 USB bridge was implemented Jan 2018 so that if no USB cable is attached or no data was transferred for 30 seconds, the 16U2 goes into deep sleep mode.   
+The 2 LEDs which the 16U2 USB bridge drives are passivated by software also._  
 
   
 **E)** _Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
   
 **F)** _Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
-_Note: PRR only applies in active (non-sleep) and idle modes. In other modes, those modules are already turned off._   
   
 **G)** _Killing M and Eth's many LEDs (practically)._  
 _Knock off Eth Shields: cutting two traces (at via and RJ45 Jack)._  
@@ -40,11 +40,11 @@ _LED Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see 
   
 **H)** Even kill the CC LEDs? Not worth it, low power LEDs consume just 1mA.   
 
-**I)** _Disconnect M's on-board regulator, seems to save a few mA_  
+**I)** _Disconnect M's on-board regulator, does save a few mA_  
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
-**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything.  
+**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything directly.  
   
 **L)** extend hourly Pboots to longer cycles, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel?). Made possible with capacitors as monoflops, tested, ok, not implemented yet.    
 
@@ -57,7 +57,7 @@ _LED Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see 
   
 **As of 27. Dec 2017 A)-G) and I)&M) were implemented with Brain2 resulting in just 30mA (+20mA fan) in sleep mode.**  
   
-Unpowering the USB bridge (23mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
+Unpowering the USB bridge (22mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
 Since Jan 2018 the USB bridge can be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
 _Fully implemented, no HW scratching needed thanks to Nico's amazing hoodloader2!_
