@@ -13,7 +13,7 @@ then, at exactly 3600 seconds, the second AND gate is activated and resets the t
 (brief)
 
 
-h1.Sboot
+Sboot
 Sboot (Soft reboot) is a backup to the Pboot (Power reboot).
 It uses the WD to loop through the hour in 8 second steps.
 If a pboot didn't happen after an hour, Sboot issues a WD reset.
