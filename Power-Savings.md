@@ -21,6 +21,10 @@ _Those 3 disconnected tracks are hooked up to a header pin._
 _Inserting a simple jumper powers the USB bridge when needed (power via USB was not feasible)._  
 _The TX0 serial pin from M to the USB bridge (TX0:PE1) **must always be made LOW** or set to input._   
 _Savings: ca 15mA (100%)_  
+
+**Db)** _A software Power_down of the USB bridge is implemented so that if no USB cable is attached or no data was transferred for 30 seconds, the 16U2 goes into deep sleep mode.   
+The 2 LEDs which the 16U2 USB bridge drives are passivated._  
+
   
 **E)** _Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
   
@@ -32,7 +36,7 @@ _Knock off Eth Shields: cutting two traces (at via and RJ45 Jack)._
 _In order to repower LEDs when needed, a header pin can be inserted into the via._  
 _A DuPont jumper wire connects them to 3.3V._   
 _Mega: cut trace to Power LED._   
-_Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see below_  
+_LED Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see below_  
   
 **H)** Even kill the CC LEDs? Not worth it, low power LEDs consume just 1mA.   
 
@@ -53,13 +57,14 @@ _Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see belo
   
 **As of 27. Dec 2017 A)-G) and I)&M) were implemented with Brain2 resulting in just 30mA (+20mA fan) in sleep mode.**  
   
-Unpowering the USB bridge (5mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
+Unpowering the USB bridge (23mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
 Since Jan 2018 the USB bridge can be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
-_Partially implemented, no HW scratching needed thanks to Nico's amazing hoodloader!_
+_Fully implemented, no HW scratching needed thanks to Nico's amazing hoodloader2!_
 https://github.com/NicoHood/HoodLoader2  
 
-With all timers off, a power of a few uA (+20mA fan if left on) was achieved for the M. The RTC's alarm output can wake the M (connected already).
+With all timers off, a power draw of just a few hundred uA was achieved for the ATMega2560 and 16U2 USB bridge.  
+The RTC's alarm output can wake the M (connected already).  
 
 ## Some measures can also help boosting power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
