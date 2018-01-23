@@ -1,15 +1,15 @@
 (brief)
-Being in the raw and remote wilderness, at the slope of a high hill, an automatic reset is implemented to ensure continuour operation.
-Pboot is a self contained circuit which turns off the power to the M at each hour for 8 seconds.
-Power is turned off at 3592 seconds (1 hour minus 8s) and is turned on again at 3600s exactly.
+Our weatherstation is in the raw and remote wilderness, at the slope of a high hill, so we implemented an automatic reboot to ensure continuous operation.
+It is actually a power cycle we accomplish with Pboot.
+Pboot is a self contained circuit which turns off the power to the M each hour for 8 seconds.
+Power is turned off at 3592 seconds (1 hour minus 8s) and is turned on again at 3600 seconds exactly.
 Each hour, 24h/365.
 
-Circuit is derived from a 24h/12h power cycling circuit.
-Two 2^14 timers (4060) are driven by the (default) 32kHz output from the RTC.
+This circuit is derived from a 24h/12h power cycling circuit.
+Two 2^14 timers (4060) are driven by the (default) 32kHz output from the ZS-042 (DS3231 based) RTC.
 Two "AND" gates connect to various counter outputs representing a certain binary stage count at mentioned times.
 The first AND gate drives the N.C. (normally closed) relay and activates at 3592 seconds (1 hour minus 8s).
-Power to the M goes through the N.C. pins and is disrupted for 8 seconds.
-then, at exactly 3600 seconds, the second AND gate is activated and resets the timers and a new cycle begins.
+Eight seconds later, at exactly 3600 seconds, the second AND gate is activated and resets the timers and a new cycle begins.
 (brief)
 
 
@@ -19,23 +19,22 @@ It uses the WD to loop through the hour in 8 second steps.
 If a pboot didn't happen after an hour, Sboot issues a WD reset.
 
 Watchdog Timer (WDT):
-The WDT on the Mega is driven by an internal 128kHz oscillator.
-Instead of the 8/16bit timers, which use an external resonator.
-Such an External Resonator is vulnerable to high humidity which might interfere with the high ohm resonator.
-The internal osczillator is less vulnerable to such humidity.
+Contrary to the 8/16bit timers, which use an external resonator, the WDT on the Mega is driven by an internal 128kHz oscillator.
+External Resonators are very vulnerable to the high humidity levels we experience.
+The internal on-chip oscillator is less vulnerable to such humidity related issues.
 This separate, internal oscillator also works in the lowest power mode: SLEEP_MODE_PWR_DOWN which we are using.
 
 Internal Oscillator Precision:
-The Internal oscillator (which WD is driven from) is guaranteed to be ±10% without any tuning. 
-For an hour this would be 3600s+360s = 3960s, and that would eat into 6 minutes of data gathering, worst case.
-We could either use the RTC as reference or tune the internal oscillator OSCCAL variable.
+Unfortunately, the Internal oscillator (which drives above WDT) is guaranteed to be up to ±10% without any tuning. 
+For an hour this would eat into 6 minutes of data gathering, worst case.
+We could either use the RTC as reference or tune the internal oscillator (OSCCAL variable).
 This variable will be different for each M.
-If OSCCAL value is tuned, the timing error is reduced to +/- 1% over the temperature range.
+If OSCCAL value is tuned, the timing error can be reduced to +/- 1% over the temperature range.
 
 For now we'll use 3960s as worst case scenario + 10 seconds (Ariadne) + 6 seconds (time to boot)= 3976s as the timeout.
 3976s/8s = 497 loops.
 
-WD will wake up the M each 8 seconds and if (variable) Sbootcount exceeded 497 it makes a WD reset.
+WD will wake up the M each 8 seconds and if the Variable Sbootcount exceeded 497 counts it triggers an WD reset.
 
 After each Pboot (or reboot in general?), the Sbootcount variable is reset to 497.
 Think: if Pboot failed this will move through the hours due to the extra "oscillator tolerance margin" seconds.
