@@ -24,7 +24,7 @@ External Resonators are very vulnerable to the high humidity levels we experienc
 The internal on-chip oscillator is less vulnerable to such humidity related issues.
 This separate, internal oscillator also works in the lowest power mode: SLEEP_MODE_PWR_DOWN which we are using.
 
-Internal Oscillator Precision:
+Watchdog Oscillator Precision:
 Unfortunately, the Watchdog Oscillator (which drives above WDT) can be off by some large percentage (10%?). 
 For an hour this would eat into 6 minutes of data gathering, worst case.
 We would need to use the RTC as reference to stay inside the schedule of sending.
