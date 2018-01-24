@@ -28,8 +28,8 @@ Watchdog Oscillator Precision:
 Unfortunately, the Watchdog Oscillator (which drives above WDT) can be off by some large percentage (10%?). 
 For an hour this would eat into 6 minutes of data gathering, worst case.
 We would need to use the RTC as reference to stay inside the schedule of sending.
-We compare and calculate the discrepancy between the RTC and the internal Watchdog Oscillator in a Variable WDelta.
-WDelta will be different for each M.
+We compare and calculate the discrepancy between the RTC and the internal Watchdog Oscillator to work out the actual elapsed time.
+WDelta will be different for each M. 
 
 For now we'll use 3960s as worst case scenario + 10 seconds (Ariadne) + 6 seconds (time to boot)= 3976s as the timeout.
 3976s/8s = 497 loops.
