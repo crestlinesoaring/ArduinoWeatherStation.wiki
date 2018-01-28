@@ -9,10 +9,11 @@ _italic means already implemented_
    
 **B)** _Using a $23 fan. The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** DC/DC reducer/controller is not practical, the losses of regular DC/DC converters eat the savings. PWM is still an option.   
+**C)** DC/DC reducer/controller for Fan speed control is not practical, the losses of regular DC/DC converters eat the savings. Driving the fan via PWM is still an option.   
 _A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed not possible per se._  
 _60% saved_  
 _Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry, M could also make it faster when needed (high temp or high rH)._  
+Fan might need to turn faster to counter effects of humidity.   
   
 **D)** _Keeping the USB bridge reset. (must make it easy to allow USB upload)_  
 _Unfortunately, even when reset, the USB bridge consumes quite some mAs!_    
@@ -39,12 +40,13 @@ _Mega: cut trace to Power LED._
 _LED Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see below_  
   
 **H)** Even kill the CC LEDs? Not worth it, low power LEDs consume just 1mA.   
-
-**I)** _Disconnect M's on-board regulator, does save a few mA_  
+   
+**I)** _Disconnect M's on-board 5V DC/DC linear regulator, does save a few mA (7mA to 11mA)_  
+Disconnect M's on-board 3,3V DC/DC linear regulator, does save a few mA (1mA to 2.5mA)   
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
-**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to supply everything directly.  
+**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, isolated 3,3V DC/DC converter to power everything directly and most efficiently.  
   
 **L)** extend hourly Pboots to longer cycles, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel?). Made possible with capacitors as monoflops, tested, ok, not implemented yet.    
 
@@ -59,12 +61,12 @@ _LED Savings: ca 2mA for M, 8mA for Eth, but might not be worth it for Eth, see 
   
 Unpowering the USB bridge (22mA) and killing the Eth LEDs (10mA for just a few seconds) are mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
-Since Jan 2018 the USB bridge can be hibernated by changing its firmware, a much more functionable and elegant approach than HW scratching.   
+Since Jan 2018 the USB bridge is hibernated by using a changed firmware, a much more functionable and elegant approach than HW scratching.   
 _Fully implemented, no HW scratching needed thanks to Nico's amazing hoodloader2!_
 https://github.com/NicoHood/HoodLoader2  
 
-With all timers off, a power draw of just a few hundred uA was achieved for the ATMega2560 and 16U2 USB bridge.  
-The RTC's alarm output can wake the M (connected already).  
+With all timers off, a power draw of roughly 1 mA was achieved for the ATMega2560 and 16U2 USB bridge.  
+The RTC's alarm output can wake the M (hooked up to Pin2 already).  
 
 ## Some measures can also help boosting power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
