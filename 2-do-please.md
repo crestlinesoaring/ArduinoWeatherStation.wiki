@@ -4,8 +4,8 @@ this is the list of tasks which need to be implement, with priority top down.
 
 A) Power management   
 Most urgent is a scheme to power up the cameras if conditions (time of day, battery status, good, strong sunshine) allow for it.   
-Right now, we would manually remotely turn them on each hour *thry get turned off by Pboot each hour).   
-
+Right now, we would manually remotely turn them on each hour (they get turned off by Pboot each hour).   
+Please see [CB] below.
 
 B) Batch Data saving.  
 Data will still be collected each minute and can be saved from (5) minutes to hours (? if xmission fails?).  
@@ -18,11 +18,11 @@ The voltage from battery should be subtracted by 10V, and the rest is represente
 
 Lance came up with a nice compression which saves much space.  
 
-I added a 1Mbit EEPROM to the RTC   
+I added a 1Mbit EEPROM to the RTC, allowing for days storage.   
 http://www.ebay.com/itm/RTC-Real-Time-Clock-Memory-Module-For-Arduino-DS3231-AT24C32-IIC-Precision-/141135165489  
 https://edwardmallon.wordpress.com/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/  
 
-Brain3 will also have an SD Card needed.
+Brain3 will also have an SD Card if needed.
 https://www.adafruit.com/product/1895  
 https://www.adafruit.com/product/1897    
 
@@ -37,7 +37,7 @@ In case no ping replies, (LZ or internet in general), abort pings and that trans
 Compress and save that data (maybe just the important stuff like weather data) and try to retransmit next minute.  
 
 E) add temperature emergency shutoff  
-Hibernation (P0, see wiki) mode if internal temperature goes above 50C  
+Hibernation (P0, see wiki) mode if internal temperature goes above 50C to avoid runaway situation   
 Low power mode P1 if temperature is above 40C  
 Reduce CC if temperature goes above 35C (like 350mA?)  
 
@@ -46,17 +46,16 @@ This is just for internal temperature until the CameraBox is hooked up.
 Or please put BME C right into it's designated ("internal temp") spot.    
 I think this is done already, thank you, Lance!   
 
-H) Change program from loop based to interrupt driven   
+H) Change program from loop based to (each minute) interrupt driven.   
 
 I) self test  
-Check of all peripherals and a few rotations of vane and speed.   
+Check of all peripherals and a few rotations of vane and speed after each reboot.   
 Right now, several separate programs have to be flashed just to check some specific peripherals.  
-Would be great if there would be a stripped down WX program with self tests.  
-
+For production, it would be great if there would be a stripped down WX program with more thorough self tests.  
 
 J) use non-blocking i2c, several (soft) i2c  
 If power to the sensors is low, the program gets stuck right now and never recovers, even if voltage goes up again.  
-Use a separate (soft) i2c bus for the RTC (only).  
+Use a separate (soft) i2c bus for the RTC only.  
 Use a separate (soft) i2c bus for the external sensors/stuff.  
 Use internal i2c bus for internal stuff, but use non-blocking library.  
 
@@ -81,7 +80,8 @@ M) Soft-Pboot. Since Rel2 and Rel4 and U won't be under the Pboot control anymor
 Once CameraBox [CB] is installed:
 
 [CB]1) state after Pboot.   
-All 12V peripherals (except U) will be turned off during a reset or Pboot!!  
+All 12V peripherals (except U) will be turned off during a reset or Pboot!!   
+Note, a 28 second delay was added to the camera drivers, so they stay on during a Pboot. They stay off if they were off before Pboot.    
 Pboot was not designed to be each hour and cannot keep track of the on/off state of the peripherals (U, Cameras, speed display etc) during/after the 5V hourly Pboots.  
 The M holds and controls the on/off state of those peripherals, and must save them and reapply them after a Pboot (like with the U and Eth currently).  
 
