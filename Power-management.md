@@ -1,5 +1,20 @@
 ## Introduction
-The weather station's power source is a solar panel and a battery.  Carefully managing this limited power is important, especially with relatively high power-consumption components such as the long-range radio.
+The weather station's power source is a solar panel and a battery.   
+
+The goal is to sustain basic operation for up to a week, the estimated time it takes for somebody to drive out and check/rerpair.   
+
+Carefully managing this limited power is important, especially with relatively high power-consumption components such as the long-range radio or the cameras.   
+
+By nature, lithium-ion batteries are dangerous and can cause fires.    
+Since a service schedule or supervision is not guaranteed at MWX, a 7Ah/12V SLA battery was chosen.   
+
+So that battery is mostly to support a week of "hybernated" weather data gathering and sending.    
+If charging drops below a certain level, all other functions (cameras, sending data each minute) must stop immediately.   
+Once charging picks up again, the other functions can be enabled again.   
+
+Saving power for the most important function of this station, i.e. recording and sending weather data, is highest priority.   
+On 10th October 2017 we had low fog, clouds, and rain, leading to nearly no charge. We must be able to sustain a week of such days. Or even a broken solar panel, or a break in the power cables with no charge whatsoever.
+
 
 ## Power consumption
 This is a list of the approximate power consumption of various devices:
@@ -10,11 +25,11 @@ This is a list of the approximate power consumption of various devices:
 | Static System Usage        | Always                                         | 0.5W                                                 | Always on: Fan, Charge Controller, DC/DC converter, Sensors etc      |
 | Ubiquiti Access Point, LZ  | 80sec for transmissions                        | 5-8 W                                                | Wireless connection to AJX                                           |
 | Ethernet shield            | 5sec for transmissions                         | 1 W                                                  | Wired connection to Ubiquiti Access Point                            |
-| Cameras HG/LZ              | When energy is available       | 4W                                    | looks down towards HG launch and LZ                                  |
-| Cameras PG,rest area       | When energy is available       | 4W                                    | looks up towards PG launch, rest area, Crestline                     |
-| Cameras security 2x        | When energy is available or intrusion alarm       | ea camera: 4W, 5W IR LEDs on                         | Security, both cameras looking down onto Brain Box (make that one??) |
+| Camera HG/LZ              | When energy is available       | 4W                                    | looks down towards HG launch and LZ                                  |
+| Camera PG,rest area       | When energy is available       | 4W                                    | looks up towards PG launch, rest area, Crestline                     |
+| Camera security          | When energy is available or intrusion alarm       | camera: 4W, 5W w IR LEDs on                         | Security, one camera looking down onto Brain Box |
 | Flood light                | When intrusion alarm at night             | 12 W                                                 | Security                                                             |
-| Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provide 4 cameras with access to the network, hooked to camera 1&2   |
+| Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provides 4 cameras with access to the network   |
 | Speed Display              | during flyable times, when energy is available | 12 W                                                 | 7 Segment Speed Display (during flyable times)                       |
 
 ## "Staus mode" stages  
