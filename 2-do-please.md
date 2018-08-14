@@ -1,15 +1,16 @@
-please move this from wiki to where you see fit.
-
 Hi all,
-here is the list I ask you to please implement if possible, with priority top down.
-You can move their priorities around if you want.
+this is the list of tasks which need to be implement, with priority top down.
 
-A) Power management
+
+A) Power management   
+Most urgent is a scheme to power up the cameras if conditions (time of day, battery status, good, strong sunshine) allow for it.   
+Right now, we would manually remotely turn them on each hour *thry get turned off by Pboot each hour).   
+
 
 B) Batch Data saving.  
 Data will still be collected each minute and can be saved from (5) minutes to hours (? if xmission fails?).  
-At nights or during power saving modes etc., only weather data needs to be saved.  
-If there is space for one byte, voltage of the battery would be really great.  
+Only weather data needs to be saved at nights or during power saving modes etc.
+If there is space for one extra byte, voltage of the battery would be really great.  
 For voltage we would need only one byte (hex, 1-254 each digit = two millivolts).   
 The voltage from battery should be subtracted by 10V, and the rest is represented with 1-254 (10.02V...15.08V)  
 "0" means the battery is below 10V.   
@@ -17,11 +18,11 @@ The voltage from battery should be subtracted by 10V, and the rest is represente
 
 Lance came up with a nice compression which saves much space.  
 
-We could also use the RAM of the RTC  
+I added a 1Mbit EEPROM to the RTC   
 http://www.ebay.com/itm/RTC-Real-Time-Clock-Memory-Module-For-Arduino-DS3231-AT24C32-IIC-Precision-/141135165489  
 https://edwardmallon.wordpress.com/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/  
 
-I also offer to put in an SD Card or an FRAM if needed (prefer not to, but just in case...)  
+Brain3 will also have an SD Card needed.
 https://www.adafruit.com/product/1895  
 https://www.adafruit.com/product/1897    
 
@@ -32,36 +33,23 @@ And while everything is turned on already, all "other" current data (temperature
 
 D) use ping before transmission  
 Some "Ping" checking should be done before starting transmissions.  
-In case no ping replies, (LZ is down or object in path etc), abort pings and that transmission after 20 seconds.  
-Save that data (maybe just the important stuff like weather data) and try to retransmit next minute.  
+In case no ping replies, (LZ or internet in general), abort pings and that transmission after 20 seconds.  
+Compress and save that data (maybe just the important stuff like weather data) and try to retransmit next minute.  
 
 E) add temperature emergency shutoff  
-Hibernation (P0, see wiki) mode if temperature goes above 50C  
-low power mode P1 if temperature is above 40C  
-reduce CC if temperature goes above 35C (like 350mA?)  
+Hibernation (P0, see wiki) mode if internal temperature goes above 50C  
+Low power mode P1 if temperature is above 40C  
+Reduce CC if temperature goes above 35C (like 350mA?)  
 
-G) Move BME's C (thank you Lance for the BME's C!) into RTC temp slot, use current BME C for your F?  
+G) Move BME's "degrees in Celsius" (thank you Lance for the BME's C!) into RTC temp slot, use current BME C for your F?   
 This is just for internal temperature until the CameraBox is hooked up.  
-Or please put BME C right into it's designated ("internal temp") spot.  
+Or please put BME C right into it's designated ("internal temp") spot.    
+I think this is done already, thank you, Lance!   
 
-H) Dja will do this...  
-software debouncing  
-capable to handle weird Reed relays' behaviour. 
-I will add some RC constant for now, but from what I understood, does the current software not account for the "release" bounces, so RC wouldn't help there.  
-I hooked it all up to my scope and was quite suprised, it is very different than I anticipated.  
-The "on" time, where the Reed is shorted by a magnet, is 120 Degrees, and "off" only ca 60!  
-Being connected to ground, that means that it is "LOW" for 120 degrees, and "HIGH" for 60.  
-I rechecked with the two spares I have, same thing.  
-So the "HIGH" pulse is what we need to focus on, and debounce softwarewise accordingly ("release" bounces first).  
-
-If interrupt can change polarity of flank that's the best approach. 
-Enable high going flank interrupt, when interrupt happened, disable interrupt right away, wait 10msec.  
-Enable low going flank interrupt, when interrupt happened, disable interrupt right away, wait for 10msec
-Please also turn off the internal pull-up (if it was on), as it would screw up the RC circuit.  
+H) Change program from loop based to interrupt driven   
 
 I) self test  
-check of all peripherals and a few rotations of vane and speed.   
-This is for Marshall.  
+Check of all peripherals and a few rotations of vane and speed.   
 Right now, several separate programs have to be flashed just to check some specific peripherals.  
 Would be great if there would be a stripped down WX program with self tests.  
 
