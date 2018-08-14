@@ -25,16 +25,16 @@ This is a list of the approximate power consumption of various devices:
 | Static System Usage        | Always                                         | 0.5W                                                 | Always on: Fan, Charge Controller, DC/DC converter, Sensors etc      |
 | Ubiquiti Access Point, LZ  | 80sec for transmissions                        | 5-8 W                                                | Wireless connection to AJX                                           |
 | Ethernet shield            | 5sec for transmissions                         | 1 W                                                  | Wired connection to Ubiquiti Access Point                            |
-| Camera HG/LZ              | When energy is available       | 4W                                    | looks down towards HG launch and LZ                                  |
-| Camera PG,rest area       | When energy is available       | 4W                                    | looks up towards PG launch, rest area, Crestline                     |
+| Camera HG/LZ              | When solar energy is available       | 4W                                    | looks down towards HG launch and LZ                                  |
+| Camera PG,rest area       | When solar energy is available       | 4W                                    | looks up towards PG launch, rest area, Crestline                     |
 | Camera security          | When energy is available or intrusion alarm       | camera: 4W, 5W w IR LEDs on                         | Security, one camera looking down onto Brain Box |
-| Flood light                | When intrusion alarm at night             | 12 W                                                 | Security                                                             |
-| Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provides 4 cameras with access to the network   |
-| Speed Display              | during flyable times, when energy is available | 12 W                                                 | 7 Segment Speed Display (during flyable times)                       |
+| Flood light                | When energy is available and intrusion alarm at night             | 12 W                                                 | Security                                                             |
+| Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provides the 3 cameras with access to the network   |
+| Speed Display              | during flyable times, when solar energy is available | 12 W                                                 | 7 Segment Speed Display (during flyable times)                       |
 
 ## "Staus mode" stages  
-Based on available power and power generation history, a series of power stages regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m, hourly) of the MWX.   
-MWX might need to communicate errors like broken vane or cups.
+Based on available power and power generation history, a series of power stages will regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m, hourly) of the MWX.   
+MWX might need to communicate errors like problems with the solar panel or broken vane or cups.
 The status mode number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text: 10m updates, hourly updates etc) onto the MWX CSS weather chart if needed. 
 
 
@@ -42,7 +42,7 @@ The status mode number is part of the string sent to CSS and can be used by CSS 
 | Satus # | Satus mode        | CSS updated      | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
 |---------|-------------------|------------------|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
 |         |                   |                  |                   |                                                                                                                                                                             |                                                          |
-| 0       | no power          | once             | no power          | Hibernation if battery goes below 11.5V. No data is collected. RTC or Pboot restart M to reevaluate conditions.                                                             | Critical situation, Damages if not repaired within a day |
+| 0       | no power          | once             | no power          | Total hibernation if battery goes below 11.5V. No data is collected. RTC or Pboot restart M to reevaluate conditions.                                                             | Critical situation, results in battery damage if not repaired within a day |
 | 1       | lowest power      | each Pboot       | hourly updates    | Minimal data reading during a bad panel or dirt on the panel and such. Hibernation but wakes up to Anemometer reed interrupts, does it's work and goes back to hibernation. | Critical situation, must be cared for within 3 days.       |
 | 2       | low power         | 30 minutes       | 30 minutes        | Like P1 + sends data more often maybe each 30 minutes or so                                                                                                                 | RTC timer set to wake up each 30 minutes.                |
 | 3       | Power Saver       | 10 minutes       | 10 minutes        | Like P2 + camera 3&4 snapshots each 30 minutes and data transmissions ea 10 minutes                                                                                         |                                                          |
