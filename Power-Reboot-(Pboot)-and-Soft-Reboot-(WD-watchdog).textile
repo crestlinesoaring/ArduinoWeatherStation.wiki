@@ -1,13 +1,13 @@
 (brief)
 Our weatherstation is in the raw and remote wilderness, at the slope of a high hill, so we implemented an automatic reboot to ensure continuous operation.
-It is actually a power cycle we accomplish with Pboot.
+It is actually a power cycle (turn off Mega and electronics, and then on again) we accomplish with Pboot.
 Pboot is a self contained circuit which turns off the power to the M each hour for 8 seconds.
 Power is turned off at 3592 seconds (1 hour minus 8s) and is turned on again at 3600 seconds exactly.
 Each hour, 24h/365.
 
 This circuit is derived from a 24h/12h power cycling circuit.
 Two 2^14 timers (4060) are driven by the (default) 32kHz output from the ZS-042 (DS3231 based) RTC.
-Two "AND" gates connect to various counter outputs representing a certain binary stage count at mentioned times.
+Two "AND" gates connect to various counter outputs representing a the binary count stages at mentioned times.
 The first AND gate drives the N.C. (normally closed) relay and activates at 3592 seconds (1 hour minus 8s).
 Eight seconds later, at exactly 3600 seconds, the second AND gate is activated and resets the timers and a new cycle begins.
 (brief)
