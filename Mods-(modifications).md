@@ -1,7 +1,7 @@
 We try to use as many off the shelf components, of which some need slight modifications.    
 Below is a list of those soft and hardware mods.   
 
-Software:   
+**Software:**   
 Mega:   
 The Mega bootloader needs to be changed to one which allows for remote updates.   
 Bootloader updates are made via an ISP port. An USBasp with updated firmware (to allow >64K bootloaders) is plugged onto that ISP port for the bootloader update. The TCP settings need also to be stored in EEPROM.   
