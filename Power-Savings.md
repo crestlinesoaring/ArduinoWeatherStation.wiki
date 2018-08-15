@@ -1,6 +1,6 @@
 14. August 2018   
 Several methods are used to conserve power.   
-The Ubiquiti link to the LZ and/or the Ethernet shield are truned on only when needed for transmissions.   
+The Ubiquiti link to the LZ and/or the Ethernet shield are turned on only when needed for transmissions.   
 The mega itself is modded to reduce general consumption.
 During nights, the Mega is put into deep hybernation (this will change when interrupts work).
 A few other software and hardware solutions were implemented to save even more power.  
@@ -10,12 +10,12 @@ Note: Percentages are in regards to the item's initial (100%) power.
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot, CC= Charge Controller.  
 _italic means already implemented_  
 
-**A)** _Low-Power library. The nightly "power down sleep mode (i.e. 8 second cycles)" saves over 80% of M's general usage._  
+**A)** _Low-Power library. The nightly "hybernation mode" saves over 80% of M's general usage._  
    
 **B)** _Using a $23 fan. The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** DC/DC reducer/controller for Fan speed control is not practical, the losses of regular DC/DC converters eat the savings. Driving the fan via PWM is still an option.   
-_A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed (when needed) not yet implemented._  
+**C)** DC/DC reducer/controller for Fan speed control is not practical, the losses of regular DC/DC converters eat the savings. Driving the fan via PWM is still a good but extra effort/difficult to implement option (easier now since no isolation).   
+_A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speeds (when needed) not yet implemented._  
 _60% saved_  
 Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry.   
 When needed, to counter effects of humidity or high temp, M could make the fan spin faster.   
