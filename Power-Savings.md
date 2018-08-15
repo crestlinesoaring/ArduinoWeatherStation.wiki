@@ -1,6 +1,11 @@
 27. Dec 2017   
-After the already installed power savings (turning on Ubiquiti and Ethernet shield only when transmitting), a few other software and hardware solutions were implemented to save even more power.  
+Several methods are used to conserve power.   
+The Ubiquiti link to the LZ and Ethernet shield are truned on only when needed for transmissions.   
+The mega itself is modded to reduce general consumption.
+During nights, the Mega is put into deep hybernation (this will change when interrupts work).
+A few other software and hardware solutions were implemented to save even more power.  
 These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
+
 Note: Percentages are in regards to the item's initial (100%) power.  
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot, CC= Charge Controller.  
 _italic means already implemented_  
