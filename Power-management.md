@@ -1,14 +1,14 @@
 ## Introduction
-The weather station's power source is a solar panel and a battery.   
+The weather station's power source is a solar panel and a rechargeable battery.   
 
 The goal is to sustain basic operation for up to a week, the estimated time it takes for somebody to drive out and check/rerpair.   
 
 Carefully managing this limited power is important, especially with relatively high power-consumption components such as the long-range radio or the cameras.   
 
-By nature, lithium-ion batteries are dangerous and can cause fires.    
-Since a service schedule or supervision is not guaranteed at MWX, a 7Ah/12V SLA battery was chosen.   
+By their nature, Lithium-Ion batteries are dangerous and can cause fires.    
+Thus, since a service schedule or supervision is not guaranteed at MWX, a 7Ah/12V SLA battery was chosen.   
 
-So that battery is mostly to support a week of "hybernated" weather data gathering and sending.    
+That battery is mostly to support a week of "hybernated" weather data gathering and sending.    
 If charging drops below a certain level, all other functions (cameras, sending data each minute) must stop immediately.   
 Once charging picks up again, the other functions can be enabled again.   
 
@@ -33,10 +33,10 @@ This is a list of the approximate power consumption of various devices:
 | Speed Display              | during flyable times, when solar energy is available | 12 W                                                 | 7 Segment Speed Display (during flyable times)                       |
 
 ## "Staus mode" stages  
-Based on available power and power generation history, a series of power stages will regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m, hourly) of the MWX.   
+Based on available power and power generation history, a series of power stages will regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (1m,5m,10m,hourly) of the MWX.   
 MWX might need to communicate errors like problems with the solar panel or broken vane or cups.
-The status mode number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text: 10m updates, hourly updates etc) onto the MWX CSS weather chart if needed. 
-
+The status mode number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text: 10m updates, hourly updates etc) onto the MWX CSS weather chart if needed.  
+The status can also be updated/overwritten by sending a preformatted string to CSS, for instance right before MWX is taken offline for maintenance.
 
 
 | Satus # | Satus mode        | CSS updated      | CSS overlay text  | Description                                                                                                                                                                 | Notes                                                    |
@@ -63,29 +63,39 @@ Some of these status levels can be submitted to CSS manually, for instance befor
 Some errors the CSS might detect and generate apropriate overly text as needed.
   
   
-## Power matrix  
-(outdated, must be updated)  
-There are several conditions with the powering of U [Ubiquiti] and Eth [Ethernet Shield] and their recoveries/power ups.  
+##  U [Ubiquiti] and Eth [Ethernet Shield] power control 
+(updating, doesn't belong here, really)  
+U and Eth both consume much power and must be turned off if not in use.
+Eth also generates much heat.
+U and Eth are powered up by default with some pull ups.  
+They can be turned off only by M's pins.
+This is to ensure the possibillity to make remote updates in case the program was bad.
 
-1) under our control (power management/ power savings/ remote reset)  
-The "turn on U, wait 75 seconds, then turn on Eth, wait 5 seconds" timing is used when we are in direct control of the U and Eth (i.e. not after reboots or resets). U and Eth are turned on to submit accumulated WX data, be it in (standard) 5 minute intervalls or up to hourly when low power conditions exist. It is also used first thing early mornings to send all WX data gathered during night.
-Remote updates are possible in these situations.  
+Depending on time of day and power status, U and/or Eth may be turned off right after a reboot, or kept on.
 
-2) Pboot (hourly or 12h or 24h), or (WD) resets while U and Eth were powered down (night).  
-After a reboot/reset U and Eth are powered up by default.  
-Adriane waits 10 seconds, so wait time for U and Eth to come online can be reduced by those 10 seconds if transmission is needed afterwards.  
-There is too little time for the U (80 seconds) to come online during Adrianes' 10 second loop, so no remote updates are possible when U and Eth were powered down (night).  
+There are several situations with the power state of U [Ubiquiti] and Eth [Ethernet Shield].  
 
-3) reset while U and Eth were on already (f.i. during data updates).  
-If a reset happens while the U and Eth were on already, no wait time for sending data is needed.  
-Remote updates are possible in these situations.  
-Adriane waits 10 seconds to catch the TFTP after a reset/reboot, and Lance found a way to let the MarshPi TFTP loop for a while.  
+1) During regular operation:    
+U takes 80 seconds to come life, Eth needs 5 seconds.   
+75 seconds before something needs to be sent to CSS, U is turned on.   
+After that period, U is kept on and Eth is now turned on also.   
+After 5 seconds both U and Eth should be ready to transmit and receive data.   
 
-4) Power down mode  
-If at nights or other "off" times (while the U and Eth are powered off) a reset happens, both U and Eth will be turned on (by default) for 10 seconds, then the program recognizes they should be off and turns them off again.  
-This happens every hour after a Pboot.  
+2) Hourly Pboot or (WD) resets while U and Eth were powered down (f.i. at night).   
+As mentioned, after a reboot/reset U and Eth are powered on by default.   
+The bootloader Adriane waits 10 seconds for an update via TFTP and then resumes normal operation.   
+Since it is night, M turns U and Eth off.   
+So at nights, U and Eth are turned on for 10 seconds and then turned off again.   
 
+3) reset while U and Eth were on already (f.i. during day time and strong power).   
+If a reset happens while the U and Eth were on already, they both keep to stay on.    
+Video streaming or anything related to the cameras continues to work seamlessly.   
+Remote updates are possible in these situations.   
 
+Notes: There is too little time for the U (80 seconds) to come online during Adrianes' 10 second loop, so no remote updates are possible when U and Eth were powered down (night).  
+
+4) Lance implemented a software "on" window (later replaced by the RTC's SQW pin) at certain times to guarantees that both U and Eth are turned on to receive updates if needed. This window is 10 minutes before 12.   
+Later the hardwired RTC will take care of this, so an update can be made right after each Pboot.   
 
 
 TODO: elaborate  
