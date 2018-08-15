@@ -1,6 +1,10 @@
 **Cameras**    
-two Sharx SCNC3924 (HD), a Sharx SCNC3606 watching the BB (VGA).    
-Cameras might smear too much because of long shutter exposure, replacements are expensive.    
+two Sharx SCNC3924 (HD)   
+https://www.sharxsecurity.com/demo_page.html
+
+One Sharx SCNC3606 watching the BB (VGA).    
+
+Cameras might smear too much because of long shutter exposure. Cameras with short shutter time are expensive.    
 Cameras will be polled by CSS or LZ.    
 They can be set to send snapshots etc.
 
