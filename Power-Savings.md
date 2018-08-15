@@ -31,10 +31,9 @@ _The 2 LEDs which the 16U2 USB bridge drives are passivated by software also._
 **F)** _Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
   
 **G)** _Killed M's LED._  
-_Mega: cut trace to Power LED._   
-_LED Savings: ca 2mA for M_  
+_Mega: cut trace to Power LED, savings: ca 2mA for M_  
   
-**H)** Even kill the CC LEDs? Difficult/not worth it, low power LEDs consume just 1mA.   
+**H)** Even kill the CC LEDs? Difficult/messy/not worth it, low power LEDs consume just 1mA.   
    
 **I)** _Disconnect M's on-board 5V DC/DC linear regulator, saves up to 11mA_  
   
