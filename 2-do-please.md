@@ -61,8 +61,8 @@ Use a separate (soft) i2c bus only for the RTC.
 Use the internal i2c bus for other internal stuff, but use non-blocking library.  
 Use a separate (soft) i2c bus only for the external sensors/stuff.  
 
-K) Try out a remote update via remote reset, maybe while Michal or Jimmy are around the MWX.  
-Just to see how it might work..  
+K) Try out a remote update via remote reset, maybe while one of us are around the MWX.  
+Just to see if/how it might work...  
 During day, start pinging MWX from MarshPi.   
 Issue the remote reset.  
 Time of no replies to pings should be just a few seconds, after which the TFTP can be started.  
