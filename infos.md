@@ -1,6 +1,7 @@
 **Cameras**    
 two Sharx SCNC3924 (HD)   
 https://www.sharxsecurity.com/demo_page.html
+https://www.sharxsecurity.com/images/SCNC3924_summer2018_rotary.jpg 
 
 One Sharx SCNC3606 watching the BB (VGA).    
 
