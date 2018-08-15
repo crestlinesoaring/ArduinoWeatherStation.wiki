@@ -1,5 +1,5 @@
 Hi all,
-this is the list of tasks which need to be implement, with priority top down.
+this is the list of tasks which need to be implemented, with priority top down.
 
 
 A) Power management   
