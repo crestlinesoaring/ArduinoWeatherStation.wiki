@@ -37,7 +37,6 @@ _LED Savings: ca 2mA for M_
 **H)** Even kill the CC LEDs? Difficult/not worth it, low power LEDs consume just 1mA.   
    
 **I)** _Disconnect M's on-board 5V DC/DC linear regulator, saves up to 11mA_  
-Disconnect M's on-board 3,3V DC/DC linear regulator, saves up to 2.5mA   
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
@@ -49,7 +48,7 @@ Disconnect M's on-board 3,3V DC/DC linear regulator, saves up to 2.5mA
 
 **N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups.   
 
-**O** _Removed "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
+**O** _Remove "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
