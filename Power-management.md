@@ -94,8 +94,8 @@ Remote updates are possible in these situations.
 
 Notes: There is too little time for the U (80 seconds) to come online during Adrianes' 10 second loop, so no remote updates are possible when U and Eth were powered down (night).  
 
-4) Lance implemented a software "on" window (later replaced by the RTC's SQW pin) at certain times to guarantees that both U and Eth are turned on to receive updates if needed. This window is 10 minutes before 12.   
-Later the hardwired RTC will take care of this, so an update can be made right after each Pboot.   
+4) Since we don't have yet an automated update mechanism, and hitting the narrow window of opportunity during Pboots manually is difficult, Lance kindly implemented a software "all on" period to guarante that both U and Eth are turned on to receive updates if needed. This period is 10 minutes before 12.   
+Later this can be replaced by the RTC's hardwired SQW pin, so an update can be made right after each Pboot. Depending on daytime, the RTC will be programmed after each reboot to either turn on U ahead of the next Pboot, or not (nights).   
 
 
 TODO: elaborate  
