@@ -53,13 +53,13 @@ _LED Savings: ca 2mA for M_
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
-**As of 27. Dec 2017 A)-G) and I)&M,N) were implemented with Brain2 resulting in just 30mA (+20mA fan) in sleep mode.**  
+**As of March 2018 A)-G) and I) & M)-O) were implemented with Brain2 resulting in just 30mA (+20mA fan) total consumption in sleep mode.**  
   
 Killing the Eth LEDs (10mA for just a few seconds) is mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
 
 
-With all timers off, a power draw of roughly 1 mA was achieved for the ATMega2560.  
+With all timers off, a power draw of roughly 1 mA was achieved for the ATMega2560 only.  
 If hooked up to the right interrupt pin, the RTC's alarm output can wake the M from deep sleeps.  
 
 ## Some measures can also help boosting power:  
