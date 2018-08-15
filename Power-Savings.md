@@ -15,12 +15,13 @@ _italic means already implemented_
 **B)** _Using a $23 fan. The quality Papst fan runs much more efficient and saves 50%._  
   
 **C)** DC/DC reducer/controller for Fan speed control is not practical, the losses of regular DC/DC converters eat the savings. Driving the fan via PWM is still an option.   
-_A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed (when needed) not yet possible implemented._  
+_A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speed (when needed) not yet implemented._  
 _60% saved_  
-_Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry, M could also make the fan spin faster when needed (high temp or high rH)._  
-Fan might need to turn faster to counter effects of humidity.   
+Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry.   
+When needed, to counter effects of humidity or high temp, M could make the fan spin faster.   
+
   
-**D)** _A software Power_down of the 16U2 USB bridge was implemented Jan 2018 so that if no USB cable is attached or no data was transferred for 30 seconds, the 16U2 goes into deep sleep mode.   
+**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no life USB cable is attached or no data was transferred for 30 seconds, the 16U2 goes into deep sleep mode.   
 Fully implemented thanks to Nico's amazing hoodloader2!_   
 https://github.com/NicoHood/HoodLoader2  
 _The 2 LEDs which the 16U2 USB bridge drives are passivated by software also._  
@@ -29,24 +30,26 @@ _The 2 LEDs which the 16U2 USB bridge drives are passivated by software also._
   
 **F)** _Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
   
-**G)** _Killing M's many LEDs (practically)._  
+**G)** _Killed M's LED._  
 _Mega: cut trace to Power LED._   
 _LED Savings: ca 2mA for M_  
   
-**H)** Even kill the CC LEDs? Not worth it, low power LEDs consume just 1mA.   
+**H)** Even kill the CC LEDs? Difficult/not worth it, low power LEDs consume just 1mA.   
    
 **I)** _Disconnect M's on-board 5V DC/DC linear regulator, saves up to 11mA_  
 Disconnect M's on-board 3,3V DC/DC linear regulator, saves up to 2.5mA   
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
-**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use an efficient, 3,3V DC/DC converter to power everything directly and most efficiently. Eth shield might still need 5V for reset.  
+**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use a 3,3V DC/DC converter to power everything directly and most efficiently. Eth shield might still need 5V for reset?  
   
-**L)** extend hourly Pboots to longer cycles, or change circuit to prevent default "on" state of U and Eth during hourly Pboots, at least during night (via input from solar panel?).
+**L)** extend hourly Pboots to longer cycles, or change circuit (via input from solar panel?) to prevent default 10 second "on" state of U and Eth during hourly Pboots, at least during nights.
 
 **M)** _Reduce the shunt resistors of the INAs from 50 to 8.333 milliohm. Range is now 4.8A._ Worked really well!    
 
-**N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups. _Removed "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
+**N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups.   
+
+**O** _Removed "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
     
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
@@ -57,8 +60,8 @@ Killing the Eth LEDs (10mA for just a few seconds) is mechanically challenging (
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
 
 
-With all timers off, a power draw of roughly 1 mA was achieved for the ATMega2560 and 16U2 USB bridge.  
-The RTC's alarm output can wake the M (hooked up to Pin2).  
+With all timers off, a power draw of roughly 1 mA was achieved for the ATMega2560.  
+If hooked up to the right interrupt pin, the RTC's alarm output can wake the M from deep sleeps.  
 
 ## Some measures can also help boosting power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
