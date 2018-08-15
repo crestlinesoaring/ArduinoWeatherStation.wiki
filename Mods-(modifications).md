@@ -16,7 +16,7 @@ https://github.com/NicoHood/HoodLoader2
 so we can now power down that chip if it's not needed.    
 That chip has it's own ISP port so updating it is as easy as the main Mega AVR.   
 
-Mechanical
+**Mechanical**   
 made this, is really simple, but used M3   
 https://blogskyeweather.wordpress.com/2016/10/07/anemometer-improvement/   
 
@@ -25,4 +25,7 @@ Drill 2.3mm hole and thread with M3.
 Cut off plastic blob at end of ballbearing.   
 M3 head rests on ballbearing rings' edge.   
 Tighten M3 Nut at the other end, glue.   
+
+In operation since Sep 2018.   
+
 
