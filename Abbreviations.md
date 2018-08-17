@@ -22,7 +22,7 @@ BME= BME280, small sensor boards, reads temperature, humidity. One is inside the
 C  = Temperature in Celsius (readout from BME)   
 F  = archaic, imperialist british temperature scale, must be converted from BME's actual C   
 INA= INA219, small sensor boards, reads Voltage and Current (A). One is for the Solar Panel, the other at the battery.   
-i2c= a communication bus, used to talk to sensor boards.
+i2c= a communication bus, used to talk to sensor boards.   
 Rel1..Rel4 = one of four Relais of the Relais board    
 
 
