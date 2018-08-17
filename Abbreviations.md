@@ -1,7 +1,7 @@
 M = Arduino Mega2560   
-Eth = Arduino Ethernet Shield   
-G = Glueboard, a custom made adapterboard stacked between M and Eth   
-U= Ubiquiti long range radio link   
+Eth = Arduino Ethernet Shield   (least expensive version w/o onboard reset chip)
+G = Glueboard, a custom made adapter board stacked between M and Eth. Holds Pboot circuitry and DC/DC converter etc   
+U= Ubiquiti long range radio link for internet communications   
 CC= Battery Charge Controller   
 BB = Brain Box, the lower, accessible enclosure, containing the battery, electronics and some mechanical components.   
 CB = Camera Box, the higher enclosure, containing electronics for the 3 cameras and external sensors and Ethernet switch for the cameras.   
