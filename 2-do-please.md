@@ -3,8 +3,8 @@ this is the list of tasks which need to be implemented, with priority top down.
 
 
 A) Power management   
-Most urgent is a scheme to power up the cameras if conditions (time of day, battery status, good, strong sunshine) allow for it.   
-Right now, we would manually remotely turn them on each hour (they get turned off by Pboot each hour).   
+Most urgent is a scheme to power the cameras up if conditions (time of day, battery status, good, strong sunshine) allow for it.   
+Right now, we would need to manually remotely turn them on each hour (they get turned off by Pboot each hour).   
 Please see [CB] below.
 
 B) Batch Data saving.  
@@ -18,16 +18,16 @@ The voltage from battery should be subtracted by 10V, and the rest is represente
 
 Lance came up with a nice compression which saves much space.  
 
-I added a 1Mbit EEPROM to the RTC, allowing for days of data storage.   
+A 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
 http://www.ebay.com/itm/RTC-Real-Time-Clock-Memory-Module-For-Arduino-DS3231-AT24C32-IIC-Precision-/141135165489  
 https://edwardmallon.wordpress.com/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/  
 
-Brain3 will also have an SD Card if needed.
+Brain3 will also have an SD Card reader if needed.
 https://www.adafruit.com/product/1895  
 https://www.adafruit.com/product/1897    
 
 C) batch data transmissions  
-This routine gets called for sending saved data. It sends all accumulated data until empty.  
+This routine is part of SaS and gets called for sending saved data. It sends all accumulated data until empty.  
 Data can be from nights or during power saving modes (each 5 or 10minutes or 1h).  
 And while everything is turned on already, all current "non weather" data (BME's data (temperatures, humidities), current/voltage (INA's) etc should be sent also.  
 
@@ -48,16 +48,17 @@ I think this is done already, thank you, Lance!
 
 H) Change program from loop based to (each minute) interrupt driven.    
 Interrupt powers/wakes sensors, takes a snapshot of data, saves data and turns off everything and goes back to sleep.   
+Pboot delivers the minute interrupt to M.
 
 I) self test  
 Check all peripherals (i2c handshakes and valid reported data from sensors) and the pins of vane and speed after each reboot.   
 Right now, several separate programs have to be flashed just to check some specific peripherals.  
 For production, it would be great if there would be a stripped down WX program with more thorough self tests.  
 
-J) use non-blocking i2c, several (soft) i2c  
-If power to the sensors is low, the program gets stuck right now and never recovers, even if voltage goes up again.  
-Sometimes, if INA's amp is too high, it blocks the whole i2c bus.   
-Use a separate (soft) i2c bus only for the RTC.  
+J) use non-blocking i2c and several (soft) i2c routines  
+Right now (Aug 2018), if power to the sensors is low, the program gets stuck and never recovers, even if voltage goes up again.  
+Sometimes, if INA's current (A) is too high, it blocks the whole i2c bus.   
+Please use a separate (soft) i2c bus only for the RTC. RTC is very important for turning on U etc.  
 Use the internal i2c bus for other internal stuff, but use non-blocking library.  
 Use a separate (soft) i2c bus only for the external sensors/stuff.  
 
