@@ -1,5 +1,5 @@
 M  = Arduino Mega2560   
-Eth= Arduino Ethernet Shield   (least expensive version w/o onboard reset chip)
+Eth= Arduino Ethernet Shield (least expensive version w/o onboard reset chip)   
 G  = Glueboard, a custom made adapter board stacked between M and Eth. Holds Pboot circuitry and DC/DC converter etc.      
 U  = Ubiquiti long range radio link for internet communications   
 CC = Battery Charge Controller   
@@ -13,7 +13,7 @@ CS = Crestline
 CSS= Crestline Soaring (Club) Web Server   
 MWX = Marshall Weather Station   
 MarshPi = Raspberry Pi dedicated to the MWX, located at LZ   
-SaS= Save data and Send later (in a batch). Saves much energy since U and Eth need to be turned on less often.
+SaS= Save data and Send later (in a batch). Saves much energy since U and Eth need to be turned on less often.   
 Pboot = Power reboot, i.e. power down everything, wait a few seconds, re-power it   
 WD = Watchdog Timer, causes (soft) reboots by timeouts, if program hangs or crashes.   
 RTC= Real Time Clock, ZS-042 DS3231, a small and accurate time keeping board with added 2MBit (262144 Bytes) EEPROM.   
