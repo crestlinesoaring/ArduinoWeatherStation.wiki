@@ -4,7 +4,7 @@ Below is a list of those soft and hardware mods.
 **Software:**   
 Mega:   
 The Mega bootloader needs to be changed to one which allows for remote updates.   
-Bootloader updates are made via an ISP port. An USBasp with updated firmware (to allow >64K bootloaders) is plugged onto that ISP port for the bootloader update. The TCP settings need also to be stored in EEPROM.   
+Bootloader updates are made via an ISP port. An USBasp with updated firmware (to allow >64K bootloaders) is plugged onto that ISP port for the bootloader update. The TCP settings need also to be stored in M's EEPROM.   
 In future it would be great to program actual current software and the TCP settings right with the bootloader.   
 
 USB AVR:   
@@ -17,15 +17,15 @@ so we can now power down that chip if it's not needed.
 That chip has it's own ISP port so updating it is as easy as the main Mega AVR.   
 
 **Mechanical**   
-made this, is really simple, but used M3   
+Strengthen the plastic shaft of the mechanical Anemometer.
+Really simple, see below guide but I used M3   
 https://blogskyeweather.wordpress.com/2016/10/07/anemometer-improvement/   
 
 Use M3x12mm screw to strengthen the plastic shaft which holds the anemometer cups and mini-bearing (5x10x4mm)    
-Drill 2.3mm hole and thread with M3.   
+Drill 2.3mm-ish hole and thread with M3.   
 Cut off plastic blob at end of ballbearing.   
-M3 head rests on ballbearing rings' edge.   
+M3 head rests on ballbearing inner ring's edge.   
 Tighten M3 Nut at the other end, glue.   
-
-In operation since Sep 2018.   
+In operation since Sep 2017.   
 
 
