@@ -1,19 +1,26 @@
 SaS (Save and Send) is the method/routine to save weather and other data onto memory each minute, and send the accumulated (minutes') data after a variable time to CSS.   
-The variable time of saving vs sending can range from 5 minutes to a whole day.   
+The variable time of saving vs sending can range from 5 minutes to nearly a whole day.   
 
-Data/Memory:   
-As of Jan 2018 our raw data is roughly 50 Bytes per minute (check!)  
-A regular day has 24 x 60 =1440 minutes.
-Since resets and reboots may happen while data is being recorded during the day, RAM cannot be used and a non-volatile memory sized 73KByte (1440 x 50Bytes=72000 Bytes) is needed. 
+Amount of Data/Memory needs:    
+Maximum memory needed (uncompressed data):    
+As of Jan 2018 our raw data is roughly 50 Bytes per minute (please check!).    
+On bad days, or when power is low, we might need to record the whole day.    
+However, we are not iterested in any data from after sunset until midnight, so we won't need to save those hours.   
+(please help specify actual sunset times during year, will use 8pm for calculations)   
+24 x 60 =1440 minutes (A day)   
+-4 x 60 = 240 (latest Sunset is 8pmish 1. July)   
+= 1200 minutes   
+
+Because resets and reboots may happen while data is being recorded, M's RAM (is overwritten by reboots) cannot be used and a non-volatile memory sized at least 60KByte (1200 x 50Bytes=60000 Bytes) is needed.    
 
 Memory:  
 M's available storage is not enough to save as much.      
 After consideration of FRAM, Flash, NV Sram and EEPROM, an EEPROM was chosen to save the data.      
 The voltage (5V) and case (SO-8) used here allows us to use EEPROMs up to 2Mbits.      
 A 2MBit (262144 Bytes) EEPROM is installed onto the ZS-042 DS3231 RTC.      
-These EEPROMS are Byte-wise and arranged with 1024 "rows/lines" and each "line" contains 256 Bytes of memory. 
-The arrangement can be considered as aa array of 1024 "lines" with 256 bytes each line.     
-Whenever any Byte in a line is changed, that whole line, i.e. all 256 bytes are erased and rewritten.      
+These EEPROMS are Byte-wise and arranged as 1024 "lines" with each line containing 256 Bytes of memory.    
+The arrangement can be considered as an array of 1024 "lines" with 256 bytes each line.      
+Whenever any Byte in a line is changed, that whole line, i.e. all 256 bytes are erased and rewritten.        
    
 Addressing:  
 To simplify the addressing (and to reduce wear&tear), the EEPROM is addressed by its "lines".      
@@ -22,20 +29,20 @@ At the end of each 50 bytes an additional Byte is used as a flag.
 This gives 5 minutes x (50 Bytes + 1 Byte) = 255 Bytes.      
        
 The addressing scheme to use the EEPROM is simple and straightforward:      
-Every minute the program runs, we strictly use RTC's minute count at that time to form that minute's direct EEPROM address and location in it's according "line".      
-The time from 00:00 to 23:59 equals minute 0 to 1440.   
-As mentioned, 5 minutes of 50 bytes of linear data are stored in each "line".  
-1440 minutes divided by 5 minutes = 288 "lines".  
+Every minute the program runs, we strictly use RTC's minute count at that time to form a pointer to that minute's EEPROM line and (one of five) location in that line.      
+The time from 00:00 to 19:59 equals minute 0 to 1199.   
+As mentioned, 5 minutes of 50 bytes (of data) are stored in each (total 256 Byte)"line".  
+1200 minutes divided by 5 minutes = 240 "lines".  
 
 Once the address is formed, the data of that minutes is stored.   
-At the end of each five "50bytes for each minute data" sections a flag is set.
-For now that flag only denotes if the data has been transmitted to CSS or not.  
+At the end of each five "50 bytes for each minute data" sections a flag is set.   
+For now that flag only denotes if the data has been transmitted to CSS or not.    
 
 (Note: Arduino wire library limits transfers to 30 Bytes or so. Use EEPROM library from Christensen??)      
 
 The SaS function's parameter:  
-Depending on time (nights) or power (low power condition) or bad weather (strong north winds), the variable handed to this routine can be the default 5 minutes, or spanning from sunset until sunrise (nights), or hourly (bad weather), or 12 hours (really low power).  
-The nonvolatile SaS variable can be updated/changed by the program depending on conditions like power etc.
+Depending on time (nights) or power (low power condition) or bad weather (strong north winds), the variable handed to this routine can be the default 5 minutes, or spanning from midnight until sunrise (nights), or hourly (bad weather), or 12 hours (really low power).  
+The nonvolatile SaS variable can be updated/changed by the program depending on conditions like power etc.  
 
 Sending:   
 When the RTC's time carries :x0 minutes or :x5 minutes in it's last digit, the current RTC time plus the SaS variable are used to determine if the accumulated minutes have to be sent or not.
