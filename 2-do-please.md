@@ -8,7 +8,7 @@ Right now, we would need to manually remotely turn them on each hour (they get t
 Please see [CB] below.
 
 B) Batch Data saving (SaS, Save and S...).  
-Data will still be collected each minute and can be saved up to several hours (during nights or low power mode).  
+During nights or low power mode, data will still be collected each minute and should be saved up to several hours.  
 At nights or during power saving modes only weather data needs to be saved.   
 If there is space for one extra byte, voltage of the battery would be really great.  
 For voltage we would need only one byte (hex, 1-254 each digit = two millivolts).   
