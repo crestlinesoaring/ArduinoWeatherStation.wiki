@@ -13,7 +13,7 @@ If charging drops below a certain level, all other functions (cameras, sending d
 Once charging picks up again, the other functions can be enabled again.   
 
 Saving power for the most important function of this station, i.e. recording and sending weather data, is highest priority.   
-On 10th October 2017 we had low fog, clouds, and rain, leading to nearly no charge. We must be able to sustain a week of such days. Or even a broken solar panel, or a break in the power cables with no charge whatsoever.
+On 20th October 2017 we had low fog, clouds, and rain, leading to nearly no charge. We must be able to sustain a week of such days. Or even a broken solar panel, or a break in the power cables with no charge whatsoever.
 
 
 ## Power consumption
