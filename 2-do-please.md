@@ -2,12 +2,12 @@ Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
 
-A) Power management   
+WIP A) Power management, (Work in process)     
 Most urgent is a scheme to power the cameras up if conditions (time of day, battery status, good, strong sunshine) allow for it.   
 Right now, we would need to manually remotely turn them on each hour (they get turned off by Pboot each hour).   
 Please see [CB] below.
 
-B) Batch Data saving.  
+B) Batch Data saving (SaS, Save and S...).  
 Data will still be collected each minute and can be saved up to several hours (during nights or low power mode).  
 At nights or during power saving modes only weather data needs to be saved.   
 If there is space for one extra byte, voltage of the battery would be really great.  
@@ -26,7 +26,7 @@ Brain3 will also have an SD Card reader if needed.
 https://www.adafruit.com/product/1895  
 https://www.adafruit.com/product/1897    
 
-C) batch data transmissions  
+C) batch data transmissions (SaS, S... and Send)   
 This routine is part of SaS and gets called for sending saved data. It sends all accumulated data until empty.  
 Data can be from nights or during power saving modes (each 5 or 10minutes or 1h).  
 And while everything is turned on already, all current "non weather" data (BME's data (temperatures, humidities), current/voltage (INA's) etc should be sent also.  
@@ -36,15 +36,6 @@ Some "Ping" checking should be done before starting transmissions.
 In case no ping replies, when LZ or internet in general is down, abort pings and that transmission after 20 seconds.  
 All data will be saved and tried to be retransmitted next time.  
 
-E) add temperature emergency power down  
-Hibernation mode (P0, see wiki) if internal temperature goes above 50C to avoid runaway situation   
-Low power mode (P1) if temperature is above 40C  
-Reduce CC if temperature goes above 35C (like 350mA?) [how? via CC's NTC?]  
-
-G) Move BME's "degrees in Celsius" (thank you Lance for the BME's C!) into RTC temp slot, use current BME C for your F?   
-This is just for internal temperature until the CameraBox is hooked up.  
-Or please put BME C right into it's designated ("internal temp") spot.    
-I think this is done already, thank you, Lance!   
 
 H) Change program from loop based to (each minute) interrupt driven.    
 Interrupt powers/wakes sensors, takes a snapshot of data, saves data and turns off everything and goes back to sleep.   
@@ -82,15 +73,8 @@ M) Soft-Pboot. Since Rel2 and Rel4 and U won't be under the Pboot control anymor
 [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] 
 Once CameraBox [CB] is installed:
 
-[CB]1) state after Pboot.   
-All 12V peripherals (except U) will be turned off during a reset or Pboot!!   
-Note, in Brain3 a 28 second delay was added to the camera drivers, so if they were on, they'll stay on until after Pboot. They stay off if they were off before Pboot.    
-Pboot was not designed to be each hour and cannot keep track of the on/off state of the peripherals (U, Cameras, speed display etc) during/after the 5V hourly Pboots.  
-The M holds and controls the on/off state of those peripherals, and must save them and reapply them after a Pboot (like with the U and Eth currently).  
-Note:  
-Cameras can be turned on by the hard wired intrusion radar directly.  
 
-[CB]2) turn on/off cameras  
+WIP [CB]2) turn on/off cameras  
 by time and/or WX condition? See also power management.  
 
 [CB]3) Add external BME for external temperature etc.
@@ -107,7 +91,30 @@ Not sure how this should be, still open.
 
 
 DONE DONE DONE DONE DONE DONE DONE DONE DONE   
-F) Extend morning "on" time to 1h before sunrise again.  
+
+[CB]1) DONE state after Pboot.   
+All 12V peripherals (except U) will be turned off during a reset or Pboot!!   
+Note, in Brain3 a 28 second delay was added to the camera drivers, so if they were on, they'll stay on until after Pboot. They stay off if they were off before Pboot.    
+Pboot was not designed to be each hour and cannot keep track of the on/off state of the peripherals (U, Cameras, speed display etc) during/after the 5V hourly Pboots.  
+The M holds and controls the on/off state of those peripherals, and must save them and reapply them after a Pboot (like with the U and Eth currently).  
+Note:  
+Cameras can be turned on by the hard wired intrusion radar directly.  
+
+
+E) DONE add temperature emergency power down  
+Hibernation mode (P0, see wiki) if internal temperature goes above 50C to avoid runaway situation   
+Low power mode (P1) if temperature is above 40C  
+Reduce CC if temperature goes above 35C (like 350mA?) [how? via CC's NTC?]  
+
+
+G) DONE Move BME's "degrees in Celsius" (thank you Lance for the BME's C!) into RTC temp slot, use current BME C for your F?   
+This is just for internal temperature until the CameraBox is hooked up.  
+Or please put BME C right into it's designated ("internal temp") spot.    
+I think this is done already, thank you, Lance!   
+
+  
+F) DONE Extend morning "on" time to 1h before sunrise again.  
+
 
 C) DONE but untested - prepare/setup remote updates through AJX/MarshPi
 https://github.com/codebndr/Ariadne-Bootloader
