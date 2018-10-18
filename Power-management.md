@@ -23,10 +23,10 @@ This is a list of the approximate power consumption of various devices:
 |----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|
 | Weather Station Controller | Always                                         | 1.3W(full),0.7W(power saver), 0.2W (hibernation)     | Arduino Mega2560, Sensors, Relays                                    |
 | Static System Usage        | Always                                         | 0.5W                                                 | Always on: Fan, Charge Controller, DC/DC converter, Sensors etc      |
-| Ubiquiti Access Point, LZ  | 80sec for transmissions                        | 5-8 W                                                | Wireless connection to AJX                                           |
-| Ethernet shield            | 5sec for transmissions                         | 1 W                                                  | Wired connection to Ubiquiti Access Point                            |
-| Camera HG/LZ              | When solar energy is available       | 4W                                    | looks down towards HG launch and LZ                                  |
-| Camera PG,rest area       | When solar energy is available       | 4W                                    | looks up towards PG launch, rest area, Crestline                     |
+| Ubiquiti Access Point, LZ  | 60sec for transmissions                        | 5-8 W                                                | Wireless connection to AJX                                           |
+| Ethernet shield            | 4sec for transmissions                         | 1 W                                                  | Wired connection to Ubiquiti Access Point                            |
+| South Camera              | When solar energy is available       | 4W                                    | looks South and LZ                                  |
+| North Camera       | When solar energy is available       | 4W                                    | looks up North , Crestline                     |
 | Camera security          | When energy is available or intrusion alarm       | camera: 4W, 5W w IR LEDs on                         | Security, one camera looking down onto Brain Box |
 | Flood light                | When energy is available and intrusion alarm at night             | 12 W                                                 | Security                                                             |
 | Ethernet switch            | When any camera in use                         | 3.1 W (2.1W+1W extra for Ubiquiti's second Eth port) | Provides the 3 cameras with access to the network   |
