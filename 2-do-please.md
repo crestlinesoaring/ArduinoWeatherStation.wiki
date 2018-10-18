@@ -5,31 +5,22 @@ this is the list of tasks which need to be implemented, with priority top down.
 WIP A) Power management, (Work in process)     
 Most urgent is a scheme to power the cameras up if conditions (time of day, battery status, good, strong sunshine) allow for it.   
 Right now, we would need to manually remotely turn them on each hour (they get turned off by Pboot each hour).   
-Please see [CB] below, and https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).
+Please see [CB] below.   
 
 B) Batch Data saving (SaS, Save and S...).  
 During nights or low power mode, data will still be collected each minute and should be saved up to several hours.  
-At nights or during power saving modes only weather data needs to be saved.   
-If there is space for one extra byte, voltage of the battery would be really great.  
-For voltage we would need only one byte (hex, 1-254 each digit = two millivolts).   
-The voltage from battery should be subtracted by 10V, and the rest is represented with 1-254 (10.02V...15.08V)  
-"0" means the battery is below 10V.   
-"255" mean above 15.08V.  
+At nights or during power saving modes only weather data and voltage of the battery needs to be saved.   
+Lance came up with a nice compression which saves much space or A 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
 
-Lance came up with a nice compression which saves much space.  
+Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
-A 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
-http://www.ebay.com/itm/RTC-Real-Time-Clock-Memory-Module-For-Arduino-DS3231-AT24C32-IIC-Precision-/141135165489  
-https://edwardmallon.wordpress.com/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/  
-
-Brain3 will also have an SD Card reader if needed.
-https://www.adafruit.com/product/1895  
-https://www.adafruit.com/product/1897    
 
 C) batch data transmissions (SaS, S... and Send)   
-This routine is part of SaS and gets called for sending saved data. It sends all accumulated data until empty.  
-Data can be from nights or during power saving modes (each 5 or 10minutes or 1h).  
-And while everything is turned on already, all current "non weather" data (BME's data (temperatures, humidities), current/voltage (INA's) etc should be sent also.  
+This routine gets called for sending saved data. It sends all accumulated data until empty.  
+Data can be from nights or during power saving modes.  
+
+Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
+
 
 D) use ping before transmission  
 Some "Ping" checking should be done before starting transmissions.  
@@ -39,7 +30,7 @@ All data will be saved and tried to be retransmitted next time.
 
 H) Change program from loop based to (each minute) interrupt driven.    
 Interrupt powers/wakes sensors, takes a snapshot of data, saves data and turns off everything and goes back to sleep.   
-Pboot delivers the minute interrupt to M.
+Pboot in Brain3  delivers the minute interrupt to M.
 
 I) self test  
 Check all peripherals (i2c handshakes and valid reported data from sensors) and the pins of vane and speed after each reboot.   
@@ -49,11 +40,11 @@ For production, it would be great if there would be a stripped down WX program w
 J) use non-blocking i2c and several (soft) i2c routines  
 Right now (Aug 2018), if power to the sensors is low, the program gets stuck and never recovers, even if voltage goes up again.  
 Sometimes, if INA's current (A) is too high, it blocks the whole i2c bus.   
-Please use a separate (soft) i2c bus only for the RTC. RTC is very important for turning on U etc.  
+Please use a separate (soft) i2c bus only for the RTC and 2Mbit EEPROM . RTC is very important for turning on U etc.  
 Use the internal i2c bus for other internal stuff, but use non-blocking library.  
 Use a separate (soft) i2c bus only for the external sensors/stuff.  
 
-K) Try out a remote update via remote reset, maybe while one of us are around the MWX.  
+K) Try out an automated remote update, maybe while one of us are around the MWX.  
 Just to see if/how it might work...  
 During day, start pinging MWX from MarshPi.   
 Issue the remote reset.  
