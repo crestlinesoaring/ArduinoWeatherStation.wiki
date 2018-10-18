@@ -5,7 +5,7 @@ this is the list of tasks which need to be implemented, with priority top down.
 WIP A) Power management, (Work in process)     
 Most urgent is a scheme to power the cameras up if conditions (time of day, battery status, good, strong sunshine) allow for it.   
 Right now, we would need to manually remotely turn them on each hour (they get turned off by Pboot each hour).   
-Please see [CB] below.
+Please see [CB] below, and https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).
 
 B) Batch Data saving (SaS, Save and S...).  
 During nights or low power mode, data will still be collected each minute and should be saved up to several hours.  
