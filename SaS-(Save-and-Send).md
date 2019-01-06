@@ -1,29 +1,36 @@
 SaS (Save and Send) is the method/routine to save weather and other data onto memory each minute, and send the accumulated (minutes') data after a variable time to CSS.   
-The variable time of saving vs sending can range from 5 minutes to nearly a whole day.   
+Sending in less intervals helps preserve power, as each "send" powers up the WiFi link and the Ethernet card, both of which consume very much power.   
+The (variable) time of saving vs sending can range from 5 minutes to nearly a whole day.   
+Now for over a year (2018) we were sending data only each 5 minutes, which seems to be sufficient.   
 
 Amount of Data/Memory needs:    
 Maximum memory needed (uncompressed data):    
-As of Jan 2018 our raw data is roughly 50 Bytes per minute (please check!).    
-On bad days, or when power is low, we might need to record the whole day.    
-However, we are not iterested in any data from after sunset until midnight, so we won't need to save those hours.   
+As of 6. Jan 2019 our raw data is roughly 50 Bytes per minute (please check!).    
+example 6. Jan 2019   
+
+11:25,1/5/2019,14.7,20,180,,,,,M,21s,,10.06,29,0455,14.5,0203,14.14,07:27,X,,2038    
+
+On bad days, or when power is low, we need to reduce sending intervals and record up to the whole day.    
+We are not iterested in any data from after sunset until midnight, so we won't need to save those hours.   
+
 (please help specify actual sunset times during year, will use 8pm for calculations)   
 24 x 60 =1440 minutes (A day)   
 -4 x 60 = 240 (latest Sunset is 8pmish 1. July)   
 = 1200 minutes   
 
-Because resets and reboots may happen while data is being recorded, M's RAM (is overwritten by reboots) cannot be used and a non-volatile memory sized at least 60KByte (1200 x 50Bytes=60000 Bytes) is needed.    
+Because resets and reboots may happen while data is being recorded, M's RAM (which is overwritten by reboots) cannot be used and a non-volatile memory sized at least 60KByte (1200 x 50 Bytes=60000 Bytes) is needed.    
 
 Memory:  
 M's available storage is not enough to save as much.      
 After consideration of FRAM, Flash, NV Sram and EEPROM, an EEPROM was chosen to save the data.      
-The voltage (5V) and case (SO-8) used here allows us to use EEPROMs up to 2Mbits.      
-A 2MBit (262144 Bytes) EEPROM is installed onto the ZS-042 DS3231 RTC.      
+The voltage (5V) and case (SO-8) used on the RTC module allows us to use EEPROMs up to 2Mbits.      
+A 2MBit (262144 Bytes) EEPROM is installed onto the ZS-042 DS3231 RTC module.      
 These EEPROMS are Byte-wise and arranged as 1024 "lines" with each line containing 256 Bytes of memory.    
 The arrangement can be considered as an array of 1024 "lines" with 256 bytes each line.      
 Whenever any Byte in a line is changed, that whole line, i.e. all 256 bytes are erased and rewritten.        
    
 Addressing:  
-To simplify the addressing (and to reduce wear&tear), the EEPROM is addressed by its "lines".      
+To simplify the addressing, and to reduce wear&tear of the EEPROM, the EEPROM is addressed by its "lines".      
 Given the 50 bytes of data for every minute, each 256 Bytes line can hold up to 5 minutes of uncompressed raw data.
 At the end of each 50 bytes an additional Byte is used as a flag.  
 This gives 5 minutes x (50 Bytes + 1 Byte) = 255 Bytes.      
@@ -31,7 +38,8 @@ This gives 5 minutes x (50 Bytes + 1 Byte) = 255 Bytes.
 The addressing scheme to use the EEPROM is simple and straightforward:      
 Every minute the program runs, we strictly use RTC's minute count at that time to form a pointer to that minute's EEPROM line and (one of five) location in that line.      
 The time from 00:00 to 19:59 equals minute 0 to 1199.   
-As mentioned, 5 minutes of 50 bytes (of data) are stored in each (total 256 Byte)"line".  
+One line of the EEPROM can hold 5 minutes of data (see above, 5 minutes x (50 Bytes + 1 Byte) = 255 Bytes)    
+So 5 minutes of 50 bytes (of data) are stored in each (total 256 Byte) "line".   
 1200 minutes divided by 5 minutes = 240 "lines".  
 
 Once the address is formed, the data of that minutes is stored.   
@@ -50,7 +58,7 @@ A nonvolatile SaS "line" counter is set to RTCtime minus SAS and the first line 
 If that byte is "FF" it means it has been sent (or no data was recorded for that minute) and the next 51st flag is checked.
 Once a "0" flag is encountered, the data of that minute is sent and the flag is set to "FF".
 This continues until the current minute, when all data has been sent.
-Now SaS is set to the current time.
+Then SaS is set to the current time.
 If sending is interrupted by a reboot or reset, in the next cycle the same process checks each 51st Byte and picks sending up where the prior send session stopped.
 TBC
  
