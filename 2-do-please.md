@@ -2,15 +2,10 @@ Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
 
-WIP A) Power management, (Work in process)     
-Most urgent is a scheme to power the cameras up if conditions (time of day, battery status, good, strong sunshine) allow for it.   
-Right now, we would need to manually remotely turn them on each hour (they get turned off by Pboot each hour).   
-Please see [CB] below.   
-
 B) Batch Data saving (SaS, Save and S...).  
-During nights or low power mode, data will still be collected each minute and should be saved up to several hours.  
-At nights or during power saving modes only weather data and voltage of the battery needs to be saved.   
-Lance came up with a nice compression which saves much space or A 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
+During nights or low power modes, data should still be collected each minute and should be saved up to several hours.  
+At nights or during power saving modes, only weather data and voltage of the battery needs to be saved.   
+Lance came up with a nice compression which saves much space, meanwhile a 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
@@ -22,15 +17,16 @@ Data can be from nights or during power saving modes.
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
 
-D) use ping before transmission  
+H) Change program from loop based to (each minute) interrupt driven.    
+Interrupt turns on sensors, takes a snapshot of data, saves that data, turns off sensors and goes back to sleep.   
+Pboot in Brain3 will deliver the minute interrupt to M.    
+
+
+D) use ping before transmission   
 Some "Ping" checking should be done before starting transmissions.  
 In case no ping replies, when LZ or internet in general is down, abort pings and that transmission after 20 seconds.  
 All data will be saved and tried to be retransmitted next time.  
 
-
-H) Change program from loop based to (each minute) interrupt driven.    
-Interrupt powers/wakes sensors, takes a snapshot of data, saves data and turns off everything and goes back to sleep.   
-Pboot in Brain3  delivers the minute interrupt to M.
 
 I) self test  
 Check all peripherals (i2c handshakes and valid reported data from sensors) and the pins of vane and speed after each reboot.   
@@ -64,11 +60,9 @@ M) Soft-Pboot. Since Rel2 and Rel4 and U won't be under the Pboot control anymor
 [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] 
 Once CameraBox [CB] is installed:
 
-
-WIP [CB]2) turn on/off cameras  
-by time and/or WX condition? See also power management.  
-
-[CB]3) Add external BME for external temperature etc.
+[CB]3) Add external BME for external temperature etc.    
+The plan is now to add external BME to BB once the Shield is installed.   
+External BME will then be placed between BB and its Shield.    
 
 [CB]4) Sense/record the radar/alarm   
 Cameras will be hardwired to the intrusion radar to turn on, and that incident should be recorded by timestamp.   
@@ -82,6 +76,18 @@ Not sure how this should be, still open.
 
 
 DONE DONE DONE DONE DONE DONE DONE DONE DONE   
+
+A) Power management,
+Done, using an "L" algorithm works beautifully.     
+Cameras are powered on if 13.9V is detected from solar for the last consecutive 10 minutes, and turned off if Battery powers cameras for 10 minutes.     
+
+Most urgent is a scheme to power the cameras up if conditions (time of day, battery status, good, strong sunshine) allow for it.   
+Right now, we would need to manually remotely turn them on each hour (they get turned off by Pboot each hour).   
+Please see [CB] below.   
+
+Done, [CB]2) turn on/off cameras  
+by time and/or WX condition? See also power management.  
+
 
 [CB]1) DONE state after Pboot.   
 All 12V peripherals (except U) will be turned off during a reset or Pboot!!   
