@@ -5,7 +5,7 @@ MWX antenna needs to be realigned so both  (35 degrees apart) ground based stati
 
 **Cameras**    
 Update 6. Jan 2019:   
-The cameras can withstand the excrutiating heat, and high RH (over 100%RH) but not the mechanical shaking of the Windsockmast. During strong winds, the windosck causes very hard shocks which somehow crash the cameras.    
+The cameras can withstand the excruciating heat, and high RH (over 100%RH) but not the mechanical shaking of the Windsockmast. During strong winds, the windosck causes very hard shocks which somehow crash the cameras.    
 Either the windsock needs to be guy-wired, or we need to use cameras which can withstand higher G-forces (expensive).   
 
 Two Sharx SCNC3924 (HD)   
