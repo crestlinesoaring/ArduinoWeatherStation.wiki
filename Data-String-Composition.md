@@ -25,7 +25,7 @@ This line is used for the examples below:
 7| *Outside humidity* | *123* | *%RH*
 8| *Spare (Outside barometric pressure)*| *12345*| *hPa*
 9| *Spare (Outside barometric pressure delta)* | *12345* | *hPa*
-10| Location string (M for Marshall, L for Lance, R for Ramin, D for DJ) |X|| **M**
+10| Location string (M for Marshall, L for Lance, S for Said, D for DJ) |X|| **M**
 11| Software version string | 12y || **21s**
 12| *Hardware version string* | *x* | *wxHWVersion*
 13| Inside temperature | 12.34| C | **8.27**
