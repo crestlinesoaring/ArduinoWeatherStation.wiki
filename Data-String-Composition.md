@@ -30,7 +30,7 @@ This line is used for the examples below:
 12| *Hardware version string* | *x* | *wxHWVersion*
 13| Inside temperature | 12.34| C | **8.27**
 14| Inside humidity | 123|%RH | **100**
-15| Solar Panel Current | 1234 or -1234| mA | **0221**
+15| Solar Panel Current | 1234 | mA | **0221**
 16| Solar Panel Voltage | 12.3| V | **13.6**
 17| Battery Current | 1234 or -1234| mA | **-018**
 18| Battery Voltage | 12.34| V | **13.33**
