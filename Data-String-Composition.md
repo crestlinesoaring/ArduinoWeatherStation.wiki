@@ -9,10 +9,10 @@ This line is used for the examples below:
 
 | Position | Function  |  Pattern  |  Unit  |  Example |
 |----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
-1| time | "hour:minute"|15:45
-2| date | "month/day/year"|1/6/2019
+1| time | "hour:minute"||15:45
+2| date | "month/day/year"||1/6/2019
 3| Wind speed | "12.3" | mph |13.0
-4| wind speed | "12" max over 5 minute (gust)|18
-5| wind direction | "360" degrees|225
+4| wind speed | "12" | mph |max over 5 minute (gust)|18
+5| wind direction | "360" | degrees|225
 6| _outside temperature_ | _F_
-7| _outside humidity | "123" | %RH_
+7| _outside humidity_ | *"123"* | *%RH*
