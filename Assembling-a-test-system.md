@@ -1,7 +1,7 @@
 ## Introduction
 The weather station software in this repository runs on an Arduino and depends on interacting with a number of hardware devices.  To effectively test software changes, you will need to assemble some subset of the system hardware and run code on that assembly.  This page describes how to assemble such a system.  It assumes you have already followed the instructions in [[Getting started]].
 
-## Three hardware units are needed to get the basic software going:
+## We need 3 hardware units to get the software going:
 Arduino Mega 2560   
 Ethernet shield   
 Real Time Clock 
@@ -13,7 +13,8 @@ https://store.arduino.cc/usa/arduino-mega-2560-rev3
 ## Ethernet shield
 A V5 clone of   
 https://www.adafruit.com/product/201   
-is recommended, since the power-on circuitry of the original Adafruit can cause problems.   
+is recommended, since the power-on circuitry of the original Adafruit can cause problems in the field.   
+For desktop usage, any is fine.      
 
 ## Real Time Clock (RTC), EEPROM storage   
 We're using the DS3231 ZS-042 clone as a real time clock and as an EEPROM storage.   
