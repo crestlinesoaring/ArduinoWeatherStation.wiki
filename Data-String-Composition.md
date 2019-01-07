@@ -23,8 +23,8 @@ This line is used for the examples below:
 5| Wind direction | 360 | degrees|**225**
 6| *Outside temperature* | *123*| *F*
 7| *Outside humidity* | *123* | *%RH*
-8| *Outside barometric pressure*| *12345*| *hPa*
-9| *Outside barometric pressure delta* | *12345* | *hPa*
+8| *Spare (Outside barometric pressure)*| *12345*| *hPa*
+9| *Spare (Outside barometric pressure delta)* | *12345* | *hPa*
 10| Location string (M for Marshall, L for Lance, D for DJ) |X|| **M**
 11| Software version string | 12y || **21s**
 12| *Hardware version string* | *1* | *String(wxHWVersion)*
