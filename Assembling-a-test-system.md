@@ -11,7 +11,7 @@ Rev3 is needed, can be a good clone or this:
 https://store.arduino.cc/usa/arduino-mega-2560-rev3
 
 ## Ethernet shield
-A clone of   
+A V5 clone of   
 https://www.adafruit.com/product/201   
 is recommended, since the power-on circuitry of the original Adafruit can cause problems.   
 
@@ -38,10 +38,12 @@ Two INA219 are used to measure solar panel Volt&Amp, and Battery Volt&Amp.
 They are both modded (added shunt resistor) to withstand a higer current with less losses.   
 
 ## 4 Channel P-MOSFET driver (YYD-3)   
-Up to two such boards are used to turn on/off peripherals like the cameras.   
+Up to two such boards are used to turn on/off peripherals like the cameras and Ubiquiti internet link.   
 
 ## 4 Channel Relay board    
 Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.   
+Can be 2 channel in future, since M will take over power control to cameras.  
+
 
 ## Glueboard   
 Custom made, connects all, has DC/DC converters and some power switches (Ethernet shield is controlled here).   
@@ -55,3 +57,4 @@ To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that co
 
 For testing, go to the Wireless tab and turn the Output Power all the way down.
 
+must add RTC howto
