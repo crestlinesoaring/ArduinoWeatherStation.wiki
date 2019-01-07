@@ -1,7 +1,7 @@
 ## Introduction
 The weather station software in this repository runs on an Arduino and depends on interacting with a number of hardware devices.  To effectively test software changes, you will need to assemble some subset of the system hardware and run code on that assembly.  This page describes how to assemble such a system.  It assumes you have already followed the instructions in [[Getting started]].
 
-## We need 3 hardware units to get the software going:
+## Only 3 hardware units needed to get the software going:
 Arduino Mega 2560   
 Ethernet shield   
 Real Time Clock 
