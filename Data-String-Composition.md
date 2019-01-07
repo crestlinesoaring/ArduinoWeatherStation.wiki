@@ -16,8 +16,8 @@ This line is used for the examples below:
 
 | Pos | Function  |  Pattern  |  Unit  |  Example |
 |----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
-1| Time | hour:minute||**15:45**
-2| Date | month/day/year||**1/6/2019**
+1| Time | 12:34|hour:minute|**15:45**
+2| Date | mm/dd/yyyy|month/day/year|**1/6/2019**
 3| Wind speed | 12.3 | mph |**13.0**
 4| Wind speed max over 5 minute gust | 12 | mph |**18**
 5| Wind direction | 360 | degrees|**225**
@@ -34,6 +34,6 @@ This line is used for the examples below:
 16| Solar Panel Voltage | 12.3| V | **13.6**
 17| Battery Current | 1234 or -1234| mA | **-018**
 18| Battery Voltage | 12.34| V | **13.33**
-19| run time | hour:min:sec | |**27:26**
+19| run time | 12:34:56|hour:min:sec  |**27:26**
 
 The rest of the line is used for error checking and flags and future extensions.    
