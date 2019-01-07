@@ -25,8 +25,7 @@ This line is used for the examples below:
 9| *Outside barometric pressure delta* | *12345* | *hPa*
 10| Location string (M for Marshall, L for Lance, D for DJ) |X|| M
 11| Software version string | 12x || 21s
-12| Hardware version string | 1 | String(wxHWVersion)
-12| *Inside temperature* | *123*| *F?*
+12| *Hardware version string* | *1* | *String(wxHWVersion)*
 13| Inside temperature | 12.34| C | 8.27
 14| Inside humidity | 123|%RH | 100
 15| Solar Panel Current | 1234 or -1234| mA | 0221
