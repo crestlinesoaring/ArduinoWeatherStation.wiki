@@ -12,6 +12,7 @@ This line is used for the examples below:
 **15:45,1/6/2019,13.0,18,225,,,,,M,21s,,8.27,100,0221,13.6,-018,13.33,27:26,,1,-1732**   
 
 
+
 | Position | Function  |  Pattern  |  Unit  |  Example |
 |----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
 1| Time | hour:minute||**15:45**
@@ -33,3 +34,5 @@ This line is used for the examples below:
 17| Battery Current | 1234 or -1234| mA | **-018**
 18| Battery Voltage | 12.34| V | **13.33**
 19| run time | hour:minute:second | |**27:26**
+
+The rest of the line is used for errorchecking and future extensions.    
