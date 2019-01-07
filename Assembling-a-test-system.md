@@ -14,3 +14,20 @@ Now run the FakeWebServer program in the tools folder of this repository (requir
 To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that comes with it, plug the PoE adapter into power, and connected your computer directly to the LAN port on the PoE adapter.  In Control Panel, go to Network and Sharing Center.  Right click on your wired Ethernet adapter and select Properties.  Click the "Internet Protocol Version 4 (TCP/IPv4)" option and click Properties.  Select "Use the following IP address" and enter 192.168.1.123 in the IP Address box.  Use a subnet mask of 255.255.255.0 and click Ok.  In a browser, go to http://192.168.1.20 (or whatever the NSM5 documentation specifies).
 
 For testing, go to the Wireless tab and turn the Output Power all the way down.
+
+## Real Time Clock (RTC), EEPROM storage   
+We're using the DS3231 ZS-042 as a real time clock and as an EEPROM storage.   
+https://forum.arduino.cc/index.php?topic=278270.0
+
+
+## Voltage and Current sensors   
+Two INA219 are used to measure solar panel Volt&Amp, and Battery Volt&Amp.    
+They are both modded (added shunt resistor) to withstand a higer current with less losses.   
+
+## 4 Channel P-MOSFET driver (YYD-3)   
+Up to two such boards are used to turn on/off peripherals like the cameras.   
+
+## 4 Channel Relay board    
+Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.   
+
+## Glueboard
