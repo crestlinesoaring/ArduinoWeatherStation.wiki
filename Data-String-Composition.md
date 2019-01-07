@@ -1,10 +1,11 @@
 ## This is the Composition of the MWX data string (WeatherString) values.   
-It consists of time&date and weather data and other telemetric info.   
+WeatherString consists of time&date and weather data and other telemetric info.   
 The WeatherString is assembled each minute.   
+Note:
 Values are comma separated.
 *italic means not implemented (yet)*   
 "X" means capital character   
-"x" means small character   
+"y" means small character   
 "123" means three digits   
 
 
@@ -25,7 +26,7 @@ This line is used for the examples below:
 8| *Outside barometric pressure*| *12345*| *hPa*
 9| *Outside barometric pressure delta* | *12345* | *hPa*
 10| Location string (M for Marshall, L for Lance, D for DJ) |X|| **M**
-11| Software version string | 12x || **21s**
+11| Software version string | 12y || **21s**
 12| *Hardware version string* | *1* | *String(wxHWVersion)*
 13| Inside temperature | 12.34| C | **8.27**
 14| Inside humidity | 123|%RH | **100**
