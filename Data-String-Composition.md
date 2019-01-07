@@ -36,4 +36,4 @@ This line is used for the examples below:
 18| Battery Voltage | 12.34| V | **13.33**
 19| run time | hour:min:sec | |**27:26**
 
-The rest of the line is used for errorchecking and future extensions.    
+The rest of the line is used for error checking and flags and future extensions.    
