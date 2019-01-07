@@ -1,8 +1,27 @@
 ## Introduction
 The weather station software in this repository runs on an Arduino and depends on interacting with a number of hardware devices.  To effectively test software changes, you will need to assemble some subset of the system hardware and run code on that assembly.  This page describes how to assemble such a system.  It assumes you have already followed the instructions in [[Getting started]].
 
+## Three hardware units are needed to get the basic software going:
+Arduino Mega 2560   
+Ethernet shield   
+Real Time Clock 
+
+## Arduino Mega 2560 
+Rev3 is needed, can be a good clone or this:
+https://store.arduino.cc/usa/arduino-mega-2560-rev3
+
 ## Ethernet shield
-Starting with the Arduino Mega 2560, first add the W5100 Ethernet shield by stacking it on top.  The 6-pin connector in the center of the Arduino should line up with the Ethernet shield.  Plug the Ethernet shield into a switch or router that has access to the internet.
+A clone of   
+https://www.adafruit.com/product/201   
+is recommended, since the power-on circuitry of the original Adafruit can cause problems.   
+
+## Real Time Clock (RTC), EEPROM storage   
+We're using the DS3231 ZS-042 clone as a real time clock and as an EEPROM storage.   
+https://forum.arduino.cc/index.php?topic=278270.0
+
+
+## Assembly   
+Starting with the Arduino Mega 2560, first add the W5100 Ethernet shield by stacking it on top.  The 6-pin connector in the center of the Arduino should line up with the Ethernet shield.  Plug the Ethernet shield into a switch or router that has access to the internet.   
 
 In the Arduino IDE, click File -> Examples -> DhcpAddressPrinter, upload that sketch, and open the serial monitor (making sure it is set at 9600 bauds).  If you get a message saying ```My IP address: xxx.xxx.xxx.xxx```, then the test is a success.  If not, you'll need to troubleshoot.
 
@@ -10,15 +29,9 @@ Now open Examples -> WebClient, upload the sketch, and watch the serial monitor.
 
 Now run the FakeWebServer program in the tools folder of this repository (requires Visual Studio; Community Edition may be downloaded for free).  In the WebClient example, comment out the ```char[] server=``` line and replace it with ```IPAddress server(192,168,1,1);```, but with your computer's IP address.  Upload the sketch and make sure the FakeWebServer indicates an incoming connection.
 
-## Radio
-To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that comes with it, plug the PoE adapter into power, and connected your computer directly to the LAN port on the PoE adapter.  In Control Panel, go to Network and Sharing Center.  Right click on your wired Ethernet adapter and select Properties.  Click the "Internet Protocol Version 4 (TCP/IPv4)" option and click Properties.  Select "Use the following IP address" and enter 192.168.1.123 in the IP Address box.  Use a subnet mask of 255.255.255.0 and click Ok.  In a browser, go to http://192.168.1.20 (or whatever the NSM5 documentation specifies).
 
-For testing, go to the Wireless tab and turn the Output Power all the way down.
 
-## Real Time Clock (RTC), EEPROM storage   
-We're using the DS3231 ZS-042 as a real time clock and as an EEPROM storage.   
-https://forum.arduino.cc/index.php?topic=278270.0
-
+## Additional peripherals needed for actual WX:
 
 ## Voltage and Current sensors   
 Two INA219 are used to measure solar panel Volt&Amp, and Battery Volt&Amp.    
@@ -36,3 +49,9 @@ From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield. Holds als
 
 ## Environmental Sensors   
 one external, and one internal BME280 (5V!! versions needed!), are used to measure internal heat and humidity, and external temperature.   
+
+## Radio Link to the Internet
+To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that comes with it, plug the PoE adapter into power, and connected your computer directly to the LAN port on the PoE adapter.  In Control Panel, go to Network and Sharing Center.  Right click on your wired Ethernet adapter and select Properties.  Click the "Internet Protocol Version 4 (TCP/IPv4)" option and click Properties.  Select "Use the following IP address" and enter 192.168.1.123 in the IP Address box.  Use a subnet mask of 255.255.255.0 and click Ok.  In a browser, go to http://192.168.1.20 (or whatever the NSM5 documentation specifies).
+
+For testing, go to the Wireless tab and turn the Output Power all the way down.
+
