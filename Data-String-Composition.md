@@ -1,4 +1,4 @@
-This is the Composition of the MWX data string (WeatherString) values.   
+## This is the Composition of the MWX data string (WeatherString) values.   
 It consists of time&date and weather data and other telemetric info.   
 The WeatherString is assembled each minute.   
 Values are comma separated.
@@ -8,4 +8,4 @@ This line is used for the examples below:
 
 
 | Position | Function  |  Pattern  |  Unit  |  Example |
-|----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|
+|----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
