@@ -9,27 +9,27 @@ Values are comma separated.
 
 
 This line is used for the examples below:   
-15:45,1/6/2019,13.0,18,225,,,,,M,21s,,8.27,100,0221,13.6,-018,13.33,27:26,,1,-1732   
+**15:45,1/6/2019,13.0,18,225,,,,,M,21s,,8.27,100,0221,13.6,-018,13.33,27:26,,1,-1732**   
 
 
 | Position | Function  |  Pattern  |  Unit  |  Example |
 |----------------------------|------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
-1| Time | hour:minute||15:45
-2| Date | month/day/year||1/6/2019
-3| Wind speed | 12.3 | mph |13.0
-4| Wind speed max over 5 minute gust | 12 | mph |18
-5| Wind direction | 360 | degrees|225
+1| Time | hour:minute||**15:45**
+2| Date | month/day/year||**1/6/2019**
+3| Wind speed | 12.3 | mph |**13.0**
+4| Wind speed max over 5 minute gust | 12 | mph |**18**
+5| Wind direction | 360 | degrees|**225**
 6| *Outside temperature* | *123*| *F*
 7| *Outside humidity* | *123* | *%RH*
 8| *Outside barometric pressure*| *12345*| *hPa*
 9| *Outside barometric pressure delta* | *12345* | *hPa*
-10| Location string (M for Marshall, L for Lance, D for DJ) |X|| M
-11| Software version string | 12x || 21s
+10| Location string (M for Marshall, L for Lance, D for DJ) |X|| **M**
+11| Software version string | 12x || **21s**
 12| *Hardware version string* | *1* | *String(wxHWVersion)*
-13| Inside temperature | 12.34| C | 8.27
-14| Inside humidity | 123|%RH | 100
-15| Solar Panel Current | 1234 or -1234| mA | 0221
-16| Solar Panel Voltage | 12.3| V | 13.6
-17| Battery Current | 1234 or -1234| mA | -018
-18| Battery Voltage | 12.34| V | 13.33
-19| run time | hour:minute:second | |27:26
+13| Inside temperature | 12.34| C | **8.27**
+14| Inside humidity | 123|%RH | **100**
+15| Solar Panel Current | 1234 or -1234| mA | **0221**
+16| Solar Panel Voltage | 12.3| V | **13.6**
+17| Battery Current | 1234 or -1234| mA | **-018**
+18| Battery Voltage | 12.34| V | **13.33**
+19| run time | hour:minute:second | |**27:26**
