@@ -18,7 +18,8 @@ For desktop usage, any is fine.
 
 ## Real Time Clock (RTC), EEPROM storage   
 We're using the DS3231 ZS-042 clone as a real time clock and as an EEPROM storage.   
-https://forum.arduino.cc/index.php?topic=278270.0
+https://forum.arduino.cc/index.php?topic=278270.0   
+https://thecavepearlproject.org/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/   
 
 
 ## Assembly   
