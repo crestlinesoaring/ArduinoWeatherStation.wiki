@@ -12,7 +12,7 @@ This line is used for the examples below:
 1| Time | hour:minute||15:45
 2| Date | month/day/year||1/6/2019
 3| Wind speed | 12.3 | mph |13.0
-4| Wind speed | 12 | mph |max over 5 minute gust|18
+4| Wind speed max over 5 minute gust | 12 | mph |18
 5| Wind direction | 360 | degrees|225
 6| *Outside temperature* | *123*| *F*
 7| *Outside humidity* | *123* | *%RH*
