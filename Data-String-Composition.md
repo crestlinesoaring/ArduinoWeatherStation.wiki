@@ -34,6 +34,6 @@ This line is used for the examples below:
 16| Solar Panel Voltage | 12.3| V | **13.6**
 17| Battery Current | 1234 or -1234| mA | **-018**
 18| Battery Voltage | 12.34| V | **13.33**
-19| run time | hour:minute:second | |**27:26**
+19| run time | hour:min:sec | |**27:26**
 
 The rest of the line is used for errorchecking and future extensions.    
