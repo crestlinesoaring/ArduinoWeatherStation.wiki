@@ -30,7 +30,7 @@ Now open Examples -> WebClient, upload the sketch, and watch the serial monitor.
 
 Now run the FakeWebServer program in the tools folder of this repository (requires Visual Studio; Community Edition may be downloaded for free).  In the WebClient example, comment out the ```char[] server=``` line and replace it with ```IPAddress server(192,168,1,1);```, but with your computer's IP address.  Upload the sketch and make sure the FakeWebServer indicates an incoming connection.
 
-
+must add RTC howto
 
 ## Additional peripherals needed for actual WX:
 
@@ -51,11 +51,11 @@ Custom made, connects all, has DC/DC converters and some power switches (Etherne
 From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield. Holds also RTC with Pboot circuit.   
 
 ## Environmental Sensors   
-one external, and one internal BME280 (5V!! versions needed!), are used to measure internal heat and humidity, and external temperature.   
+One external and one internal BME280 (5V!! versions needed!) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.   
 
 ## Radio Link to the Internet
+Ubiquiti NSM5 is used to connect MWX and her cameras to the internet.
 To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that comes with it, plug the PoE adapter into power, and connected your computer directly to the LAN port on the PoE adapter.  In Control Panel, go to Network and Sharing Center.  Right click on your wired Ethernet adapter and select Properties.  Click the "Internet Protocol Version 4 (TCP/IPv4)" option and click Properties.  Select "Use the following IP address" and enter 192.168.1.123 in the IP Address box.  Use a subnet mask of 255.255.255.0 and click Ok.  In a browser, go to http://192.168.1.20 (or whatever the NSM5 documentation specifies).
 
 For testing, go to the Wireless tab and turn the Output Power all the way down.
 
-must add RTC howto
