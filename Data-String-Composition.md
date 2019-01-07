@@ -17,7 +17,7 @@ This line is used for the examples below:
 6| *Outside temperature* | *123*| *F*
 7| *Outside humidity* | *123* | *%RH*
 8| *Outside barometric pressure*| *12345*| *hPa*
-9| *Outside barometric pressure delta* | *12345 | *hPa*
+9| *Outside barometric pressure delta* | *12345* | *hPa*
 10| Location string (M for Marshall, L for Lance, D for DJ) |X|| M
 11| Software version string | 12x || 21s
 12| Hardware version string | 1 | String(wxHWVersion)
