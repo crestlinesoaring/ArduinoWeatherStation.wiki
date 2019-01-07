@@ -30,4 +30,9 @@ Up to two such boards are used to turn on/off peripherals like the cameras.
 ## 4 Channel Relay board    
 Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.   
 
-## Glueboard
+## Glueboard   
+Custom made, connects all, has DC/DC converters and some power switches (Ethernet shield is controlled here).   
+From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield. Holds also RTC with Pboot circuit.   
+
+## Environmental Sensors   
+one external, and one internal BME280 (5V!! versions needed!), are used to measure internal heat and humidity, and external temperature.   
