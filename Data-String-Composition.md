@@ -37,3 +37,16 @@ This line is used for the examples below:
 19| run time | 12:34:56|hour:min:sec  |**27:26**
 
 The rest of the line is used for error checking and flags and future extensions.    
+
+// 20: print raw wind direction ADC reading, to see why 270 degree sometimes comes back as "invalid"   
+// 21: print weather direction string to make it easy to read which direction the wind is blowing.   
+// 22-24: Boot, Sleep, and Watchdog counters   
+// 22+: Assorted info and error values   
+// add socket status as 8 hex chars   
+// if (pauseSolarChargeCurrent) {   
+// If there have been failures, tack them on:   
+//  if (ethConnFails) {   
+//  if (ethTimeouts) {   
+//  if (ethLastFailureCode) {   
+// Watchdog (year/month/day@hour:minute)   
+// Tack on a ",R" if we've rebooted to make it easier to spot them   
