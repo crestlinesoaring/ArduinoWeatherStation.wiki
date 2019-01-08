@@ -1,61 +1,64 @@
 Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
+[Batch Data Saving](#batch-data-saving)  
+[Batch Data Transmission](#batch-data-transmission)  
+[Interrupt Driven](#interrupt-driven)  
+[Ping Before Transmission](#ping-before-transmission)  
+[Self Test](#self-test)  
+[Non-Blocking i2c](#non-blocking-i2c)  
+[Automated Remote Update](#automated-remote-update)  
+[Temperature Emergency Shutoff](#temperature-emergency-shutoff)  
+[Soft Pboot](#soft-pboot)
 
-B) Batch Data saving (SaS, Save and S...).  
-During nights or low power modes, data should still be collected each minute and should be saved up to several hours.  
-At nights or during power saving modes, only weather data and voltage of the battery needs to be saved.   
-Lance came up with a nice compression which saves much space, meanwhile a 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
+### Batch Data Saving
+SaS AKA The Save portion of Save and Send. During nights or low power modes, data should still be collected each minute and should be saved up to several hours. At nights or during power saving modes, only weather data and voltage of the battery needs to be saved.  Lance came up with a nice compression which saves much space, meanwhile a 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
-
-C) batch data transmissions (SaS, S... and Send)   
-This routine gets called for sending saved data. It sends all accumulated data until empty.  
-Data can be from nights or during power saving modes.  
+### Batch Data Transmissions
+SaS AKA the Send portion of Save and Send. This routine gets called for sending saved data. It sends all accumulated data until empty. Data can be from nights or during power saving modes.  
 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
-
-H) Change program from loop based to (each minute) interrupt driven.    
+### Interrupt Driven
+Change program from loop based to (each minute) interrupt driven.    
 Interrupt turns on sensors, takes a snapshot of data, saves that data, turns off sensors and goes back to sleep.   
 Pboot in Brain3 will deliver the minute interrupt to M.    
 
-
-D) use ping before transmission   
+### Ping Before Transmission   
 Some "Ping" checking should be done before starting transmissions.  
 In case no ping replies, when LZ or internet in general is down, abort pings and that transmission after 20 seconds.  
 All data will be saved and tried to be retransmitted next time.  
 
-
-I) self test  
+### Self Test  
 Check all peripherals (i2c handshakes and valid reported data from sensors) and the pins of vane and speed after each reboot.   
 Right now, several separate programs have to be flashed just to check some specific peripherals.  
 For production, it would be great if there would be a stripped down WX program with more thorough self tests.  
 
-J) use non-blocking i2c and several (soft) i2c routines  
+### Non-Blocking i2c
+use non-blocking i2c and several (soft) i2c routines.  
 Right now (Aug 2018), if power to the sensors is low, the program gets stuck and never recovers, even if voltage goes up again.  
 Sometimes, if INA's current (A) is too high, it blocks the whole i2c bus.   
 Please use a separate (soft) i2c bus only for the RTC and 2Mbit EEPROM . RTC is very important for turning on U etc.  
 Use the internal i2c bus for other internal stuff, but use non-blocking library.  
 Use a separate (soft) i2c bus only for the external sensors/stuff.  
 
-K) Try out an automated remote update, maybe while one of us are around the MWX.  
+### Automated Remote Update
+Try out an automated remote update, maybe while one of us are around the MWX.  
 Just to see if/how it might work...  
 During day, start pinging MWX from MarshPi.   
 Issue the remote reset.  
 Time of no replies to pings should be just a few seconds, after which the TFTP can be started.  
 M will continue after 10 seconds if not receiving any TFTP update.  
 
-L) add temperature emergency shutoff  
+### Temperature Emergency Shutoff  
 Hibernation (P0, see wiki) mode if temperature goes above 50C  
 low power mode P1 if temperature is above 40C  
 reduce CC if temperature goes above 35C (like 350mA?)  
 
-M) Soft-Pboot. Since Rel2 and Rel4 and U won't be under the Pboot control anymore, they must be turned off/on by the M each 12/24 hours.  
-
-
-
+### Soft-Pboot. 
+Since Rel2 and Rel4 and U won't be under the Pboot control anymore, they must be turned off/on by the M each 12/24 hours.  
 
 [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] [CB] 
 Once CameraBox [CB] is installed:
