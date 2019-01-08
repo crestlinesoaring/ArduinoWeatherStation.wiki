@@ -4,7 +4,7 @@ The weather station software in this repository runs on an Arduino and depends o
 ## Only 3 hardware units needed to get the software going:
 Arduino Mega 2560 (the Brain)     
 Ethernet shield (to connect via ethernet)  
-Real Time Clock (EEPROM and for time update)
+Real Time Clock (EEPROM and time update)
 
 ## Arduino Mega 2560 
 Rev3 is needed, can be a good clone or this:
