@@ -33,7 +33,7 @@ For members of crestlinesoaring, you can read from and write to this GitHub repo
 1. For "Repository to clone", there should be an entry named "ArduinoWeatherStation" under "crestlinesoaring"; select it.  If this entry is not present, contact a crestlinesoaring administrator.
 1. Click "Clone the repo!"
 
-For those who prefer the non-ambiguity of command line, you can use git bash to clone your repository including all submodules:
+Alternately, for those who prefer the non-ambiguity of command line, you can use git bash to clone your repository including all submodules:
 
 ```git
 git clone --recursive https://github.com/crestlinesoaring/ArduinoWeatherStation.git '<your local sketchbook path>'
