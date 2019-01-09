@@ -7,17 +7,24 @@ Ethernet shield (to connect via ethernet)
 Real Time Clock (EEPROM and time update)
 
 ## Arduino Mega 2560 
-Rev3 is needed, can be a good clone or this:
-https://store.arduino.cc/usa/arduino-mega-2560-rev3
+Rev3 is needed, can be a good clone 
+https://www.amazon.com/Ethernet-Shield-Network-Expansion-Arduino/dp/B00AXVX5D0   
+or this:    
+https://store.arduino.cc/usa/arduino-mega-2560-rev3   
 
 ## Ethernet shield
-A V5 clone of   
-https://www.adafruit.com/product/201   
-is recommended, since the power-on circuitry of the original Adafruit can cause problems in the field.   
+A V5 clone 
+https://www.amazon.com/SunFounder-ATmega2560-16AU-Board-Compatible-Arduino/dp/B00D9NA4CY   
+is recommended, since the power-on circuitry of the original Adafruit   
+https://www.adafruit.com/product/201  
+can cause problems in the field.   
 For desktop usage, any is fine.      
 
 ## Real Time Clock (RTC), EEPROM storage   
-We're using the DS3231**N** (must be the "N" version) ZS-042 clone as a real time clock and as an EEPROM storage.   
+We're using the DS3231**N** (must be the "N" version) ZS-042 clone as a real time clock and as an EEPROM storage.  
+https://www.amazon.com/SODIAL-3-3-5-5V-DS3231-Precision-Real-Time/dp/B00U8MO8O4   
+https://www.amazon.com/TOOGOO-DS3231-AT24C32-precision-Arduino/dp/B078HD1LR4   
+see     
 https://forum.arduino.cc/index.php?topic=278270.0   
 https://thecavepearlproject.org/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-eeprom-from-ebay/   
 
