@@ -6,18 +6,18 @@ Arduino Mega 2560 (the Brain)
 Ethernet shield (to connect via ethernet)  
 Real Time Clock (EEPROM and time update)
 
-## Arduino Mega 2560 
-Rev3 is needed, can be a good clone 
+## Arduino Mega 2560   
+Rev3 is needed, can be a good clone   
 https://www.amazon.com/Ethernet-Shield-Network-Expansion-Arduino/dp/B00AXVX5D0   
-or this:    
+or this:     
 https://store.arduino.cc/usa/arduino-mega-2560-rev3   
 
-## Ethernet shield
-A V5 clone 
-https://www.amazon.com/SunFounder-ATmega2560-16AU-Board-Compatible-Arduino/dp/B00D9NA4CY   
-is recommended, since the power-on circuitry of the original Adafruit   
-https://www.adafruit.com/product/201  
-can cause problems in the field.   
+## Ethernet shield   
+A V5 clone    
+https://www.amazon.com/SunFounder-ATmega2560-16AU-Board-Compatible-Arduino/dp/B00D9NA4CY    
+is recommended, since the power-on circuitry of the original Adafruit    
+https://www.adafruit.com/product/201   
+can cause problems in the field.    
 For desktop usage, any is fine.      
 
 ## Real Time Clock (RTC), EEPROM storage   
