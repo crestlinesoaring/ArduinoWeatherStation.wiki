@@ -54,6 +54,10 @@ From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield. Holds als
 ## Environmental Sensors   
 One external and one internal BME280 (5V!! versions needed!) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.   
 
+## SD Card Reader   
+A discrete micro SD card reader is used instead of the Ethernet Shields' reader.   
+https://www.instructables.com/id/Micro-SD-Card-Tutorial   
+
 ## Radio Link to the Internet
 Ubiquiti NSM5 is used to connect MWX and her cameras to the internet.
 To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that comes with it, plug the PoE adapter into power, and connected your computer directly to the LAN port on the PoE adapter.  In Control Panel, go to Network and Sharing Center.  Right click on your wired Ethernet adapter and select Properties.  Click the "Internet Protocol Version 4 (TCP/IPv4)" option and click Properties.  Select "Use the following IP address" and enter 192.168.1.123 in the IP Address box.  Use a subnet mask of 255.255.255.0 and click Ok.  In a browser, go to http://192.168.1.20 (or whatever the NSM5 documentation specifies).
