@@ -27,7 +27,7 @@ This line is used for the examples below:
 9| *Spare (Outside barometric pressure delta)* | *12345* | *hPa*
 10| Location string (M for Marshall, L for Lance, S for Said, D for DJ) |X|| **M**
 11| Software version string | 12y || **21s**
-12| *Hardware version string* | *x* | *wxHWVersion*
+12| *Hardware version string* | *X* | *wxHWVersion*
 13| Inside temperature | 12.34| C | **8.27**
 14| Inside humidity | 123|%RH | **100**
 15| Solar Panel Current | 1234 | mA | **0221**
@@ -47,6 +47,6 @@ The rest of the line is used for error checking and flags and future extensions.
 // If there have been failures, tack them on:   
 //  if (ethConnFails)....   
 //  if (ethTimeouts)....   
-//  if (ethLastFailureCode) {   
+//  if (ethLastFailureCode)....    
 // Watchdog (year/month/day@hour:minute)   
 // Tack on a ",R" if we've rebooted to make it easier to spot them   
