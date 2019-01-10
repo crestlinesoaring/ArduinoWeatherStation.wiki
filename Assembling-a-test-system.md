@@ -67,15 +67,20 @@ https://www.ebay.com/itm/12V-2-Channel-Relay-Board-Module-H-L-Level-Triger-Conta
 One external and one internal BME280 (5V!! versions needed!) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.    
 https://www.ebay.com/itm/New-BME280-Digital-Sensor-Temperature-Board-GY-BME280-I2C-IIC-SPI-Interface-5V/292563069504    
 https://www.amazon.com/TOOGOO-GY-BME280-Pressure-Temperature-Arduino/dp/B075XH141L   
+https://www.amazon.com/d/Temperature-Sensors-Probes/TOOGOO-Temperature-Humidity-Barometric-Pressure/B075LGSGJW   
+
 
 ## SD Card Reader   
 A discrete micro SD card reader is used instead of the Ethernet Shields' reader.   
 https://www.instructables.com/id/Micro-SD-Card-Tutorial   
 
+
 ## Glueboard   
 Connects/distributes most signals from Mega to Relays and Mosfet driver, has DC/DC converter and the Ethernet Shield power switch. Anemometer and speed sensor enter here.    
 Also holds RTC with Pboot circuit and SD card reader.    
 From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield.   
+
+
 
 ## Radio Link to the Internet
 Ubiquiti NSM5 is used to connect MWX and her cameras to the internet.
