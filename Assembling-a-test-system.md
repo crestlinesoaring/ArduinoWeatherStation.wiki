@@ -38,7 +38,11 @@ Now open Examples -> WebClient, upload the sketch, and watch the serial monitor.
 
 Now run the FakeWebServer program in the tools folder of this repository (requires Visual Studio; Community Edition may be downloaded for free).  In the WebClient example, comment out the ```char[] server=``` line and replace it with ```IPAddress server(192,168,1,1);```, but with your computer's IP address.  Upload the sketch and make sure the FakeWebServer indicates an incoming connection.
 
-must add RTC howto
+Add RTC:   
+https://www.instructables.com/id/Real-time-clock-using-DS3231-EASY/
+
+.    
+.    
 
 ## Additional peripherals needed for actual WX:
 
@@ -54,16 +58,17 @@ Used to briefly disconnect 12V power from most peripherals to allow for a reliab
 Can be 2 channel in future, since M will take over power control to cameras.  
 
 
-## Glueboard   
-Custom made, connects all, has DC/DC converters and some power switches (Ethernet shield is controlled here).   
-From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield. Holds also RTC with Pboot circuit.   
-
 ## Environmental Sensors   
 One external and one internal BME280 (5V!! versions needed!) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.   
 
 ## SD Card Reader   
 A discrete micro SD card reader is used instead of the Ethernet Shields' reader.   
 https://www.instructables.com/id/Micro-SD-Card-Tutorial   
+
+## Glueboard   
+Connects/distributes most signals from Mega to Relays and Mosfet driver, has DC/DC converter and the Ethernet Shield power switch. Anemometer and speed sensor enter here.    
+Also holds RTC with Pboot circuit and SD card reader.    
+From Brain3 on it is sandwiched between Mega 2560 and Ethernet shield.   
 
 ## Radio Link to the Internet
 Ubiquiti NSM5 is used to connect MWX and her cameras to the internet.
