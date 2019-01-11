@@ -30,9 +30,9 @@ https://thecavepearlproject.org/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-ee
 
 ## Dupont Jumper Wire Ribbon Cables    
 To connect RTC and EEPROM unit to Mega   
-A set with 10-20 each of Female/Female, Male/Femal, and Male/Male, 20cm or 30cm long is recommended.    
-
-    
+A set with 10-20 each of Female/Female, Male/Female, and Male/Male, 20cm or 30cm long is recommended.    
+.
+.    
     
 ## Assembly   
 Starting with the Arduino Mega 2560, first add the W5100 Ethernet shield by stacking it on top.  The 6-pin connector in the center of the Arduino should line up with the Ethernet shield.  Plug the Ethernet shield into a switch or router that has access to the internet.   
