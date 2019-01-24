@@ -12,6 +12,8 @@ https://www.amazon.com/Ethernet-Shield-Network-Expansion-Arduino/dp/B00AXVX5D0
 or this:     
 https://store.arduino.cc/usa/arduino-mega-2560-rev3   
 
+(don't forget a USB A to B Type Male cable to both power and connect your arduino to your dev machine)
+
 ## Ethernet shield   
 A V5 clone    
 https://www.amazon.com/SunFounder-ATmega2560-16AU-Board-Compatible-Arduino/dp/B00D9NA4CY    
