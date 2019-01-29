@@ -23,7 +23,7 @@ can cause problems in the field.
 For desktop usage, any is fine.      
 
 ## Real Time Clock (RTC), EEPROM storage   
-We're using the DS3231**N** (must be the "N" version) ZS-042 as a real time clock and as an EEPROM storage.  
+We're using the DS3231**N** (for Desktop use, DS3231**M** can be used also) ZS-042 as a real time clock and as an EEPROM storage.  
 https://www.amazon.com/SODIAL-3-3-5-5V-DS3231-Precision-Real-Time/dp/B00U8MO8O4   
 https://www.amazon.com/TOOGOO-DS3231-AT24C32-precision-Arduino/dp/B078HD1LR4   
 see     
