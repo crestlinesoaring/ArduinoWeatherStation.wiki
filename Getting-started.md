@@ -59,4 +59,4 @@ This project relies on a few Arduino libraries you will need before building.  T
 To compile this project, you must also obtain a non-public site-specific header file (Marshall.h) and put it in your ArduinoWeatherStation folder.
 
 ## Test compile
-You should now be able to build the project.  First, open the project in the Arduino IDE (File -> Sketchbook -> ArduinoWeatherStation).  Then, set the board properly: Tools -> Board -> Arduino/Genuino Mega or Mega 2560.  Then, click Sketch -> Verify/Compile.  If there are no error messages, you have compiled successfully and can upload to an Arduino.
+You should now be able to build the project.  First, open the project in the Arduino IDE (File -> Sketchbook -> ArduinoWeatherStation).  Then, set the board properly: Tools -> Board -> Arduino/Genuino Mega or Mega 2560.  Then, click Sketch -> Verify/Compile.  If there are no error messages, you have compiled successfully and can upload to an Arduino. Please note that a Baudrate of 115200 is used for the terminal.    
