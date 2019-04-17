@@ -48,7 +48,7 @@ Now run the FakeWebServer program in the tools folder of this repository (requir
 Add RTC:   
 https://www.instructables.com/id/Real-time-clock-using-DS3231-EASY/
 
-.    
+Please note that a Baudrate of 115200 is used for the terminal.    
 .    
 
 ## Additional peripherals needed for actual WX:
