@@ -1,7 +1,6 @@
 **New internet path**
-6. Jan 2019
-A new path to the internet is going to be added soon, which gives the MWX the opportunity to use both the LZ and Jeff's connection in case the other fails.   
-MWX antenna needs to be realigned so both  (35 degrees apart) ground based stations are within reception.    
+A new path to the internet was added, it gives the MWX the opportunity to use both the LZ and Jeff's connection in case the other fails.   
+MWX antenna was realigned so both  (35 degrees apart) ground based stations are within reception.    
 
 **Cameras**    
 Update 6. Jan 2019:   
