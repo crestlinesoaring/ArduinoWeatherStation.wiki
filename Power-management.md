@@ -85,7 +85,7 @@ After 5 seconds both U and Eth should be ready to transmit and receive data.
 As mentioned, after a reboot/reset U and Eth are powered on by default.   
 The bootloader Adriane waits 10 seconds for an update via TFTP and then resumes normal operation.   
 Since it is night, M turns U and Eth off.   
-So at nights, U and Eth are turned on for 10 seconds and then turned off again.   
+So at nights (or bad weather), at each (hourly) Pboot, U and Eth are turned on for 10 seconds and then turned off again.   
 
 3) reset while U and Eth were on already (f.i. during day time and strong power).   
 If a reset happens while the U and Eth were on already, they both keep to stay on.    
