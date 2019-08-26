@@ -33,9 +33,10 @@ This is a list of the approximate power consumption of various devices:
 | Speed Display              | during flyable times, when solar energy is available | 12 W                                                 | 7 Segment Speed Display (during flyable times)                       |
 
 ## "Staus mode" stages  
-Based on available power and power generation history, a series of power stages will regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (1m,5m,10m,hourly) of the MWX.   
-MWX might need to communicate errors like problems with the solar panel or broken vane or cups.
-The status mode number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text: 10m updates, hourly updates etc) onto the MWX CSS weather chart if needed.  
+Based on available power and power generation history, a series of power stages will regulate the allowance of power spending by controlling the functionality (cameras off/snapshot/streaming) and transmission frequency (5m,10m,hourly) of the MWX.   
+MWX needs to communicate errors like problems with the solar panel or broken vane or cups.
+The status mode number is part of the string sent to CSS and can be used by CSS to superimpose an informational text (see CSS overlay text below) onto the MWX CSS weather chart if needed.  
+Or to warn (handeled by the website) maintainers about the issue (broken solar).   
 The status can also be updated/overwritten by sending a preformatted string to CSS, for instance right before MWX is taken offline for maintenance.
 
 
@@ -67,9 +68,8 @@ Some errors the CSS might detect and generate apropriate overly text as needed.
 (updating, doesn't belong here, really)  
 U and Eth both consume much power and must be turned off if not in use.
 Eth also generates much heat.
-U and Eth are powered up by default with some pull ups.  
-They can be turned off only by M's pins.
-This is to ensure the possibillity to make remote updates in case the program was bad.
+U and Eth are powered up by default with some pull ups, they can be turned off only by M's pins.
+The default "on" state is to ensure the possibillity to make remote updates in case the program was bad.
 
 Depending on time of day and power status, U and/or Eth may be turned off right after a reboot, or kept on.
 
@@ -81,10 +81,10 @@ U takes 80 seconds to come life, Eth needs 5 seconds.
 After that period, U is kept on and Eth is now turned on also.   
 After 5 seconds both U and Eth should be ready to transmit and receive data.   
 
-2) Hourly Pboot or (WD) resets while U and Eth were powered down (f.i. at night).   
-As mentioned, after a reboot/reset U and Eth are powered on by default.   
+2) During hourly Pboot or (WD) resets while U and Eth were powered down (f.i. at night).   
+As mentioned, after a reboot/reset U and Eth are powered "on" by default.   
 The bootloader Adriane waits 10 seconds for an update via TFTP and then resumes normal operation.   
-Since it is night, M turns U and Eth off.   
+Since it is night, M will turn U and Eth off.   
 So at nights (or bad weather), at each (hourly) Pboot, U and Eth are turned on for 10 seconds and then turned off again.   
 
 3) reset while U and Eth were on already (f.i. during day time and strong power).   
@@ -92,10 +92,10 @@ If a reset happens while the U and Eth were on already, they both keep to stay o
 Video streaming or anything related to the cameras continues to work seamlessly.   
 Remote updates are possible in these situations.   
 
-Notes: There is too little time for the U (80 seconds) to come online during Adrianes' 10 second loop, so no remote updates are possible when U and Eth were powered down (night).  
+Notes: There is too little time for the U (80 seconds) to come online during Adrianes' 10 second waiting-for-upates loop, so no remote updates are possible when U and Eth were powered down (night).  
 
-4) Since we don't have yet an automated update mechanism, and hitting the narrow window of opportunity during Pboots manually is difficult, Lance kindly implemented a software "all on" period to guarante that both U and Eth are turned on to receive updates if needed. This period is 10 minutes before 12.   
-Later this can be replaced by the RTC's hardwired SQW pin, so an update can be made right after each Pboot. Depending on daytime, the RTC will be programmed after each reboot to either turn on U ahead of the next Pboot, or not (nights).   
+4) Since we don't have yet an automated update mechanism, and hitting the narrow window of opportunity during Pboots manually is difficult, Lance kindly implemented a software "all on" period to guarante that both U and Eth are turned on to receive updates if needed. This period starts 10 minutes before 12 every day.   
+Later this can be replaced by the RTC's hardwired SQW pin, so an update can be made right after each Pboot. Depending on daytime, the RTC could be programmed after each reboot to either turn on U ahead of the next Pboot, or not (nights).   
 
 
 TODO: elaborate  
