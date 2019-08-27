@@ -24,7 +24,7 @@ This line is used for the examples below:
 6| *Outside temperature* | *123*| *F*
 7| *Outside humidity* | *123* | *%RH*
 8| *Spare (Outside barometric pressure)*| *12345*| *hPa*
-9| [Satus] (https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Power-management) (MWX power, enviromental and communication state) | *1* | *F*
+9| *Status (MWX power, enviromental and communication state)* | *1* | *0* | *0=no solar*
 10| Location string (M for Marshall, L for Lance, S for Said, D for DJ) |X|| **M**
 11| Software version string | 12y || **21s**
 12| *Hardware version string* | *X* | *wxHWVersion*
