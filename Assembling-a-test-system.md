@@ -16,8 +16,10 @@ https://store.arduino.cc/usa/arduino-mega-2560-rev3
 
 ## Arduino Ethernet shield R3 with micro SD connector   
 A V5 clone    
-https://www.amazon.com/SunFounder-ATmega2560-16AU-Board-Compatible-Arduino/dp/B00D9NA4CY    
-is recommended, since the power-on circuitry of the original Adafruit    
+https://www.amazon.com/dp/B00HG82V1A
+https://www.amazon.com/dp/B01E5JY7UU
+https://www.amazon.com/dp/B06XDZJT7Y
+are recommended, since the power-on circuitry of the original Adafruit    
 https://www.adafruit.com/product/201   
 can cause problems in the field.    
 For desktop usage, any Rev 3 clone (W5100) is fine.      
