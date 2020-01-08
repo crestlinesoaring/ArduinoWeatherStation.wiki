@@ -9,16 +9,16 @@ http://crestlinesoaring.org
 B) MWX means Marshall Weather Station   
 
 C) Data (String): MWX Weather and telemetrix data as desribed here:   
-https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Data-String-Composition
+https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Data-String-Composition   
 
-D) Overlay: a text in fat red letters (diagonally?) superimposed onto MWX weather chart or MWX SouthCam or WMXNortCam
+D) Overlay: a text in fat red letters (diagonally?) superimposed onto MWX weather chart or MWX SouthCam or WMXNortCam   
 
 
 
-What is needed, by urgency
+What is needed, by urgency   
 
-1) Power Graph
-this:
+1) Power Graph   
+this:   
 https://rawgit.com/titan550/djChart/master/index.html   
 but hosted on CSS:   
 http://crestlinesoaring.org/MWXpower   
@@ -40,42 +40,49 @@ https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Power-management#
 MWX sends the whole string to CSS here:   
 http://www.crestlinesoaring.org/wx/umwx/betaOne/   
 for instance   
-07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39,02:13,,,1.7,12.80,3185,EthConnFails=2,R   
+07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39,02:13,,,1.7,12.80,3185,EthConnFails=2,R      
 
 
 3a) Make a new file wx20191111.dat with the first 18 CSV fields only:   
-Please take above lines, as they come in, and save only CSV postion 1 until (including) position 18 here:   
-For instance, above line becomes   
-07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39   
-and is saved as a line in    
-wx20191111.dat   
+Please take above lines, as they come in, and save only CSV postion 1 until (including) position 18 here:      
+For instance, above line becomes      
+07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39      
+and is saved as a line in       
+wx20191111.dat      
 into   
 http://crestlinesoaring.org/MWXraw   
 or   
-http://MWXraw.crestlinesoaring.org/   
+http://MWXraw.crestlinesoaring.org/      
 
 4) redirects   
 please see    
-https://css-tricks.com/redirect-web-page/   
-Since MWX sends data to CSS, CSS knows it's IP [MWX-IP].   
+https://css-tricks.com/redirect-web-page/      
+Since MWX sends data to CSS, CSS knows it's IP .    
+Though that IP is quite static, it did change in the past 13 month.       
+We also have a secondary internet connection, in case the other first goes down.   
+So we do need some type of dyndns to have access to our equipment on Marshall.      
+This can be easily accomplished by a simple redirect on CSS.   
 
-Please use that IP to redirect calls to   
+Please use the [MWX-IP] to redirect calls:     
 
+4a)   
 http://www.crestlinesoaring.org/MWXNorthCam   
 to   
 [MWX-IP]:65229 (Northcam)   
 
+4b)   
 http://www.crestlinesoaring.org/MWXSouthCam   
 to   
 [MWX-IP]:65229 (Southcam)   
 
 
+4c)   
 http://www.crestlinesoaring.org/MWXBBCam   
 to   
 [MWX-IP]:65229 (BBcam)   
 
+4d)   
 Anything else going to   
-
 http://www.crestlinesoaring.org/MWX{:port}   
 should be forwarded to   
 [MWX-IP]{:port}   
