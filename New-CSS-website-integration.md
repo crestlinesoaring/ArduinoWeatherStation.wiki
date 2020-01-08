@@ -36,16 +36,16 @@ Please use CSV position 9 for overlay messages
 https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Power-management#staus-mode-stages   
 2a has precedence over 2b.   
 
-3) Copy the first 19 fields of MWX's raw data into a new folder/file   
-MWX sends the whole string to CSS here:   
-http://www.crestlinesoaring.org/wx/umwx/betaOne/   
+3) Create new file with the first 18 fields of MWX's raw data only   
+MWX sends the whole string to CSS as described here:   
+https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Data-String-Composition    
 for instance   
+wx20191111.dat   
 07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39,02:13,,,1.7,12.80,3185,EthConnFails=2,R      
 
-
 3a) Make a new file wx20191111.dat with the first 18 CSV fields only:   
-Please take above lines, as they come in, and save only CSV postion 1 until (including) position 18 here:      
-For instance, above line becomes      
+Please take above lines, as they come in, and save only CSV postion 1 until (including) position 18.      
+For instance, above line in wx20191111.dat becomes       
 07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39      
 and is saved as a line in       
 wx20191111.dat      
@@ -68,18 +68,18 @@ Please use the [MWX-IP] to redirect calls:
 4a)   
 http://www.crestlinesoaring.org/MWXNorthCam   
 to   
-[MWX-IP]:65229 (Northcam)   
+[MWX-IP]:{Northcam port}   
 
 4b)   
 http://www.crestlinesoaring.org/MWXSouthCam   
 to   
-[MWX-IP]:65229 (Southcam)   
+[MWX-IP]:{Southcam port}   
 
 
 4c)   
 http://www.crestlinesoaring.org/MWXBBCam   
 to   
-[MWX-IP]:65229 (BBcam)   
+[MWX-IP]:{BBcam port}     
 
 4d)   
 Anything else going to   
