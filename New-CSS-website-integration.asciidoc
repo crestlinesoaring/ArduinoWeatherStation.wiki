@@ -3,12 +3,12 @@ Detailed request on what's needed, from our (MWX) end:
 
 Some definitions first: 
 
-A) CSS means the website/server/host 
+A) CSS means the website/server/host    
 http://crestlinesoaring.org 
 
 B) MWX means Marshall Weather Station
 
-C) Data (String): MWX Weather and telemetrix data as desribed here:
+C) Data (String): MWX Weather and telemetrix data as desribed here:   
 https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Data-String-Composition
 
 D) Overlay: a text in fat red letters (diagonally?) superimposed onto MWX weather chart or MWX SouthCam or WMXNortCam
@@ -19,66 +19,66 @@ What is needed, by urgency
 
 1) Power Graph
 this:
-https://rawgit.com/titan550/djChart/master/index.html
-but hosted on CSS:
-http://crestlinesoaring.org/MWXpower
-or
-http://MWXpower.crestlinesoaring.org/
+https://rawgit.com/titan550/djChart/master/index.html   
+but hosted on CSS:   
+http://crestlinesoaring.org/MWXpower   
+or   
+http://MWXpower.crestlinesoaring.org/   
 
 
-2) Manually transmitted overlay onto MWX
-2a) It is most important to add a (manual) overlay, so we can write a message like "repair in progrees" or "MWX down until 17. Jan 2020".
-We need to be able to manually send such a text (bu email or text) to CSS.
-An empty string would clear that overlay
+2) Manually transmitted overlay   
+2a) It is most important to add a (manual) overlay, so we can write a message like "repair in progrees" or "MWX down until 17. Jan 2020".   
+We need to be able to manually send such a text (bu email or text) to CSS.   
+An empty string would clear that overlay.   
 
-2b) automated overlay
-Please use CSV position 9 for overlay messages
-https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Power-management#staus-mode-stages
-2a has precedence over 2b.
+2b) Automated overlay  
+Please use CSV position 9 for overlay messages   
+https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Power-management#staus-mode-stages   
+2a has precedence over 2b.   
 
-3) Copy the first 19 fields of MWX's raw data into a new folder/file
-MWX sends the whole string to CSS here:
-http://www.crestlinesoaring.org/wx/umwx/betaOne/
-for instance
-07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39,02:13,,,1.7,12.80,3185,EthConnFails=2,R
-
-
-3a) Make a new file wx20191111.dat with the first 18 CSV fields only:
-Please take above lines, as they come in, and save only CSV postion 1 until (including) position 18 here:
-For instance, above line becomes
-07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39
-and is saved as a line in 
-wx20191111.dat
-into
-http://crestlinesoaring.org/MWXraw
-or
-http://MWXraw.crestlinesoaring.org/
-
-4) redirects
-please see 
-https://css-tricks.com/redirect-web-page/
-Since MWX sends data to CSS, CSS knows it's IP [MWX-IP].
-
-Please use that IP to redirect calls to
-
-http://www.crestlinesoaring.org/MWXNorthCam
-to
-[MWX-IP]:65229 (Northcam)
-
-http://www.crestlinesoaring.org/MWXSouthCam
-to
-[MWX-IP]:65229 (Southcam)
+3) Copy the first 19 fields of MWX's raw data into a new folder/file   
+MWX sends the whole string to CSS here:   
+http://www.crestlinesoaring.org/wx/umwx/betaOne/   
+for instance   
+07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39,02:13,,,1.7,12.80,3185,EthConnFails=2,R   
 
 
-http://www.crestlinesoaring.org/MWXBBCam
-to
-[MWX-IP]:65229 (BBcam)
+3a) Make a new file wx20191111.dat with the first 18 CSV fields only:   
+Please take above lines, as they come in, and save only CSV postion 1 until (including) position 18 here:   
+For instance, above line becomes   
+07:31,11/11/2019,25.0,36,000,,,,,M,21w,,20.87,15,0210,13.7,0122,13.39   
+and is saved as a line in    
+wx20191111.dat   
+into   
+http://crestlinesoaring.org/MWXraw   
+or   
+http://MWXraw.crestlinesoaring.org/   
 
-Anything else going to
+4) redirects   
+please see    
+https://css-tricks.com/redirect-web-page/   
+Since MWX sends data to CSS, CSS knows it's IP [MWX-IP].   
 
-http://www.crestlinesoaring.org/MWX{:port}
-should be forwarded to
-[MWX-IP]{:port}
+Please use that IP to redirect calls to   
+
+http://www.crestlinesoaring.org/MWXNorthCam   
+to   
+[MWX-IP]:65229 (Northcam)   
+
+http://www.crestlinesoaring.org/MWXSouthCam   
+to   
+[MWX-IP]:65229 (Southcam)   
+
+
+http://www.crestlinesoaring.org/MWXBBCam   
+to   
+[MWX-IP]:65229 (BBcam)   
+
+Anything else going to   
+
+http://www.crestlinesoaring.org/MWX{:port}   
+should be forwarded to   
+[MWX-IP]{:port}   
 
 
 
