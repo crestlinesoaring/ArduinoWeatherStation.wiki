@@ -1,12 +1,12 @@
 
-Detailed request on what's needed, from our (MWX) end:
+Detailed request on what's needed, from our (MWX) end:   
 
-Some definitions first: 
+Some definitions first:    
 
-A) CSS means the website/server/host    
-http://crestlinesoaring.org 
+A) CSS means the website/server/host       
+http://crestlinesoaring.org    
 
-B) MWX means Marshall Weather Station
+B) MWX means Marshall Weather Station   
 
 C) Data (String): MWX Weather and telemetrix data as desribed here:   
 https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Data-String-Composition
