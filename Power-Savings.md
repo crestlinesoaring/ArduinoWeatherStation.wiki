@@ -39,8 +39,13 @@ _Mega: cut trace to Power LED, savings: ca 2mA for M_
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
-**K)** Reduce general supply voltage to 3.3V. Instead of 5V DC/DC use a 3,3V DC/DC converter to power everything directly and most efficiently. Use Megas internal 8 MHz crystal.  Eth shield might still need 5V for reset?  
-  
+**Ka)** Reduce clock speed when night (only few mreasurements needed).   
+Use Megas internal 8 MHz oscillator or even low-power 128 KHz internal clock at times.  
+
+**Kb)** 12V DC/DC to 3,3V converter to power every 3.3V unit directly and most efficiently. Eth shield might still need 5V for reset?   
+
+**Kc)** Power peripherals by M's pins. Shuts off power totally when not in use.      
+
 **L)** extend hourly Pboots to longer cycles, or change circuit (via input from solar panel?) to prevent default 10 second "on" state of U and Eth during hourly Pboots, at least during nights.
 
 **M)** _Reduce the shunt resistors of the INAs from 50 to 8.333 milliohm. Range is now 4.8A._ Worked really well!    
