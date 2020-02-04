@@ -12,12 +12,12 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Soft Pboot](#soft-pboot)
 
 ### Batch Data Saving
-SaS AKA The Save portion of Save and Send. During nights or low power modes, data should still be collected each minute and should be saved up to several hours. At nights or during power saving modes, only weather data and voltage of the battery needs to be saved.  Lance came up with a nice compression which saves much space, meanwhile a 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
+**S**aS is the **Save** portion of Save and Send. During low power(rain/fog) times or nights, data should still be collected each minute and should be saved up to several hours. Lance came up with a nice compression which saves much space, meanwhile a 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
 ### Batch Data Transmissions
-SaS AKA the Send portion of Save and Send. This routine gets called for sending saved data. It sends all accumulated data until empty. Data can be from nights or during power saving modes.  
+Sa**S** is the **Send** portion of Save and Send. This routine gets called for sending saved data. It sends all accumulated data until empty. Data can be from nights or during power saving modes (rain/fog).  
 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
