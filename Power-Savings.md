@@ -35,14 +35,14 @@ _Mega: cut trace to Power LED, savings: ca 2mA for M_
   
 **H)** Even kill the CC LEDs? Difficult/messy/not worth it, low power LEDs consume just 1mA.   
    
-**I)** _Disconnect M's on-board 5V DC/DC linear regulator, saves up to 11mA_  
+**I)** _Isolate/Lift pin 1 of M's on-board 5V DC/DC linear regulator, saves up to 11mA_  
   
 **J)** Reduce clock speed to 8MHz (will timing change??)  
   
 **Ka)** Reduce clock speed when night (only few measurements needed).   
 Use M's internal 8 MHz oscillator or even low-power 128 KHz internal clock at times.  
 
-**Kb)** 12V DC/DC to 3,3V converter to power every 3.3V unit directly and most efficiently. Eth shield might still need 5V for reset?   
+**Kb)** 12V DC/DC to 3,3V converter to power every 3.3V unit directly and most efficiently. Eth shield V6 might still need 5V for reset?   
 
 **Kc)** Power different peripherals by different M pins. Shut off their power totally when not in use.      
 
@@ -59,14 +59,14 @@ Use M's internal 8 MHz oscillator or even low-power 128 KHz internal clock at ti
   
 **As of March 2018 A)-G) and I) & M)-O) were implemented with Brain2 resulting in just 30mA (+20mA fan) total consumption in sleep mode.**  
   
-Killing the Eth LEDs (10mA for just a few seconds) is mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
+Killing the Eth V5 LEDs (10mA for just a few seconds) is mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
 
 
 With all timers off, a power draw of roughly 1 mA was achieved for the ATMega2560 only.  
 If hooked up to the right interrupt pin, the RTC's alarm output can wake the M from deep sleeps.  
 
-## Some measures can also help boosting power:  
+## Some measures can also help boosting incoming power:  
 Consider solar panel adjustment twice or 4 times a year, especially in winter, to maximize solar exposure.  
 Remove Plexiglass from solar panel. Exposes panel directly to low flying bushes etc. No significant scratches or damages were observed in August 2018.   
 Raise panel so sun can hit it earlier and later. Panel might be seen and not hidden anymore.   
