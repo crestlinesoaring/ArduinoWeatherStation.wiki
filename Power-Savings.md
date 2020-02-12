@@ -1,6 +1,6 @@
-14. August 2018   
+12. February 2020   
 Several methods are used to conserve power.   
-The Ubiquiti link to the LZ and/or the Ethernet shield are turned on only when needed for transmissions.   
+The Ubiquiti link to the LZ and/or the Ethernet shield are turned on only when needed.   
 The mega itself is modded to reduce general consumption.
 During nights, the Mega is put into deep hybernation (this will change when interrupts work).
 A few other software and hardware solutions were implemented to save even more power.  
@@ -21,10 +21,10 @@ Even more savings (ca.66%) possible by turning fan off, but that needs external 
 When needed, to counter effects of humidity or high temp, M could make the fan spin faster.   
 
   
-**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no life USB cable is attached or no data was transferred for 30 seconds, the 16U2 goes into deep sleep mode.   
+**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no life USB cable is attached or no data was transferred for 10 seconds, the 16U2 goes into deep sleep mode, consuming only 20uA(!) instead of over 22mA.   
 Fully implemented thanks to Nico's amazing hoodloader2!_   
 https://github.com/NicoHood/HoodLoader2  
-_The 2 LEDs which the 16U2 USB bridge drives are passivated by software also._  
+_The 2 RX/TX LEDs which the 16U2 USB bridge drives are passivated by software also._  
   
 **E)** _Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
   
