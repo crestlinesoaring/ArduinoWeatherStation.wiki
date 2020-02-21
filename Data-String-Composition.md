@@ -35,9 +35,9 @@ This line is used for the examples below:
 17| Battery Current | 1234 or -1234| mA | **-018**
 18| Battery Voltage | 12.34| V | **13.33**
 19| run time | 12:34:56|hour:min:sec  |**27:26**
-20| Powered Units | USNB|Initial of units  |**see below**
+20| Powered Units | USNB|Initial of units  |**see #20 below**
 
-The rest of the line is used for error checking and flags and future extensions.    
+The rest of the line is used for flags and error checking and future extensions.    
 
 // 20: Powered Peripherals, U=Ubiquiti link, S=SouthCam, N=NorthCam, B=BBoxCam   
 // 21: print weather direction string to make it easy to read which direction the wind is blowing.   
