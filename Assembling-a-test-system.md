@@ -22,11 +22,11 @@ https://www.amazon.com/dp/B06XDZJT7Y
    
 are recommended, since the power-on circuitry of the original Adafruit:     
 https://www.adafruit.com/product/201   
-can cause problems in the field.    
-For desktop usage, any Rev 3 clone (W5100) is fine.      
+might cause problems in the field (this was changed in Brain1 Rev5, so now clones with a reset chip are ok, too).    
+For development and desktop usage, any Rev 3 clone (W5100) is fine.      
 
 ## Real Time Clock (RTC), EEPROM storage   
-We're using the DS3231**N** (DS3231**M** can be used for Desktop use also) ZS-042 as a real time clock and as an EEPROM storage.  
+We're using the amazing DS3231**N** (DS3231**M** can be used for Desktop use also) ZS-042 as a real time clock and as an EEPROM storage.  
 https://www.amazon.com/SODIAL-3-3-5-5V-DS3231-Precision-Real-Time/dp/B00U8MO8O4   
 https://www.amazon.com/TOOGOO-DS3231-AT24C32-precision-Arduino/dp/B078HD1LR4   
 see     
@@ -46,7 +46,6 @@ In the Arduino IDE, click File -> Examples -> DhcpAddressPrinter, upload that sk
 
 Now open Examples -> WebClient, upload the sketch, and watch the serial monitor.  If you see ```HTTP/1.0 200 OK```, plus some additional text, plus a long string of characters, then the test is a success.  If not, you'll need to troubleshoot.
 
-Now run the FakeWebServer program in the tools folder of this repository (requires Visual Studio; Community Edition may be downloaded for free).  In the WebClient example, comment out the ```char[] server=``` line and replace it with ```IPAddress server(192,168,1,1);```, but with your computer's IP address.  Upload the sketch and make sure the FakeWebServer indicates an incoming connection.
 
 Add RTC:   
 https://www.instructables.com/id/Real-time-clock-using-DS3231-EASY/
@@ -65,13 +64,11 @@ Up to two such boards are used to turn on/off peripherals like the cameras and U
 https://www.ebay.com/itm/MOS-FET-4Channels-Pulse-Trigger-Switch-Controller-PWM-Input-Steady-for-Motor-LED/311810841864   
 https://www.ebay.com/itm/4-way-FET-Pulse-Trigger-Switch-Module-DC-Control-MOS-20A-for-PWM-Motor-Pump-LED/181929254000   
 
-
-## 4 Channel 12V Relay Board    
+## 4 or 2 Channel 12V Relay Board    
 Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.   
 Can be 2 channel in future, since M will take over power control to cameras.  
 https://www.ebay.com/itm/1CH-2CH-4CH-Relay-Module-Board-With-Optocoupler-H-L-Level-Triger-5-9-12-24V/264029008588   
 https://www.ebay.com/itm/12V-2-Channel-Relay-Board-Module-H-L-Level-Triger-Contact-for-Arduino-Red/332235131966   
-
 
 ## Environmental Sensors   
 One external and one internal BME280 (**5V!! versions needed!**) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.    
@@ -79,22 +76,14 @@ https://www.ebay.com/itm/New-BME280-Digital-Sensor-Temperature-Board-GY-BME280-I
 https://www.amazon.com/TOOGOO-GY-BME280-Pressure-Temperature-Arduino/dp/B075XH141L   
 https://www.amazon.com/d/Temperature-Sensors-Probes/TOOGOO-Temperature-Humidity-Barometric-Pressure/B075LGSGJW   
 
-
-## SD Card Reader   
-A discrete micro SD card reader is used instead of the Ethernet shields' reader.   
-https://www.instructables.com/id/Micro-SD-Card-Tutorial   
-
-
 ## Glueboard   
 Connects/distributes most signals from Mega to Relays and Mosfet drivers, has DC/DC converter and controls power to the Ethernet Shield. Anemometer and speed sensor enter here.    
 Also holds RTC with Pboot circuit and SD card reader.    
-From Brain3 on the Glueboard is sandwiched between Mega 2560 and Ethernet shield.   
-
-
+From Brain3 on the Glueboard will be sandwiched between Mega 2560 and Ethernet shield.   
 
 ## Radio Link to the Internet
 Ubiquiti NSM5 is used to connect MWX and her cameras to the internet.
 To use the Ubiquiti radio link, first plug the NSM5 into the PoE adapter that comes with it, plug the PoE adapter into power, and connected your computer directly to the LAN port on the PoE adapter.  In Control Panel, go to Network and Sharing Center.  Right click on your wired Ethernet adapter and select Properties.  Click the "Internet Protocol Version 4 (TCP/IPv4)" option and click Properties.  Select "Use the following IP address" and enter 192.168.1.123 in the IP Address box.  Use a subnet mask of 255.255.255.0 and click Ok.  In a browser, go to http://192.168.1.20 (or whatever the NSM5 documentation specifies).
-
 For testing, go to the Wireless tab and turn the Output Power all the way down.
 
+## Solar Panel, Charge Controller, and 12V Battery    
