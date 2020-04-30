@@ -4,7 +4,7 @@ The (variable) SaS time of sending can range from 5 minutes to nearly a whole da
 For over a year (2018) now, we were sending data each 5 minutes, which seems to be sufficient as a minimum (though minutewise sending would be possible also).   
 
 Amount of Data/Memory needs:    
-Maximum memory needed (uncompressed data):    
+Maximum memory needed (uncompressed weather data + solar + battery, without ,:/ etc):    
 As of 6. Jan 2019 our raw data is roughly 50 Bytes per minute (please check!).    
 example 6. Jan 2019   
 
