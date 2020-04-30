@@ -10,21 +10,23 @@ example 6. Jan 2019
 
 11:25,1/5/2019,14.7,20,180,,,,,M,21s,,10.06,29,0455,14.5,0203,14.14,07:27,X,,2038    
 
-On bad weather days, or when power is low, we need to reduce sending intervals and record up to the whole day, for several days.    
-Data from after sunset until midnight is not important, so we won't need to save those minutes.   
+On bad weather days or when power is low, we need to increase the sending intervals by recording more minutes, up to the whole day. This can go on for several days.    
+Data from sunset until midnight is not important and doesn't need to be saved.   
 
 (please help specify actual sunset times during year, will use 8pm for calculations)   
 24 x 60 =1440 minutes (A day)   
 -4 x 60 = 240 (latest Sunset is 8pmish 1. July)   
 = 1200 minutes   
 
-Because resets and reboots may happen while data is being recorded, M's RAM (which is overwritten by reboots) cannot be used and a non-volatile memory sized at least 60KByte (1200 x 50 Bytes=60000 Bytes) is needed.    
+Data loss:   
+Because resets and reboots may happen while data is being recorded, M's RAM (which is overwritten by reboots) cannot be used. A non-volatile memory is needed.    
     
-Memory:  
+Memory size:  
 M's available storage is not enough to save as much and might wear out.      
 Unless strong compression is used, the RTC's EEPROM (ranging from 2kB to 32kB) is not enough.   
-
-After consideration of FRAM, Flash, NV Sram and EEPROM, a replacement of the RTC EEPROM was chosen to save the data.      
+A non-volatile memory sized at least 60KByte (1200 x 50 Bytes=60000 Bytes).   
+   
+After consideration of FRAM, Flash, NV Sram and EEPROM, a replacement of the RTC EEPROM was chosen to hold the data.      
 The voltage (5V) and case (SO-8) on the RTC module allows us to use EEPROMs up to 2Mbits.      
 A 2MBit (262144 Bytes) EEPROM is installed onto the ZS-042 DS3231 RTC module and can be made available.      
 
@@ -43,16 +45,16 @@ Every minute the program runs, we strictly use RTC's minute count at that time t
 The time from 00:00 to 19:59 equals minute 0 to 1199.   
 One line of the EEPROM can hold 5 minutes of data (see above, 5 minutes x (50 Bytes + 1 Byte) = 255 Bytes)    
 So 5 minutes of 50 bytes (of data) are stored in each (total 256 Byte) "line".   
-1200 minutes divided by 5 minutes = 240 "lines", giving us over 4 days of data (<-not really needed).  
+1200 minutes divided by 5 minutes = 240 "lines", giving us over 4 days of data capacity (<-not really needed).  
 
 Once the address is formed, the data of that minute is stored.   
-At the end of each five "50 bytes for each minute data" sections the (Byte) flag is positioned.   
+At the end of each five "50 bytes for each minute data" sections the (Byte) flag is set.   
 For now that flag only denotes if the data has been transmitted (00) to CSS or not (FF).    
 
 (Note: Arduino wire library limits transfers to 30 Bytes or so. Use EEPROM library from Christensen??)      
 
 The SaS function's parameter/variable:  
-Depending on time (nights) or power (low power condition) or bad weather (strong north winds), the SaS variable handed to this routine can be "5" (the default 5 minutes), or spanning from midnight until sunrise (nights), or hourly ("60"/bad weather), or 12 hours (really low power).  
+Depending on time (nights) or power (low power condition) or bad weather (strong north winds), the SaS variable handed to this routine can be "5" (the default 5 minutes), or spanning from midnight until current sunrise (nights), or hourly ("60"/bad weather), or 12 hours (really low power).  
 That nonvolatile SaS variable can be updated/changed by the program depending on conditions like power etc.  
 
 Sending:   
