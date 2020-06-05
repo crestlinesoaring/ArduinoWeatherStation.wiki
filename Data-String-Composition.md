@@ -1,6 +1,7 @@
 ## Composition of the MWX data string (WeatherString) values.   
-WeatherString consists of time&date and weather data and other telemetric info.   
-The WeatherString is assembled each minute and sent via SFTP to the host.   
+The WeatherString consists of time&date and weather data and other telemetric info.   
+It is held similar to the club's existing Davis WX, to ease interfacing.    
+The WeatherString is assembled each minute and stored/sent to the host.   
 Notes:   
 Values are comma separated.   
 *italic means not implemented (yet)*   
