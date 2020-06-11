@@ -10,7 +10,7 @@ example 6. Jan 2019
 
 11:25,1/5/2019,14.7,20,180,,,,,M,21s,,10.06,29,0455,14.5,0203,14.14,07:27,X,,2038    
 
-On bad weather days or when power is low, we need to increase the sending intervals by recording more minutes, up to the whole day. This can go on for several days.    
+On bad weather days or when power is low, we need to delay the sending intervals while just recording the minutes, up to the whole day. This could go on for several days.    
 Data from sunset until midnight is not important and doesn't need to be saved.   
 
 (please help specify actual sunset times during year, will use 8pm for calculations)   
