@@ -1,6 +1,8 @@
 Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
+[Wind Gust Calculation] (#wind-gust-calculation)
+[Camera Power Control](#camera-power-control)
 [Batch Data Saving](#batch-data-saving)  
 [Batch Data Transmission](#batch-data-transmission)  
 [Interrupt Driven](#interrupt-driven)  
@@ -10,6 +12,19 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Automated Remote Update](#automated-remote-update)  
 [Temperature Emergency Shutoff](#temperature-emergency-shutoff)  
 [Soft Pboot](#soft-pboot)
+
+### Wind Gust Calculation
+Something is wrong with the current gust reporting.   
+We sometimes report gusts in excess of 70mph, though we don't measure those speeds.   
+Please search for "gust" in the main program.   
+
+
+### Camera Power Control
+We are trying out several different cameras, all of which (except the 360) consume more power than the current HD cameras.
+After several experiments we decided to stream the video via youtube, facebook had issues with high megapixel streams, though they are working on that.
+We are going to replace the two HD cameras with 5Mpixel soon.
+Since they consume more power, we need to refine their power management so that they use the camera battery after solar goes dark.
+
 
 ### Batch Data Saving
 **S**aS is the **Save** portion of Save and Send. During low power(rain/fog) times or nights, data should still be collected each minute and should be saved up to several hours. Lance came up with a nice compression which saves much space, meanwhile a 2Mbit EEPROM was added to the RTC, allowing for days of data storage.   
