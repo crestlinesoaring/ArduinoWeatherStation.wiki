@@ -60,7 +60,7 @@ Two INA219 are used to measure solar panel Volt&Amp, and Battery Volt&Amp.
 They are both modded (added shunt resistor) to withstand a higer current with less losses.   
 
 ## 4 Channel P-MOSFET Driver (YYD-3)   
-Up to two such boards are used to turn on/off peripherals like the cameras and Ubiquiti internet link.   
+Turns on/off peripherals like the cameras and Ubiquiti internet link.   
 https://www.ebay.com/itm/Trigger-Switch-Module-4-way-FET-MOS-DC-Control-for-PWM-Motor-Pump-LED-O6BS/373636010868   
 
  ## 4 or 2 Channel 12V Relay Board     
@@ -75,7 +75,7 @@ https://www.amazon.com/TOOGOO-GY-BME280-Pressure-Temperature-Arduino/dp/B075XH14
 https://www.amazon.com/d/Temperature-Sensors-Probes/TOOGOO-Temperature-Humidity-Barometric-Pressure/B075LGSGJW   
 
 ## Glueboard   
-Connects/distributes most signals from Mega to Mosfet switches, has DC/DC converter and controls power to the Ethernet Shield. Anemometer and speed sensor are also connected to the Glueboard.    
+Connects/distributes signals from Mega to FET switches, has DC/DC converter and controls power to the Ethernet Shield. Anemometer and speed sensor are also connected to the Glueboard.    
 Has RTC with Pboot circuit and SD card reader.    
 From Brain3 on the Glueboard will be sandwiched between Mega 2560 and Ethernet shield.   
 
