@@ -61,7 +61,7 @@ They are both modded (added shunt resistor) to withstand a higer current with le
 
 ## 4 Channel P-MOSFET Driver (YYD-3)   
 Up to two such boards are used to turn on/off peripherals like the cameras and Ubiquiti internet link.   
-https://www.ebay.com/itm/Trigger Switch Module 4-way FET MOS DC Control for PWM Motor Pump LED O6BS/373636010868   
+https://www.ebay.com/itm/Trigger-Switch-Module-4-way-FET-MOS-DC-Control-for-PWM-Motor-Pump-LED-O6BS/373636010868   
 
  ## 4 or 2 Channel 12V Relay Board     
 ~~Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.~~   
