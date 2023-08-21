@@ -15,7 +15,7 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Soft Pboot](#soft-pboot)
 
 ### Set RTC remotely via Telnet
-Remotely (via Telnet) change and set time and date on the RTC.     
+Remotely (via Telnet) change and set time and date of the RTC.     
 
 
 ### Wind Gust Calculation
