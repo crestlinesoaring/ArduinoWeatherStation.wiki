@@ -67,7 +67,7 @@ https://www.ebay.com/itm/4-way-FET-Pulse-Trigger-Switch-Module-DC-Control-MOS-20
  ## 4 or 2 Channel 12V Relay Board     
 ~~Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.~~   
 ~~Can be 2 channel in future, since M will take over power control to cameras.~~  
-Now done via FETs   
+Now switched via FETs   
 
 ## Environmental Sensors   
 One external and one internal BME280 (**5V!! versions needed!**) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.    
