@@ -76,8 +76,8 @@ https://www.amazon.com/TOOGOO-GY-BME280-Pressure-Temperature-Arduino/dp/B075XH14
 https://www.amazon.com/d/Temperature-Sensors-Probes/TOOGOO-Temperature-Humidity-Barometric-Pressure/B075LGSGJW   
 
 ## Glueboard   
-Connects/distributes most signals from Mega to Relays and Mosfet drivers, has DC/DC converter and controls power to the Ethernet Shield. Anemometer and speed sensor enter here.    
-Also holds RTC with Pboot circuit and SD card reader.    
+Connects/distributes most signals from Mega to Mosfet switches, has DC/DC converter and controls power to the Ethernet Shield. Anemometer and speed sensor are also connected to the Glueboard.    
+Has RTC with Pboot circuit and SD card reader.    
 From Brain3 on the Glueboard will be sandwiched between Mega 2560 and Ethernet shield.   
 
 ## Radio Link to the Internet
