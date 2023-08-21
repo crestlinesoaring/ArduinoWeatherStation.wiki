@@ -18,7 +18,7 @@ https://store.arduino.cc/usa/arduino-mega-2560-rev3
 A V5 clone    
 https://www.amazon.com/dp/B00HG82V1A   
 https://www.amazon.com/dp/B01E5JY7UU   
-https://www.amazon.com/dp/B06XDZJT7Y   
+https://www.amazon.com/dp/B00HG82V1A   
    
 are recommended, since the power-on circuitry of the original Adafruit:     
 https://www.adafruit.com/product/201   
