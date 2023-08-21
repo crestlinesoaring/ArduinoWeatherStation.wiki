@@ -15,7 +15,7 @@ https://store.arduino.cc/usa/arduino-mega-2560-rev3
 (don't forget a USB A to B Type Male cable to both power and connect your arduino to your dev machine)
 
 ## Arduino Ethernet shield R3 with micro SD connector   
-A V5 clone    
+Only V5 clone    
 https://www.amazon.com/dp/B00HG82V1A   
 https://www.amazon.com/dp/B01E5JY7UU   
 https://www.amazon.com/dp/B00HG82V1A   
