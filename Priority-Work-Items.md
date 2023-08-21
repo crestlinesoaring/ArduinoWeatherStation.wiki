@@ -14,6 +14,9 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Temperature Emergency Shutoff](#temperature-emergency-shutoff)  
 [Soft Pboot](#soft-pboot)
 
+### Set RTC remotely via Telnet   
+Remotely (via Telnet) change and set time and date on the RTC.     
+
 ### Wind Gust Calculation
 Something is wrong with the current gust reporting.   
 We sometimes report gusts in excess of 70mph, though we don't measure those speeds.   
