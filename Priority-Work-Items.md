@@ -1,6 +1,7 @@
 Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
+[set RTC remotely via Telnet]
 [Wind Gust Calculation](#wind-gust-calculation)   
 [Camera Power Control](#camera-power-control)   
 [Batch Data Saving](#batch-data-saving)  
