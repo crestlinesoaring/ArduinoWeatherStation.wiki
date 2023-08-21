@@ -2,6 +2,7 @@ Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
 [Set RTC remotely via Telnet](#set-rtc-remotely-via-telnet)     
+[HW Simulation Mode}(hw-simulation-mode) 
 [Wind Gust Calculation](#wind-gust-calculation)   
 [Camera Power Control](#camera-power-control)   
 [Batch Data Saving](#batch-data-saving)  
@@ -17,7 +18,11 @@ this is the list of tasks which need to be implemented, with priority top down.
 ### Set RTC remotely via Telnet
 Remotely (via Telnet) change and set time and date of the RTC.     
 
-
+### HW Simulation Mode
+Let the program run wihthout peripherals.   
+Substitue a value instead of a measurement.   
+F.I. INA219 current and voltage measuerement functions get substituded with 12V , 1A   
+ 
 ### Wind Gust Calculation
 Something is wrong with the current gust reporting.   
 We sometimes report gusts in excess of 70mph, though we don't measure those speeds.   
