@@ -64,11 +64,10 @@ Up to two such boards are used to turn on/off peripherals like the cameras and U
 https://www.ebay.com/itm/MOS-FET-4Channels-Pulse-Trigger-Switch-Controller-PWM-Input-Steady-for-Motor-LED/311810841864   
 https://www.ebay.com/itm/4-way-FET-Pulse-Trigger-Switch-Module-DC-Control-MOS-20A-for-PWM-Motor-Pump-LED/181929254000   
 
- ## ~~4 or 2 Channel 12V Relay Board~~    
+ ## 4 or 2 Channel 12V Relay Board     
 ~~Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.~~   
-Can be 2 channel in future, since M will take over power control to cameras.  
-https://www.ebay.com/itm/1CH-2CH-4CH-Relay-Module-Board-With-Optocoupler-H-L-Level-Triger-5-9-12-24V/264029008588   
-https://www.ebay.com/itm/12V-2-Channel-Relay-Board-Module-H-L-Level-Triger-Contact-for-Arduino-Red/332235131966 ~~  
+~~Can be 2 channel in future, since M will take over power control to cameras.~~  
+Now done via FETs   
 
 ## Environmental Sensors   
 One external and one internal BME280 (**5V!! versions needed!**) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.    
