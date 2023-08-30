@@ -14,7 +14,7 @@ Amazon: [Ambient Weather Wind Vane Replacement, WS-1080, WS-1090, WS-2080 Weathe
 
 
 
-# Wind speed sensor   
+### Wind speed sensor   
 
 ## Introduction   
 While we want to have an ultrasonic sensor eventually, currently we have a mechanical wind speed sensor that uses a rotating magnet (on the propeller) to activate a reed switch.   
