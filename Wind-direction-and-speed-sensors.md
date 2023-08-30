@@ -34,6 +34,6 @@ Pin 3 ----------------------->
 Pin 2 ----------------------->      
 Pin 1 -----------------------> ground of Windvane   
    
-A pull up to load the reed switch, plus some RC filtering connected to an interrupt pin of the Arduino Mega.    
+A pull up to load the reed switch, plus some RC filtering connect to an interrupt pin of the Arduino Mega.    
 
 Amazon: [Ambient Weather Wind Cups Replacement, WS-1080, WS-1090, WS-2080 Wireless Weather Station](https://www.amazon.com/dp/B0141GXCXK)    
