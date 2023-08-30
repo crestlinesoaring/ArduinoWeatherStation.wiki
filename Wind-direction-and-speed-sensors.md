@@ -19,7 +19,7 @@ Amazon: [Ambient Weather Wind Vane Replacement, WS-1080, WS-1090, WS-2080 Weathe
 
 
 
-### Wind speed sensor   
+### Wind speed sensor (Anenometer)   
 ![Ambient Weather Wind Cups](https://github.com/crestlinesoaring/ArduinoWeatherStation/assets/31996916/637a87d5-2211-4d93-ab68-fc59142596e6)
 
 
@@ -27,6 +27,13 @@ Amazon: [Ambient Weather Wind Vane Replacement, WS-1080, WS-1090, WS-2080 Weathe
 While we want to have an ultrasonic sensor eventually, currently we have a mechanical wind speed sensor that uses a rotating magnet (on the propeller) to activate a reed switch.   
 
 ## Circuit   
+The Anemometor is plugged into the wind vane.    
+The four leads from the RJ11 jack are as follows     
+Pin 4 -----------------------> output of Windvane     
+Pin 3 ----------------------->   
+Pin 2 ----------------------->      
+Pin 1 -----------------------> ground of Windvane   
+   
 A pull up to load the reed switch, plus some RC filtering connected to an interrupt pin of the Arduino Mega.    
 
 Amazon: [Ambient Weather Wind Cups Replacement, WS-1080, WS-1090, WS-2080 Wireless Weather Station](https://www.amazon.com/dp/B0141GXCXK)    
