@@ -63,9 +63,9 @@ Turns on/off peripherals like the cameras and Ubiquiti internet link.
 https://www.ebay.com/itm/Trigger-Switch-Module-4-way-FET-MOS-DC-Control-for-PWM-Motor-Pump-LED-O6BS/373636010868   
 
  ## 4 or 2 Channel 12V Relay Board     
-~~Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot.~~   
-~~Can be 2 channel in future, since M will take over power control to cameras.~~  
-Now switched via FETs   
+Used to briefly disconnect 12V power from most peripherals to allow for a reliable power off/on reboot (Pboot).    
+And for for emergency (overload) battery shutoff   
+Can be 2 channel in future.     
 
 ## Environmental Sensors   
 One external and one internal BME280 (**5V!! versions needed!**) are used to measure internal (i.e. inside enclosure) heat and humidity, and external temperature.    
