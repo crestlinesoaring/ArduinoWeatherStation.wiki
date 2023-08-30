@@ -13,9 +13,13 @@ Only one reed switch, or two adjacent reed switches, will be closed at a time.  
 Amazon: [Ambient Weather Wind Vane Replacement, WS-1080, WS-1090, WS-2080 Weather Stations](https://www.amazon.com/dp/B0141H7SW0)    
 
 
-Wind speed sensor   
+
+# Wind speed sensor   
 
 ## Introduction   
 While we want to have an ultrasonic sensor eventually, currently we have a mechanical wind speed sensor that uses a rotating magnet (on the propeller) to activate a reed switch.   
 
 ## Circuit   
+Just a pull up to load the reed switch, plus some RC filtering connected to an interrupt pin from the Arduino Mega    
+
+Amazon: [Ambient Weather Wind Cups Replacement, WS-1080, WS-1090, WS-2080 Wireless Weather Station](https://www.amazon.com/dp/B0141GXCXK)    
