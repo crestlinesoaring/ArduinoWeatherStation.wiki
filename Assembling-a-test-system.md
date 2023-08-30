@@ -54,6 +54,9 @@ Please note that a Baudrate of 115200 is used for the terminal.
 
 ## Additional peripherals needed for actual WX:
 
+## Wind direction and speed sensors
+[[Wind direction and speed sensors](https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/Wind-direction-and-speed-sensors)](Wind direction and speed sensors)   
+
 ## Voltage and Current sensors   
 Two INA219 are used to measure solar panel Volt&Amp, and Battery Volt&Amp.    
 They are both modded (added shunt resistor) to withstand a higer current with less losses.   
