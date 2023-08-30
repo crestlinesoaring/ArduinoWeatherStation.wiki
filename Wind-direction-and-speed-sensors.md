@@ -27,11 +27,12 @@ Amazon: [Ambient Weather Wind Vane Replacement, WS-1080, WS-1090, WS-2080 Weathe
 While we want to have an ultrasonic sensor eventually, currently we have a mechanical wind speed sensor that uses a rotating magnet (on the propeller) to activate a reed switch.   
 
 ## Circuit   
-The Anemometor is plugged into the wind vane.    
+The Anemometer is plugged into the wind vane.    
+
 The four leads from the RJ11 jack are as follows     
 Pin 4 -----------------------> output of Windvane     
-Pin 3 ----------------------->   
-Pin 2 ----------------------->      
+Pin 3 -----------------------> output of Anemometer   
+Pin 2 -----------------------> ground of Anemometer      
 Pin 1 -----------------------> ground of Windvane   
    
 A pull up to load the reed switch, plus some RC filtering connect to an interrupt pin of the Arduino Mega.    
