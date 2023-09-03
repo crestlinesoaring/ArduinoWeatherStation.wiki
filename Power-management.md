@@ -6,10 +6,10 @@ The goal is to sustain basic operation for up to a week, the estimated time it t
 Carefully managing this limited power is important, especially with relatively high power-consumption components such as the long-range radio or the cameras.   
 
 By their nature, Lithium-Ion batteries are dangerous and can cause fires.    
-Thus, since a service schedule or supervision is not guaranteed at MWX, a 7Ah/12V SLA battery was chosen.   
+Since a service schedule or supervision is not guaranteed at MWX, a 7Ah/12V SLA battery was chosen.   
 
 That battery is mostly to support a week of "hybernated" weather data gathering and sending.    
-If charging drops below a certain level, all other functions (cameras, sending data each minute) must stop immediately.   
+If charging drops below a certain level, all other functions (cameras, sending data each minute) stop immediately.   
 Once charging picks up again, the other functions can be enabled again.   
 
 Saving power for the most important function of this station, i.e. recording and sending weather data, is highest priority.   
