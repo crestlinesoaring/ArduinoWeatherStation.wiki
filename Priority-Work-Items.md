@@ -16,7 +16,7 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Soft Pboot](#soft-pboot)
 
 ### Set RTC remotely via Telnet or HTTP
-Remotely (via Telnet) change and set time and date of the RTC.     
+Remotely (via Telnet or HTTP) change and set time and date of the RTC.     
 
 ### HW Simulation Mode
 Let the program run wihthout peripherals.   
@@ -42,7 +42,7 @@ Since they consume more power, we need to refine their power management so that 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
 ### Batch Data Transmissions
-Sa**S** is the **Send** portion of Save and Send. This routine gets called for sending saved data. It sends all accumulated data until empty. Data can be from nights or during power saving modes (rain/fog).  
+Sa**S** is the **Send** portion of Save and Send. This routine gets called for sending saved data after each boot. It sends all accumulated data until empty. Data can be from nights or during power saving modes (rain/fog).  
 
 Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(Save-and-Send).       
 
@@ -50,6 +50,7 @@ Please see  https://github.com/crestlinesoaring/ArduinoWeatherStation/wiki/SaS-(
 Change program from loop based to (each minute) interrupt driven.    
 Interrupt turns on sensors, takes a snapshot of data, saves that data, turns off sensors and goes back to sleep.   
 Pboot in Brain3 will deliver the minute interrupt to M.    
+Also, instead of the current Voltage averaging loops, use INA's internal sampling and averaging.
 
 ### Ping Before Transmission   
 Some "Ping" checking should be done before starting transmissions.  
@@ -65,7 +66,7 @@ For production, it would be great if there would be a stripped down WX program w
 use non-blocking i2c and several (soft) i2c routines.  
 Right now (Aug 2018), if power to the sensors is low, the program gets stuck and never recovers, even if voltage goes up again.  
 Sometimes, if INA's current (A) is too high, it blocks the whole i2c bus.   
-Please use a separate (soft) i2c bus only for the RTC and 2Mbit EEPROM . RTC is very important for turning on U etc.  
+Please use a separate (soft) i2c busses for the RTC and 2Mbit EEPROM . RTC is very important for turning on U etc.  
 Use the internal i2c bus for other internal stuff, but use non-blocking library.  
 Use a separate (soft) i2c bus only for the external sensors/stuff.  
 
