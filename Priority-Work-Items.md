@@ -1,7 +1,7 @@
 Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
-[Set RTC remotely via Telnet](#set-rtc-remotely-via-telnet)     
+[Set RTC remotely via Telnet or HTTP (if at all possible)](#set-rtc-remotely-via-telnet-or-http)     
 [HW Simulation Mode](#hw-simulation-mode)   
 [Wind Gust Calculation](#wind-gust-calculation)   
 [Camera Power Control](#camera-power-control)   
@@ -15,7 +15,7 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Temperature Emergency Shutoff](#temperature-emergency-shutoff)  
 [Soft Pboot](#soft-pboot)
 
-### Set RTC remotely via Telnet
+### Set RTC remotely via Telnet or HTTP
 Remotely (via Telnet) change and set time and date of the RTC.     
 
 ### HW Simulation Mode
