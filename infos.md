@@ -1,6 +1,7 @@
 **New internet path**
-A new path to the internet was added, it gives the MWX the opportunity to use both the LZ and Jeff's connection in case the other fails.   
+A new path to the internet was added, it gives the MWX the opportunity to use both the LZ and J's connection in case the other fails.   
 MWX antenna was realigned so both  (35 degrees apart) ground based stations are within reception.    
+LZ turned out to be unreliable, MWX antenna should just be aligned to J.
 
 **Cameras**    
 Update 6. Jan 2019:   
@@ -20,6 +21,6 @@ Cameras are sending a snapshot each minute to FTP.
 
 while solar charging:
 The 12V input to the DC/DC converter had 60mV (pp) noise.
-The 5V output of same DC/DC converter was 300uV (while solar charging and also switching to (a lower voltage) DC power supply).
+The 5V output of same DC/DC converter had 300uV noise (while solar charging and also switching to (a lower voltage) DC power supply).
 The 5V might be a bit more noisy at the pins of the Mega, but surely way below the 4.8mV 1 bit resolution of the ADC.
 
