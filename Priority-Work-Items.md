@@ -1,7 +1,7 @@
 Hi all,
 this is the list of tasks which need to be implemented, with priority top down.
 
-[Set RTC remotely via Telnet or HTTP (if at all possible)](#set-rtc-remotely-via-telnet-or-http)     
+[Set RTC remotely via Telnet or HTTP (if possible at all)](#set-rtc-remotely-via-telnet-or-http)     
 [HW Simulation Mode](#hw-simulation-mode)   
 [Wind Gust Calculation](#wind-gust-calculation)   
 [Camera Power Control](#camera-power-control)   
