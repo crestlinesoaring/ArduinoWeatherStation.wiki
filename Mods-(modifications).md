@@ -3,9 +3,8 @@ Below is a list of those soft and hardware mods.
 
 **Software:**   
 Mega:   
-The Mega bootloader needs to be changed to one which allows for remote updates.   
-Bootloader updates are made via an ISP port. An USBasp with updated firmware (to allow >64K bootloaders) is plugged onto that ISP port for the bootloader update. The TCP settings need also to be stored in M's EEPROM.   
-In future it would be great to program actual current software and the TCP settings right with the bootloader.   
+The Mega bootloader needs to be changed so remote updates can be made.   
+The Bootloader change ([Ariadne](https://github.com/per1234/Ariadne-Bootloader)) is made via the ISP port. A USBasp with updated firmware (to allow >64K bootloaders) is plugged onto that ISP port to add Ariadne to the bootloader. The TCP settings need also to be stored in M's EEPROM.   
 
 USB AVR:   
 The Mega has another AVR (16u2) on board which takes care of the USB communications. However, we don't use USB at the weather station and the 16u2 consumes much power for a function which is unused (updates are made remotely).  
