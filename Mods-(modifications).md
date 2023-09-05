@@ -8,12 +8,12 @@ Bootloader updates are made via an ISP port. An USBasp with updated firmware (to
 In future it would be great to program actual current software and the TCP settings right with the bootloader.   
 
 USB AVR:   
-The Mega has another AVR (16u2) on board which takes care of the USB communications. However we don't use USB at the weather station and the 16u2 consumes much power for a function which is unused (updates are made remotely).  
+The Mega has another AVR (16u2) on board which takes care of the USB communications. However, we don't use USB at the weather station and the 16u2 consumes much power for a function which is unused (updates are made remotely).  
 
 Nico was kind enough to add a power down capability for the 16U2 with his excellent
 [Nico HoodLoader2](https://github.com/NicoHood/HoodLoader2)   
-So now the 16U2 goes to sleep after no USB connection is detected.    
-That chip has it's own ISP port so updating it is as easy as the main Mega AVR.   
+Now the 16U2 goes to sleep after no USB connection is detected.    
+The 16U2 has it's own ISP port so updating it is as easy as the main Mega AVR.   
 
 **Mechanical**   
 Strengthen the plastic shaft of the mechanical Anemometer.
