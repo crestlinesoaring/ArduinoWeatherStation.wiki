@@ -20,10 +20,10 @@ Really simple, see below guide but we use an M3 screw
 https://blogskyeweather.wordpress.com/2016/10/07/anemometer-improvement/   
 
 Use M3x12mm screw to strengthen the plastic shaft which holds the anemometer cups and mini-bearing (5x10x4mm)    
-Drill 2.3mm-ish hole and thread with M3.   
-Cut off plastic blob at end of ballbearing.   
-M3 head rests on ballbearing inner ring's edge.   
-Tighten M3 Nut at the other end, glue.   
+Drill 2.3mm-ish hole and screw in the M3 screw.   
+Cut off the plastic blob at end of ballbearing shaft.   
+The M3's head will rests on the inner ring of the ballbearing.   
+Tighten M3 Nut on the other end, glue.   
 In operation since Sep 2017.   
 
 
