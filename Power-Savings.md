@@ -1,10 +1,10 @@
 12. February 2020   
 Several methods are used to conserve power.   
-The Ubiquiti link to the LZ and/or the Ethernet shield are turned on only when needed.   
-The mega itself is modded to reduce general consumption.
-During nights, the Mega is put into deep hybernation (this will change when interrupts work).
+The Ubiquiti link to the internet and the Ethernet shield are turned on only when needed.   
+The Mega itself is modded to reduce general consumption.
+During nights, the Mega is put into deep hybernation.   
 A few other software and hardware solutions were implemented to save even more power.  
-These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar panel failure or extremely bad/dark weather.  
+These 24/7 savings are crutial to maintain a week of (lowest reporting mode) operation during solar power failure (damage or extremely bad/dark weather).  
 
 Note: Percentages are in regards to the item's initial (100%) power.  
 M=Mega2560, Eth=Ethernet shield, Pboot= Power reboot, CC= Charge Controller.  
@@ -14,21 +14,21 @@ _italic means already implemented_
    
 **B)** _Using a $23 fan. The quality Papst fan runs much more efficient and saves 50%._  
   
-**C)** DC/DC reducer/controller for Fan speed control is not practical, the losses of regular DC/DC converters eat the savings. Driving the fan via PWM is still a good but extra effort/difficult to implement option (easier now since no isolation).   
+**C)** DC/DC reducer/controller for fan speed control seems not practical, the losses of regular DC/DC converters eat the savings. Driving the fan via PWM is would be great but needs extra effort.   
 _A simple 180Ohm resistor reduces current from 28mA (@13V) to 22mA (@8.5V). Faster speeds (when needed) not yet implemented._  
 _60% saved_  
 Even more savings (ca.66%) possible by turning fan off, but that needs external circuitry.   
 When needed, to counter effects of humidity or high temp, M could make the fan spin faster.   
 
   
-**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no life USB cable is attached or no data was transferred for 10 seconds, the 16U2 goes into deep sleep mode. Update Feb 2020, now consuming only 20uA(!).   
+**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no active USB connection is detected for 10 seconds after boot, the 16U2 goes into deep sleep mode. Update Feb 2020, now consuming only 20uA(!).   
 Fully implemented thanks to Nico's amazing hoodloader2!_   
 https://github.com/NicoHood/HoodLoader2  
-_The 2 RX/TX LEDs which the 16U2 USB bridge drives are passivated by that software also._  
+_The 2 RX/TX LEDs which the 16U2 USB bridge drives are passivated by the HoodLoader also._  
   
 **E)** _Set unused Analog pins as digital and LOW, and unused Digital pins as OUTPUT and LOW. There are plenty_  
   
-**F)** _Disable M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
+**F)** _Disabled M's unused peripherals (ADC, SPI, UARTS, (WD)Timers, i2c)_  
   
 **G)** _Killed M's LED._  
 _Mega: cut trace to Power LED, savings: ca 2mA for M_  
@@ -46,7 +46,9 @@ Use M's internal 8 MHz oscillator or even low-power 128 KHz internal clock at ti
 
 **Kc)** Power different peripherals by different M pins. Shut off their power totally when not in use.      
 
-**L)** extend hourly Pboots to longer cycles, or change circuit (via input from solar panel?) to prevent default 10 second "on" state of U and Eth during hourly Pboots, at least during nights.
+**L)** extend hourly Pboots to longer cycles.
+
+change Pboot circuit (via input from solar panel?) to prevent default 10 second "on" state of U and Eth during hourly Pboots during nights.
 
 **M)** _Reduce the shunt resistors of the INAs from 50 to 8.333 milliohm. Range is now 4.8A._ Worked really well!    
 
