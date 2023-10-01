@@ -3,7 +3,7 @@ this is the list of tasks which need to be implemented, with priority top down.
 
 [Set RTC remotely via Telnet or HTTP (if possible at all)](#set-rtc-remotely-via-telnet-or-http)     
 [HW Simulation Mode](#hw-simulation-mode)   
-[Wind Gust Calculation](#wind-gust-calculation) 
+[Wind Gust Calculation](#wind-gust-calculation)    
 [Add E in ,USNB, string]    
 [Camera Power Control](#camera-power-control)   
 [Batch Data Saving](#batch-data-saving)  
