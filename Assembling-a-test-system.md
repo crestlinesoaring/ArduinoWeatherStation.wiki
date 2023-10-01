@@ -36,7 +36,8 @@ https://thecavepearlproject.org/2014/05/21/using-a-cheap-3-ds3231-rtc-at24c32-ee
 To connect RTC and EEPROM unit to Mega   
 A set with 10-20 each of Female/Female, Male/Female, and Male/Male, 20cm or 30cm long is recommended. 
 
-## Now turn the   
+## Software   
+Now turn the   
 #define ENABLE_HARDWARE_SIMULATION    
 flag on by removing the "//" and upload the most current version (please contact for the most current version)   
 This allows for a smooth operation without the peripherals   
