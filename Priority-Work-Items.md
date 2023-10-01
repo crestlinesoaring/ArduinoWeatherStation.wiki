@@ -4,7 +4,7 @@ this is the list of tasks which need to be implemented, with priority top down.
 [Set RTC remotely via Telnet or HTTP (if possible at all)](#set-rtc-remotely-via-telnet-or-http)     
 [HW Simulation Mode](#hw-simulation-mode)   
 [Wind Gust Calculation](#wind-gust-calculation)    
-[Add E in ,USNB, string]    
+[Add E in USNB string]    
 [Camera Power Control](#camera-power-control)   
 [Batch Data Saving](#batch-data-saving)  
 [Batch Data Transmission](#batch-data-transmission)  
@@ -29,7 +29,7 @@ Something is wrong with the current gust reporting.
 We sometimes report gusts in excess of 70mph, though we don't measure those speeds.   
 Please search for "gust" in the main program.   
 
-### Add E in ,USNB, string
+### Add E in USNB string
 When "U" is turned on, please add the "E" (for "Ethernet card on") character to periphreals which are turned on.    
 This is part of the uploaded string 
 
