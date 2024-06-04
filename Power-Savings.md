@@ -58,7 +58,7 @@ change Pboot circuit (via input from solar panel?) to prevent default 10 second 
     
 **P** _Remove Brown-out Detector setting, it's enabled in all sleep modes, always consumes power._   
 
-**Q** _Now that the 3.3V W5500 is used, we could go to 3.3V with 8MHz._   
+**Q** Now that the 3.3V W5500 is used, we could go system wide to 3.3V with 8MHz.   
 
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
