@@ -21,7 +21,7 @@ Even more savings (ca.66%) possible by turning fan off, but that needs external 
 When needed, to counter effects of humidity or high temp, M could make the fan spin faster.   
 
   
-**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no active USB connection is detected for 10 seconds after boot, the 16U2 goes into deep sleep mode. Update Feb 2020, now consuming only 20uA(!).   
+**D)** _A software Power_down of M's 16U2 USB bridge was implemented Jan 2018 so that if no active USB connection is detected for 10 seconds after boot, the 16U2 goes into deep sleep mode. Update Feb 2020, now consuming only 20uA(!), saves 99% (~20mA)   
 Fully implemented thanks to Nico's amazing hoodloader2!_   
 https://github.com/NicoHood/HoodLoader2  
 _The 2 RX/TX LEDs which the 16U2 USB bridge drives are passivated by the HoodLoader also._  
