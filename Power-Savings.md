@@ -52,16 +52,18 @@ change Pboot circuit (via input from solar panel?) to prevent default 10 second 
 
 **M)** _Reduce the shunt resistors of the INAs from 50 to 8.333 milliohm. Range is now 4.8A._ Worked really well!    
 
-**N)** Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups.   
+**N)** _Remove addressing pullup or pulldown resistors (f.i. INA219 A0) and consolidate i2c pullups._    
 
 **O** _Remove "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
     
 **P** _Remove Brown-out Detector setting, it's enabled in all sleep modes, always consumes power._   
 
+**Q** _Now that the 3.3V W5500 is used, we could go to 3.3V with 8MHz._   
+
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
-**As of March 2018 A)-G) and I) & M)-O) were implemented with Brain2 resulting in just 30mA (+20mA fan) total consumption in sleep mode.**  
+**As of June 2024 A)-G) and I) & M)-P) were implemented with Brain2 resulting in just 30mA (+20mA fan) total consumption in sleep mode.**  
   
 Killing the Eth V5 LEDs (10mA for just a few seconds) is mechanically challenging (cutting traces) and expose the cut traces and thus might not be recommended for final production.  
 Those Eth LEDs will be only powered for a few seconds anyhow, but would consume much if due to some error Eth would stay on.  
