@@ -56,6 +56,8 @@ change Pboot circuit (via input from solar panel?) to prevent default 10 second 
 
 **O** _Remove "power" LEDs from all boards (relay, RTC, BME(?) etc)._   
     
+**P** _Remove Brown-out Detector setting, it's enabled in all sleep modes, always consumes power._   
+
 [https://forum.arduino.cc/index.php?topic=442565.0 ](https://forum.arduino.cc/index.php?topic=442565.0 )   
 [https://www.gammon.com.au/forum/?id=11497](https://www.gammon.com.au/forum/?id=11497)  
   
